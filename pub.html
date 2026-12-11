@@ -128,7 +128,7 @@ html body .sum>div:nth-child(2){box-shadow:inset 0 0 0 999px #FFF1E2!important;b
 html body .sum>div:nth-child(3){box-shadow:inset 0 0 0 999px #EFE8FF!important;border-color:#A88BE6!important;border-top-color:#5B21B6!important}
 html body .sum span{-webkit-text-fill-color:#1F2937!important;font-size:15px!important}
 html body .sum b{font-size:32px!important;-webkit-text-fill-color:#111827}html body .sum b small{-webkit-text-fill-color:#374151!important;font-size:16px!important}
-html body .sum i{-webkit-text-fill-color:#374151!important;font-size:14.5px!important}
+html body .sum b.nmv{font-size:15.5px!important;line-height:1.45!important;font-weight:700!important;margin-top:4px}html body .sum i{-webkit-text-fill-color:#374151!important;font-size:14.5px!important}
 html body .tm>div{box-shadow:inset 0 0 0 999px #fff!important}html body .tm>div.g{border-top-color:#0B6E3A!important}html body .tm>div.r{border-top-color:#C5221F!important}
 html body .tm span{-webkit-text-fill-color:#111827!important;font-size:17px!important}html body .tm>div>b{font-size:34px!important}
 html body .tm p{-webkit-text-fill-color:#1F2937!important;font-size:15px!important}html body .tm p b{-webkit-text-fill-color:#111827!important}
@@ -166,7 +166,7 @@ function render(){if(!DT){document.getElementById('app').innerHTML='<p>공매 �
  h+=`<h2>공매 차량 ${C.length}대 <small>차를 누르면 아래 연락 리스트가 바뀜</small></h2><div class="pc">`+C.map((x,i)=>`<div class="ck${i===sel?' on':''}" data-i="${i}"><b class="nm">${e(x.model)} ${x.y}년</b><div class="big2">${f(x.mn)}<small>개소 연락 대상</small></div><dl><dt>내수 / 수출</dt><dd>${f(x.md)} / ${f(x.mx)}개소</dd><dt>공매 상태</dt><dd>${e(x.st)}</dd><dt>주행거리</dt><dd>${f(x.km)}km</dd><dt>평가</dt><dd>${e(x.gr)}${x.acc?' · '+e(x.acc):''}</dd><dt>경매 낙찰가 중앙값</dt><dd>${x.med?f(x.med)+'만원':'-'}</dd></dl></div>`).join('')+`</div>`;
  const R=DT.rows.filter(r=>r.no===c.no), act=R.filter(r=>r.r8>0).length;
  h+=`<h2>${e(c.model)} ${c.y}년 연락 리스트 · 상위 ${R.length}개소 <small>활동 중 ${act}개소 · 연락 대상 전체 ${f(c.mn)}개소</small></h2>`;
- h+=`<div class="sum"><div><span>같은 모델 · 연식(±1년) 2026년 경매 낙찰</span><b>${f(c.wn)}<small>대</small></b></div><div><span>그 낙찰가 중앙값</span><b>${c.med?f(c.med):'-'}<small>만원</small></b></div><div><span>공매 차량</span><b style="font-size:19px">${e(c.name)}</b></div></div>`;
+ h+=`<div class="sum"><div><span>같은 모델 · 연식(±1년) 2026년 경매 낙찰</span><b>${f(c.wn)}<small>대</small></b></div><div><span>그 낙찰가 중앙값</span><b>${c.med?f(c.med):'-'}<small>만원</small></b></div><div><span>공매 차량</span><b class="nmv">${e(c.name)}</b></div></div>`;
  h+=`<div class="tw"><table class="cd"><thead><tr><th>순위</th><th>회원사</th><th>구분</th><th>같은 모델 · 연식(±1년) 낙찰 (대)</th><th>그중 같은 연식 (대)</th><th>이 회원사 낙찰가 중앙값 (만원)</th><th>최근 8개 회차 낙찰 (대)</th><th>마지막 낙찰일</th><th>활동 상태</th></tr></thead><tbody>`+
   R.map(r=>`<tr><td data-l="순위">${r.rk}</td><td class="l" data-l="회원사">${e(r.nm)}</td><td data-l="구분">${e(r.k)}</td><td data-l="같은 모델 · 연식(±1년) 낙찰 (대)">${f(r.q)}</td><td data-l="그중 같은 연식 (대)">${f(r.qs)}</td><td data-l="이 회원사 낙찰가 중앙값 (만원)">${f(r.med)}</td><td data-l="최근 8개 회차 낙찰 (대)">${f(r.r8)}</td><td data-l="마지막 낙찰일">${e(r.ld).slice(5).replace('-','/')}</td><td data-l="활동 상태" class="${r.r8>0?'ok':''}">${e(r.act)}</td></tr>`).join('')+`</tbody></table></div>`;
  h+=`<details><summary>매칭 기준 · 참고</summary><p class="note">경매 기간 ${DT.rd[0]}~${DT.rd[1]}(${DT.rd[2]}개 회차) · 최근 8개 회차 ${DT.r8[0]}~${DT.r8[1]} · 구분 = 그 회원사 2026년 낙찰의 내수 / 수출 중 많은 쪽 · 순서 = 활동 중 회원사 먼저, 같은 모델 낙찰 많은 순 · 공매 원천에 응찰 정보가 없어 입찰 여부는 내려받은 파일에 적어 거름 · 연락처는 회원 관리 시스템에서 확인 · 원천 ${e(DT.src)}</p></details>`;
