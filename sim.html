@@ -142,4 +142,12 @@ function render(){if(!DT){document.getElementById('app').innerHTML=`<div class="
  document.getElementById('app').innerHTML=h;}
 render();
 (function(){if(parent===window)return;var l=0;function s(){var h=Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height)+8;if(h!=l){l=h;parent.postMessage({kaaH:h,id:'sim'},'*')}}new ResizeObserver(s).observe(document.querySelector('.wrap'));addEventListener('load',s);s()})();
-</script><script id="fitzoom">(function(){var d=document.documentElement,t=0;function f(){d.style.zoom="";var w=d.clientWidth,s=Math.max(d.scrollWidth,document.body?document.body.scrollWidth:0);if(s>w+1)d.style.zoom=Math.max(.6,w/s).toFixed(3);}function q(){clearTimeout(t);t=setTimeout(f,120)}addEventListener("load",f);addEventListener("resize",q);document.addEventListener("click",q,true);setTimeout(f,600)})();</script></body></html>
+</script><script id="fitzoom">(function(){var d=document.documentElement,t=0;function f(){d.style.zoom="";var w=d.clientWidth,s=Math.max(d.scrollWidth,document.body?document.body.scrollWidth:0);if(s>w+1)d.style.zoom=Math.max(.6,w/s).toFixed(3);}function q(){clearTimeout(t);t=setTimeout(f,120)}addEventListener("load",f);addEventListener("resize",q);document.addEventListener("click",q,true);setTimeout(f,600)})();</script><!--EMPTY--><style id="empty1214">.mtempty{text-align:center;padding:22px 12px;margin:8px 0;border:1px dashed #9AA0AA;border-radius:14px}
+.mtempty i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 8px;border-radius:50%;background:#E8F0FD;color:#1B64DA;font-style:normal;font-size:18px;font-weight:800}
+.mtempty b{display:block;font-size:15.5px;margin-bottom:4px}.mtempty span{font-size:13.5px;opacity:.85}</style>
+<script id="emptyjs">(function(){var q=0;function run(){q=0;document.querySelectorAll("table").forEach(function(t){var b=t.tBodies[0];if(!b||!t.tHead)return;
+var n=0;[].forEach.call(b.rows,function(r){if(r.style.display!=="none")n++});var nx=t.nextElementSibling,has=nx&&nx.classList&&nx.classList.contains("mtempty");
+if(n===0&&!has){var d=document.createElement("div");d.className="mtempty";d.setAttribute("role","status");d.innerHTML="<i>0</i><b>조건에 맞는 항목 0건</b><span>기간 · 판정 · 검색 조건을 넓히면 보입니다.</span>";t.parentNode.insertBefore(d,t.nextSibling);t.style.display="none";t.setAttribute("data-mte","1")}
+else if(n>0&&has){nx.remove()}if(n>0&&t.getAttribute("data-mte")){t.style.display="";t.removeAttribute("data-mte")}})}
+function later(){if(!q){q=1;requestAnimationFrame(run)}}new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});
+if(document.readyState!=="loading")later();else document.addEventListener("DOMContentLoaded",later)})();</script><!--/EMPTY--></body></html>
