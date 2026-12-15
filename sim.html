@@ -142,7 +142,7 @@ function render(){if(!DT){document.getElementById('app').innerHTML=`<div class="
  h+=`<div class="s2">
  <div class="c b"><span>낙찰대수</span><div class="ar">${ar(f(S.w_all)+'대',f(S.w_all_sim)+'대')}</div><i>${sg(dw,'대')}</i></div>
  <div class="c b"><span>낙찰률</span><div class="ar">${ar(pc(S.rt_all),pc(S.rt_sim))}</div><i>${sg(Math.round((S.rt_sim-S.rt_all)*10)/10,'%p')}</i></div>
- <div class="c b"><span>수수료(VAT 별도)</span><div class="ar">${ar(eok(A.fee)+'억원',(Math.round(A.fee/1e6)/100+fe).toFixed(2)+'억원')}</div><i>${sg(fe,'억원')}</i></div>
+ <div class="c b"><span>수수료(VAT 별도)</span><div class="ar">${ar(eok(A.fee),(Math.round(A.fee/1e6)/100+fe).toFixed(2)+'억원')}</div><i>${sg(fe,'억원')}</i></div>
  <div class="c"><span>출품대수</span><div class="ar">${ar(f(S.n_all)+'대',f(S.n_sim)+'대')}</div><i>${sg(S.n_sim-S.n_all,'대')}</i></div>
  <div class="c o"><span>희망가 조정 이행</span><div class="ar"><b>${f(S.ok.re)}대</b></div><i>낙찰 ${f(S.ok.w)}대 · 낙찰률 ${pc(S.ok.rt)}</i></div>
  <div class="c o"><span>희망가 그대로 재출품</span><div class="ar"><b>${f(S.no.re)}대</b></div><i>낙찰 ${f(S.no.w)}대 · 낙찰률 ${pc(S.no.rt)}</i></div>
