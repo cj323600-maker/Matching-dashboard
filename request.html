@@ -241,6 +241,6 @@ function cards(){document.querySelectorAll('span,dt,small').forEach(function(k){
 function texts(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),a=[],x;while((x=w.nextNode()))if(/낙찰가 중앙값\s*[\d,]+\s*만원(?!\s*\()/.test(x.nodeValue)&&!(x.nextSibling&&x.nextSibling.className==='rg15')&&!(x.parentNode&&x.parentNode.closest&&x.parentNode.closest('script,style,.rg15,[data-rg]')))a.push(x);
  a.forEach(function(t){t.nodeValue=t.nodeValue.replace(/낙찰가 중앙값\s*([\d,]+)\s*만원(?!\s*\()/g,function(m,g){var v=+g.replace(/,/g,'');return v>=50?m+rg(v):m})})}
 var busy=0;function run(){if(busy)return;busy=1;try{tables();cards();texts()}catch(e){}setTimeout(function(){busy=0},0)}
-var st=document.createElement('style');st.textContent='.rg15{font-size:.82em;font-weight:600;opacity:.85;white-space:nowrap;font-style:normal}.rg15.rgb{display:block;margin-top:1px}';document.head.appendChild(st);
+var st=document.createElement('style');st.textContent='.rg15{font-size:.82em;font-weight:600;opacity:.85;white-space:nowrap;font-style:normal}.rg15.rgb{display:block;margin-top:1px}@media(max-width:760px){.rg15{display:block;white-space:normal;font-size:.78em}}';document.head.appendChild(st);
 var tm=0;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,60)}).observe(document.documentElement,{childList:true,subtree:true});
 if(document.readyState!=='loading')run();else addEventListener('DOMContentLoaded',run)})();</script><!--/RG15--></body></html>
