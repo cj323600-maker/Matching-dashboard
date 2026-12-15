@@ -1288,5 +1288,22 @@ function run(){q=0;document.querySelectorAll('table').forEach(function(t){if(!t.
 var rows=[].filter.call(t.tBodies[0].rows,function(r){return r.cells.length===n;}).slice(0,30);if(!rows.length)return;
 [].forEach.call(hr.cells,function(th,i){if(th.colSpan!==1)return;var c={};rows.forEach(function(r){var td=r.cells[i];if(!td||!td.textContent.trim())return;var a=al(getComputedStyle(td).textAlign);c[a]=(c[a]||0)+1;});
 var lb=th.textContent.replace(/\s+/g,' ').trim();rows.forEach(function(r){var td=r.cells[i];if(td&&td.hasAttribute('data-l')&&lb)td.setAttribute('data-l',lb);});var k=Object.keys(c).sort(function(x,y){return c[y]-c[x];})[0];if(k&&al(getComputedStyle(th).textAlign)!==k)th.style.textAlign=k;});});}
-new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(run);}}).observe(document.documentElement,{childList:true,subtree:true});window.__alignHeads=run;window.addEventListener('load',run);})();</script></body>
+new MutationObserver(function(){if(!q){q=1;requestAnimationFrame(run);}}).observe(document.documentElement,{childList:true,subtree:true});window.__alignHeads=run;window.addEventListener('load',run);})();</script><!--RG15--><script>(function(){
+var SK=/−|대비|차이|%|희망가 중앙값|±15%/;
+function n(s){var m=String(s).replace(/,/g,'').match(/(\d{2,6})/);return m?+m[1]:null}
+function f(v){return Math.round(v/10)*10}
+function fm(v){return f(v).toLocaleString('ko-KR')}
+function rg(v){return '('+fm(v*0.85)+'~'+fm(v*1.15)+'만원)'}
+function mk(v){var s=document.createElement('span');s.className='rg15';s.textContent=' '+rg(v);return s}
+function done(e){return e.getAttribute('data-rg')||(e.textContent||'').indexOf('~')>=0&&/\(\s*[\d,]+\s*~/.test(e.textContent)}
+function tables(){document.querySelectorAll('table').forEach(function(t){var hs=t.tHead?[].slice.call(t.tHead.rows[0]?t.tHead.rows[0].cells:[]):[];var ix=[];
+ hs.forEach(function(h,i){var x=h.textContent;if(/낙찰가 중앙값/.test(x)&&!SK.test(x))ix.push(i)});
+ [].forEach.call(t.tBodies,function(b){[].forEach.call(b.rows,function(r){[].forEach.call(r.cells,function(c,i){var l=c.getAttribute('data-l')||'';var hit=ix.indexOf(i)>=0||(/낙찰가 중앙값/.test(l)&&!SK.test(l));if(!hit||done(c))return;var v=n(c.textContent);if(v==null||v<50){c.setAttribute('data-rg','0');return}c.setAttribute('data-rg','1');c.appendChild(mk(v))})})})})}
+function cards(){document.querySelectorAll('span,dt,small').forEach(function(k){var x=k.textContent;if(!/낙찰가 중앙값/.test(x)||SK.test(x)||x.length>40)return;var v=k.nextElementSibling;if(!v||!/^(B|DD)$/.test(v.tagName)||done(v)||(v.parentNode&&done(v.parentNode)))return;var num=n(v.textContent);if(num==null||num<50){v.setAttribute('data-rg','0');return}v.setAttribute('data-rg','1');var s=mk(num);s.classList.add('rgb');if(v.tagName==='DD')v.appendChild(s);else{var af=v.nextElementSibling;var at=(af&&af.tagName==='SMALL'&&/^\s*만원/.test(af.textContent))?af:v;at.parentNode.insertBefore(s,at.nextSibling)}})}
+function texts(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),a=[],x;while((x=w.nextNode()))if(/낙찰가 중앙값\s*[\d,]+\s*만원(?!\s*\()/.test(x.nodeValue)&&!(x.nextSibling&&x.nextSibling.className==='rg15')&&!(x.parentNode&&x.parentNode.closest&&x.parentNode.closest('script,style,.rg15,[data-rg]')))a.push(x);
+ a.forEach(function(t){t.nodeValue=t.nodeValue.replace(/낙찰가 중앙값\s*([\d,]+)\s*만원(?!\s*\()/g,function(m,g){var v=+g.replace(/,/g,'');return v>=50?m+rg(v):m})})}
+var busy=0;function run(){if(busy)return;busy=1;try{tables();cards();texts()}catch(e){}setTimeout(function(){busy=0},0)}
+var st=document.createElement('style');st.textContent='.rg15{font-size:.82em;font-weight:600;opacity:.85;white-space:nowrap;font-style:normal}.rg15.rgb{display:block;margin-top:1px}';document.head.appendChild(st);
+var tm=0;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,60)}).observe(document.documentElement,{childList:true,subtree:true});
+if(document.readyState!=='loading')run();else addEventListener('DOMContentLoaded',run)})();</script><!--/RG15--></body>
 </html>
