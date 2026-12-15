@@ -45,7 +45,14 @@ h2{font-size:17px;margin:14px 0 8px}h2 small{font-size:13px}
 .cmp .vb{margin-top:8px;gap:4px}.cmp .vb div{font-size:12.5px}.cmp .vb i{height:9px}
 table{font-size:14px}th{font-size:13px;padding:8px 6px}td{padding:8px 6px}td.df{font-size:14.5px}.note{font-size:13px}summary{font-size:14.5px}
 @media(max-width:760px){.hero b.big{font-size:19px}.kp b{font-size:24px}.cmp .ar b{font-size:24px}table.cd td{font-size:13.5px}}
-</style><!--FONT--><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id="kaafont">html,body,button,input,select,textarea,table,th,td,svg text{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}</style><!--/FONT--><!--MTLIGHT--><script>/* 매칭 테이블 화이트 화면(2026-12-08 사용자 지시 "화이트 시안으로 매칭 테이블 교체"): 화면 내용 · 배치는 그대로, 어두운 색을 밝은 화면용으로 바꿈. 덧붙인 글자 · 마우스 올림 상태까지 대비 4.5 이상. tools/mt_light.py가 빌드 때 넣음. */
+
+/* 2026-12-15 사용자 지시("경매 결과 시뮬레이션 탭도 가시성"): 글자 크기는 개요와 같게 두고(mt_skin_light), 막대 옆 값 · 항목 글자 진하게 · 줄바꿈 정리 */
+html body .kp span,html body .cmp span{color:#E6E8EC!important;font-weight:800!important}
+html body .kp i{white-space:nowrap}html body .kp i b,html body .kp i span{display:inline!important;font-size:inherit!important;margin:0!important}
+.cmp .vb div{grid-template-columns:62px 1fr auto!important;color:#E6E8EC}.cmp .vb .vt{display:block;height:10px;border-radius:5px;background:#2A2B34;overflow:hidden}.cmp .vb .vt i{height:100%!important;background:#5A5E6B}.cmp .vb div+div .vt i{background:#1B64DA}.cmp .vb b{font-weight:800;min-width:64px;text-align:right}
+.note{color:#D0D3DA}
+@media(max-width:760px){html body .kp i{white-space:normal}}
+</style><!--FONT--><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style id="kaafont">html,body,button,input,select,textarea,table,th,td,svg text{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}body *{word-break:keep-all}td,th{overflow-wrap:break-word}</style><!--/FONT--><!--MTLIGHT--><script>/* 매칭 테이블 화이트 화면(2026-12-08 사용자 지시 "화이트 시안으로 매칭 테이블 교체"): 화면 내용 · 배치는 그대로, 어두운 색을 밝은 화면용으로 바꿈. 덧붙인 글자 · 마우스 올림 상태까지 대비 4.5 이상. tools/mt_light.py가 빌드 때 넣음. */
 (function(){
 const P=s=>{const m=s&&s.match(/rgba?\(([^)]+)\)/);if(!m)return null;const a=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);return{r:a[0],g:a[1],b:a[2],a:a.length>3?a[3]:1}};
 const hsl=({r,g,b})=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6}return{h,s,l}};
@@ -128,7 +135,7 @@ function render(){if(!DT){document.getElementById('app').innerHTML=`<div class="
  h+=`<h2>${md(D.day)} 경매 결과</h2><div class="kp"><div class="k1"><span>출품대수</span><b>${f(A.n)}<small>대</small></b><i>실시 기준</i></div><div><span>낙찰대수</span><b>${f(A.w)}<small>대</small></b><i>후상담 낙찰 포함</i></div><div><span>낙찰률</span><b>${pc(A.rt)}</b><i>낙찰 ÷ 출품</i></div><div><span>수수료</span><b>${eok(A.fee)}<small>억원</small></b><i>VAT 별도</i></div></div>`;
  h+=`<h2>오더대로 진행했을 경우<small>가격 조정 ${f(S.n)}대 전부 희망가 조정 가정</small></h2><div class="cmp">
  <div><span>출품대수</span><div class="ar"><em>${f(S.n_all)}대 →</em><b class="s">${f(S.n_sim)}대</b></div><span class="pl">${sg(S.n_sim-S.n_all,'대')}</span></div>
- <div><span>낙찰대수</span><div class="ar"><em>${f(S.w_all)}대 →</em><b class="s">${f(S.w_all_sim)}대</b></div><span class="pl">${sg(S.w_all_sim-S.w_all,'대')}</span><div class="vb"><div>실제<i style="width:${S.w_all/Math.max(S.w_all,S.w_all_sim)*100}%"></i></div><div>오더대로<i style="width:${S.w_all_sim/Math.max(S.w_all,S.w_all_sim)*100}%"></i></div></div></div>
+ <div><span>낙찰대수</span><div class="ar"><em>${f(S.w_all)}대 →</em><b class="s">${f(S.w_all_sim)}대</b></div><span class="pl">${sg(S.w_all_sim-S.w_all,'대')}</span><div class="vb"><div>실제<span class="vt"><i style="width:${S.w_all/Math.max(S.w_all,S.w_all_sim)*100}%"></i></span><b>${f(S.w_all)}대</b></div><div>오더대로<span class="vt"><i style="width:${S.w_all_sim/Math.max(S.w_all,S.w_all_sim)*100}%"></i></span><b>${f(S.w_all_sim)}대</b></div></div></div>
  <div><span>낙찰률</span><div class="ar"><em>${pc(S.rt_all)} →</em><b class="s">${pc(S.rt_sim)}</b></div><span class="pl">수수료 ${sg(Math.round(S.fee_add/1e6)/100,'억원')}</span></div></div>
  <p class="note">적용 낙찰률 ${pc(S.r_ok)} = ${bas} · 수수료 = 늘어난 낙찰 × 낙찰 1대당 수수료 ${f(Math.round(S.fpw/1e4))}만원(VAT 별도)</p>`;
  h+=`<h2>가격 조정 오더 이행 현황<small>${f(S.n)}대</small></h2><div class="kp">
