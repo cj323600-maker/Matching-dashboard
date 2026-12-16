@@ -148,7 +148,7 @@ function render(){if(!DT){document.getElementById('app').innerHTML=`<div class="
  const dw=S.w_all_sim-S.w_all, fe=Math.round(S.fee_add/1e6)/100, ar=(a,b)=>`<em>${a}</em><u>→</u><b>${b}</b>`;
  const bar=(v,m,c)=>`<i class="br"><s style="width:${Math.max(2,v/m*100).toFixed(1)}%;background:${c}"></s></i>`;
  const feA=Math.round(A.fee/1e6)/100, feS=feA+fe, mxW=Math.max(S.w_all,S.w_all_sim), mxF=Math.max(feA,feS);
- let h=`<div class="q1"><p>${md(D.base)} 가격 조정 오더 ${f(S.n)}대를 모두 따랐다면 · ${md(D.day)} 경매 결과로 계산</p>
+ let h=`<div class="q1"><p>${md(D.base)} 가격 조정 오더 ${f(S.n)}대를 모두 따랐다면 · ${md(D.day)} 경매 결과로 계산 (재고 화면 숫자는 ${md(D.day)} 경매 뒤 판정)</p>
  <b>${md(D.day)} 낙찰 <em>${f(S.w_all)}대</em> → <strong>${f(S.w_all_sim)}대</strong> <span class="up">${sg(dw,'대')}</span> · 낙찰률 <em>${pc(S.rt_all)}</em> → <strong>${pc(S.rt_sim)}</strong> · 수수료 <span class="up">${sg(fe,'억원')}</span>(VAT 별도)</b></div>
  <div class="q2">
   <div class="st"><span class="sn">1</span><h3>오더</h3><b>${f(S.n)}대</b><p>${md(D.base)} 경매 뒤 가격 조정 필요 재고로 판정된 차<br>희망가를 낙찰가 중앙값까지 내리라는 오더</p></div>
