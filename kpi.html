@@ -260,7 +260,7 @@ function later(){if(!q){q=1;requestAnimationFrame(run)}}new MutationObserver(lat
 if(document.readyState!=="loading")later();else document.addEventListener("DOMContentLoaded",later)})();</script><!--/EMPTY--><!--RG15--><script>(function(){
 var SK=/−|대비|차이|%|희망가 중앙값|±15%/;
 function n(s){var m=String(s).replace(/,/g,'').match(/(\d{2,6})/);return m?+m[1]:null}
-function f(v){return Math.round(v/10)*10}
+function f(v){return Math.floor(Math.round(v*1e6)/1e6+0.5)}
 function fm(v){return f(v).toLocaleString('ko-KR')}
 function rg(v){return '('+fm(v*0.85)+'~'+fm(v*1.15)+'만원)'}
 function mk(v){var s=document.createElement('span');s.className='rg15';s.textContent=' '+rg(v);return s}
@@ -287,7 +287,7 @@ function txt0(e){var t=(e.innerText!=null&&vis(e)?e.innerText:e.textContent)||''
  return t.replace(/^· | ·$/g,'')}
 function cellsOf(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children);return c.filter(function(x){return !(x.classList&&x.classList.contains('xlsw'))&&shown(x)}).map(txt)}
 function groups(){var G=[];
- [].forEach.call(document.querySelectorAll('table'),function(t){if(!vis(t)||t.closest('.xlsw'))return;
+ [].forEach.call(document.querySelectorAll('table'),function(t){if(!vis(t)||t.closest('.xlsw')||t.closest('.noxls'))return;/* 2026-12-16: 사양 비교표처럼 목록이 아닌 표는 내려받기 없음 */
   var hr=t.tHead&&t.tHead.rows.length?t.tHead.rows[t.tHead.rows.length-1]:(t.rows[0]&&t.rows[0].querySelector('th')?t.rows[0]:null);
   if(!hr)return;var body=[].filter.call(t.rows,function(r){return r!==hr&&!(t.tHead&&t.tHead.contains(r))&&r.style.display!=='none'&&!r.closest('.xlsw')});
   if(body.length<2)return;G.push({at:t,head:hr,rows:function(){return [].filter.call(t.rows,function(r){return r!==hr&&!(t.tHead&&t.tHead.contains(r))&&r.style.display!=='none'})}})});
