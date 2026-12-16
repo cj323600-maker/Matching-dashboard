@@ -294,7 +294,7 @@ function groups(){var G=[];
  [].forEach.call(document.querySelectorAll('.rw.h'),function(h){var P=h.parentElement;
   var rs=function(){return [].filter.call(P.children,function(x){return x!==h&&x.classList.contains('rw')&&!x.classList.contains('h')})};
   var r=rs();if(!r.length||!(vis(h)||vis(r[0])))return;G.push({at:vis(h)?h:r[0],head:h,rows:rs})});
- [].forEach.call(document.querySelectorAll('.olw'),function(w){if(!vis(w))return;var pv=w.previousElementSibling;
+ [].forEach.call(document.querySelectorAll('.olw'),function(w){if(!vis(w)||w.closest('.gc1'))return;/* 2026-12-16 사용자 지시: 공급 부족 차량 리스트 등급 카드(스테디셀러 등)는 내려받기 버튼 없음 */var pv=w.previousElementSibling;
   if(pv&&pv.classList.contains('xlsw'))pv=pv.previousElementSibling;
   var h=pv&&(pv.classList.contains('olh')?pv:pv.querySelector&&pv.querySelector('.olh'));
   var rs=function(){return [].filter.call(w.children,function(x){return x.classList.contains('orw')})};
