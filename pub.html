@@ -389,7 +389,18 @@ function save(i){var G=groups(),g=G[i];if(!g)return;var m=more(g);
  if(m){m.click();setTimeout(function(){var H=groups(),g2=H[i]||g;out(g2);
    var e=g2.at,c=null;for(var k=0;k<5&&e&&!c;k++){e=e.parentElement;if(e)c=[].filter.call(e.querySelectorAll('button'),function(x){return vis(x)&&/^\s*접기\s*$/.test(x.textContent)})[0]}
    if(c)c.click()},120)}else out(g)}
-function out(g){var rows=g.rows(),hd=g.head?cellsOf(g.head):[],D=rows.map(cellsOf);
+/* 2026-12-16 사용자 지시("회원사 이름 옆에 글자가 붙어 엑셀 필터를 못 한다"): 칸 안 꼬리표(.ch · .nt · .tg · .chip)는 따로 열로 나눔 */
+var CHS='.ch,.nt,.tg,.chip';
+function cellsX(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children);c=c.filter(function(x){return !(x.classList&&x.classList.contains('xlsw'))&&shown(x)});
+ return c.map(function(x){var ch=[].filter.call(x.querySelectorAll(CHS),function(y){return shown(y)&&y.textContent.trim()});if(!ch.length)return {t:txt(x),ch:[]};
+  var cl=x.cloneNode(true);[].forEach.call(cl.querySelectorAll(CHS),function(y){y.remove()});
+  var t=(cl.textContent||'').replace(/ /g,' ').replace(/\s+/g,' ').trim();
+  return {t:t,ch:ch.map(function(y){return {k:(y.className||'').trim(),v:y.textContent.replace(/\s+/g,' ').trim()}})}})}
+function out(g){var rows=g.rows(),hd0=g.head?cellsOf(g.head):[],X=rows.map(cellsX);
+ var nc=X.reduce(function(a,r){return Math.max(a,r.length)},hd0.length),K=[];for(var c=0;c<nc;c++){var ks=[];X.forEach(function(r){(r[c]?r[c].ch:[]).forEach(function(h){if(ks.indexOf(h.k)<0)ks.push(h.k)})});K.push(ks)}
+ var hd=[];for(c=0;c<nc;c++){hd.push(hd0[c]||'');K[c].forEach(function(k,j){hd.push((hd0[c]||'')+' 구분'+(K[c].length>1?' '+(j+1):''))})}
+ var D=X.map(function(r){var o=[];for(var c=0;c<nc;c++){var e=r[c];o.push(e?e.t:'');K[c].forEach(function(k){var h=e?e.ch.filter(function(z){return z.k===k})[0]:null;o.push(h?h.v:'')})}return o});
+ if(!g.head)hd=[];
  var n=Math.max(hd.length,D.reduce(function(a,r){return Math.max(a,r.length)},0));
  function pad(r){r=r.slice();while(r.length<n)r.push('');return r}
  var nm=title(g),d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
