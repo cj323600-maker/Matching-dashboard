@@ -137,7 +137,7 @@ window.addEventListener('load',()=>{go();[600,1500,3000,6000].forEach(t=>setTime
  <details class="nw" id="nw"><summary>＋ 새 요청 쓰기</summary>
   <div class="form">
    <div><label>보내는 팀</label><select id="fa" disabled></select></div><div><label>받는 팀</label><select id="fb"></select></div>
-   <div><label>대수 (대) 또는 개소</label><input id="fq" maxlength="20" placeholder="예: 14대"></div><div><label>기한 (경매일)</label><input id="fd" maxlength="12" value="12/16"></div>
+   <div><label>대수 (대) 또는 개소</label><input id="fq" maxlength="20" placeholder="예: 14대"></div><div><label>기한 (경매일)</label><input id="fd" maxlength="12" value="12/23"></div>
    <div class="w"><label>대상 (차 · 출품처 · 회원)</label><input id="fo" maxlength="60" placeholder="예: E클래스(5세대) 2020년식"></div>
    <div class="w"><label>요청 내용 (연락처 · 개인 이름은 적지 않기)</label><input id="fm" maxlength="200" placeholder="예: 다음 회차 14대 출품 예정, 살 회원 붙여 주기"></div>
   </div><button class="go" id="add">요청 보내기</button></details>
@@ -149,7 +149,7 @@ window.addEventListener('load',()=>{go();[600,1500,3000,6000].forEach(t=>setTime
 </div>
 </div>
 <script>
-var NEXT='12/16';var TEAMS=['출품영업','FC','법인영업','플랫폼매입','코오롱인증중고차(시너지)','경매운영','회원운영','전략기획'];
+var NEXT='12/23';var TEAMS=['출품영업','FC','법인영업','플랫폼매입','코오롱인증중고차(시너지)','경매운영','회원운영','전략기획'];
 /* 2026-12-07 사용자 지시: 구글 없이 팀 공유. 기록 한 건 = 공개 중계(ntfy.sh, 12시간 보관)로 보내는 한 줄. 자동 점검이 10분마다 track/req.json에 옮겨 쌓음(check/req_pull.js).
    화면은 보관분 + 중계 실시간 구독을 합쳐 시간 순으로 다시 계산. 팀 링크 ?tm=1~8(TEAMS 순서)로 들어오면 그 팀으로 기록. */
 var NT='kaa-erp-req-626782b61f7fb4e8',ARC='https://cj323600-maker.github.io/the-other-dashboard/track/req.json',MK='kaa_req_team';
