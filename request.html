@@ -169,10 +169,17 @@ function build(){EV.sort(function(a,b){return a.ts-b.ts});M={};
   var x=M[e.id];if(!x)return;if(e.s==9){if(e.by==='전략기획')delete M[e.id];return}var fin=0;var ok={0:[1,4],1:[2,5]}[x.s]||[];if(e.s!=null&&ok.indexOf(+e.s)>=0){x.s=+e.s;fin=e.r?1:0;if(fin)x.z=e.r;x.h.push({ts:e.ts,by:e.by,k:SN[e.s],r:fin?e.r:''});if(+e.s===2&&e.k){x.res={w:e.w,k:e.k,c:e.c,u:e.u}}}if(!fin&&e.s==null&&e.r!=null&&e.r!==''){x.r=e.r;x.rb=e.by;x.h.push({ts:e.ts,by:e.by,k:'회신',r:e.r})}x.u=e.ts});
  L=Object.keys(M).map(function(k){return M[k]}).sort(function(a,b){return b.u-a.u})}
 var dt=0;function draw(){clearTimeout(dt);dt=setTimeout(function(){build();led();note()},80)}
-function note(){var n=new Date();stl((live?'팀 공유 저장 연결됨':'팀 공유 저장 연결 중')+' · 요청 '+L.length+'건 · '+n.getHours()+':'+('0'+n.getMinutes()).slice(-2)+' 기준'+(me?' · 내 팀 '+me:(inbox().length?' · 올릴 요청 '+inbox().length+'건 대기':'')+' · 내 팀을 먼저 고르기'),live)}
-function send(e){e.n=Date.now().toString(36)+Math.random().toString(36).slice(2,8);e.by=me;var ts=Math.floor(Date.now()/1000);
- fetch('https://ntfy.sh/'+NT,{method:'POST',body:JSON.stringify(e)}).then(function(r){if(!r.ok)throw 0}).catch(function(){delete SEEN[e.n];EV=EV.filter(function(x){return x.n!==e.n});build();led();stl('보내지 못함 · 네트워크 확인 뒤 다시 누르기')});
- take(e,ts);draw()}
+function note(){var n=new Date(),pq=rq().length;if(pq){stl('공용 목록에 아직 못 올린 요청 '+pq+'건 · 20초마다 자동으로 다시 보내는 중');return}stl((live?'팀 공유 저장 연결됨':'팀 공유 저장 연결 중')+' · 요청 '+L.length+'건 · '+n.getHours()+':'+('0'+n.getMinutes()).slice(-2)+' 기준'+(me?' · 내 팀 '+me:(inbox().length?' · 올릴 요청 '+inbox().length+'건 대기':'')+' · 내 팀을 먼저 고르기'),live)}
+/* 2026-12-17 사용자 지적("요청을 넣어도 요청 목록에 안 올라간다"): 공용 중계(ntfy) 혼잡(429)으로 보내지 못하면 이전에는 그 요청을 지웠음.
+   이제 이 브라우저(kaa_req_q)에 보관하고 20초마다 한 건씩 다시 보냄. 화면에는 바로 보이고 상태 줄에 '아직 못 올린 요청 N건' 표시 */
+function rq(){try{return JSON.parse(localStorage.getItem('kaa_req_q')||'[]')}catch(x){return []}}
+function rqSet(q){try{localStorage.setItem('kaa_req_q',JSON.stringify(q))}catch(x){}}
+function post(e){return fetch('https://ntfy.sh/'+NT,{method:'POST',body:JSON.stringify(e)}).then(function(r){if(!r.ok)throw 0})}
+var rqBusy=0;function rqFlush(){var q=rq();if(!q.length||rqBusy)return;rqBusy=1;(function nx(){var q2=rq();if(!q2.length){rqBusy=0;note();return}post(q2[0]).then(function(){rqSet(rq().slice(1));note();setTimeout(nx,1500)},function(){rqBusy=0;note()})})()}
+function send(e){e.n=Date.now().toString(36)+Math.random().toString(36).slice(2,8);e.by=me;e.ts=Math.floor(Date.now()/1000);var ts=e.ts;
+ take(e,ts);draw();
+ post(e).catch(function(){var q=rq();q.push(e);rqSet(q);note();stl('요청을 공용 목록에 아직 올리지 못했습니다(중계 서버 혼잡) · 이 브라우저에 보관하고 20초마다 자동으로 다시 보냄')})}
+setInterval(rqFlush,2e4);
 function sub(){try{var es=new EventSource('https://ntfy.sh/'+NT+'/sse?since=12h');es.onopen=function(){live=1;note()};es.onerror=function(){live=0;note()};
  es.onmessage=function(m){try{var j=JSON.parse(m.data);if(j.event==='message'&&take(JSON.parse(j.message),j.time))draw()}catch(e){}}}catch(e){}}
 function pullArc(){fetch(ARC+'?_='+Math.floor(Date.now()/6e4)).then(function(r){return r.json()}).then(function(j){var c=0;(j.ev||[]).forEach(function(e){if(e&&e.n&&SEEN[e.n]&&e.m){EV.forEach(function(x){if(x.n===e.n&&x.m!==e.m){x.m=S(e.m,200);c++}});return}c+=take(e,e.ts)});if(c)draw()}).catch(function(){})}
@@ -215,7 +222,7 @@ document.getElementById('add').onclick=function(){if(!need())return;var v=functi
 document.getElementById('me').innerHTML='<option value="">팀 고르기</option>'+TEAMS.map(function(t){return '<option>'+t+'</option>'}).join('');document.getElementById('me').onchange=function(){setMe(this.value)};
 (function(){var q=/[?&]tm=(\d)/.exec(location.search),t='';if(q&&TEAMS[+q[1]-1])t=TEAMS[+q[1]-1];else{try{t=localStorage.getItem(MK)||''}catch(e){}}setMe(t)})();
 pullArc();setInterval(pullArc,3e5);sub();
-flush();
+rq().forEach(function(e){take(e,e.ts)});draw(); flush(); setTimeout(rqFlush,3000);
 
 (function(){if(parent===window)return;var id='req',l=0;function s(){var h=Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height)+8;if(h!=l){l=h;parent.postMessage({kaaH:h,id:id},'*')}}new ResizeObserver(s).observe(document.querySelector('.wrap'));addEventListener('load',s);s()})();
 </script><div id="dn" hidden></div><!--EMPTY--><style id="empty1214">.mtempty{text-align:center;padding:22px 12px;margin:8px 0;border:1px dashed #9AA0AA;border-radius:14px}
