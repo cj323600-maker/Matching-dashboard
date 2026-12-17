@@ -174,8 +174,10 @@ function note(){var n=new Date(),pq=rq().length;if(pq){stl('공용 목록에 아
    이제 이 브라우저(kaa_req_q)에 보관하고 20초마다 한 건씩 다시 보냄. 화면에는 바로 보이고 상태 줄에 '아직 못 올린 요청 N건' 표시 */
 function rq(){try{return JSON.parse(localStorage.getItem('kaa_req_q')||'[]')}catch(x){return []}}
 function rqSet(q){try{localStorage.setItem('kaa_req_q',JSON.stringify(q))}catch(x){}}
-var RLY='https://red-smoke-b900.cj323600.workers.dev/';function rpost(topic,msg){return fetch(RLY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'relay',topic:topic,msg:msg})}).then(function(r){if(!r.ok)throw 0}).catch(function(){return fetch('https://ntfy.sh/'+topic,{method:'POST',body:msg}).then(function(r){if(!r.ok)throw 0})})}   /* 2026-12-17: 회사 IP가 ntfy 하루 한도(IP당 250건)를 넘어도 올라가게 중계 서버를 먼저 거치고, 안 되면 바로 보냄 */
-function post(e){return rpost(NT,JSON.stringify(e))}
+var RLY='https://red-smoke-b900.cj323600.workers.dev/';function putW(ch,o){return fetch(RLY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'put',ch:ch,ev:o})}).then(function(r){if(!r.ok)throw 0})}
+function getW(ch){return fetch(RLY+'?ch='+ch+'&since=0&_='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){return j.ev||[]})}
+/* 2026-12-17: ntfy는 회사 IP · Cloudflare IP 모두 하루 보내기 한도(429)에 걸려, 기록은 중계 서버의 저장소(Cloudflare KV)에 먼저 보관하고 안 되면 ntfy로 바로 보냄. 읽기도 저장소를 15초마다 */
+function post(e){return putW('req',e).catch(function(){return fetch('https://ntfy.sh/'+NT,{method:'POST',body:JSON.stringify(e)}).then(function(r){if(!r.ok)throw 0})})}
 var rqBusy=0;function rqFlush(){var q=rq();if(!q.length||rqBusy)return;rqBusy=1;(function nx(){var q2=rq();if(!q2.length){rqBusy=0;note();return}post(q2[0]).then(function(){rqSet(rq().slice(1));note();setTimeout(nx,1500)},function(){rqBusy=0;note()})})()}
 function send(e){e.n=Date.now().toString(36)+Math.random().toString(36).slice(2,8);e.by=me;e.ts=Math.floor(Date.now()/1000);var ts=e.ts;
  take(e,ts);draw();
@@ -222,7 +224,8 @@ document.getElementById('add').onclick=function(){if(!need())return;var v=functi
 ['fa','fb'].forEach(function(id){document.getElementById(id).innerHTML=TEAMS.map(function(t){return '<option>'+t+'</option>'}).join('')});
 document.getElementById('me').innerHTML='<option value="">팀 고르기</option>'+TEAMS.map(function(t){return '<option>'+t+'</option>'}).join('');document.getElementById('me').onchange=function(){setMe(this.value)};
 (function(){var q=/[?&]tm=(\d)/.exec(location.search),t='';if(q&&TEAMS[+q[1]-1])t=TEAMS[+q[1]-1];else{try{t=localStorage.getItem(MK)||''}catch(e){}}setMe(t)})();
-pullArc();setInterval(pullArc,3e5);sub();
+function pollW(){getW('req').then(function(L){var k=0;L.forEach(function(e){k+=take(e,e.ts)});if(k)draw()}).catch(function(){})}
+pullArc();setInterval(pullArc,3e5);sub();pollW();setInterval(function(){if(!document.hidden)pollW()},15e3);
 rq().forEach(function(e){take(e,e.ts)});draw(); flush(); setTimeout(rqFlush,3000);
 
 (function(){if(parent===window)return;var id='req',l=0;function s(){var h=Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height)+8;if(h!=l){l=h;parent.postMessage({kaaH:h,id:id},'*')}}new ResizeObserver(s).observe(document.querySelector('.wrap'));addEventListener('load',s);s()})();
