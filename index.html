@@ -665,7 +665,7 @@ let asel=null;
 const BMAX=10, BMIN=4, bLab=N=>{const R=BAL.rounds;return `최근 ${N}개 회차 · ${R[0]}~${R[R.length-1]}`};
 const bSl=()=>`<div class="lg" style="padding-top:0"><span>기간 <b>${bLab(BAL.N)}</b> (고정)</span></div>`;   /* 2026-12-18 v2 0-2: 운영 화면 기간 고정 */
 function setB(N){const go=()=>{BAL=BALW[N].bal; REACT=BALW[N].react; _reb=0; BKM.m=null; bsel=null; asel=null; ttr=null; render();};
-  if(BALW[N]) return go(); const sc=document.createElement('script'); sc.src='balw/'+N+'.js?v=261218024948'; sc.onload=go; sc.onerror=()=>{const e=document.querySelector('.wsl .wlb'); if(e) e.textContent='기간 자료를 불러오지 못했습니다';}; document.head.appendChild(sc);}
+  if(BALW[N]) return go(); const sc=document.createElement('script'); sc.src='balw/'+N+'.js?v=261218030921'; sc.onload=go; sc.onerror=()=>{const e=document.querySelector('.wsl .wlb'); if(e) e.textContent='기간 자료를 불러오지 못했습니다';}; document.head.appendChild(sc);}
 /* 2026-12-04 사용자 지시: 경매운영사업부 = 신규 회원 · 기존 회원. 기존 회원은 차종이 아니라 회원 축(전체 · 수출 · 내수). 비활성 회원 중 유찰 차종을 받아 갈 수 있는 회원사를 찾아 오더 */
 let omk='전체', oview='m', omore=false;
 const BKM=()=>{if(BKM.m)return BKM.m;REB(BAL);const m={};BAL.side.member.concat(BAL.side.price).forEach((c,i)=>{m[c.k]=[c,i]});return BKM.m=m};
@@ -724,7 +724,7 @@ function renderOvw(){const O=OVW,M=TOP.meta,T=TOP.mk['전체'],tw=T.reduce((a,r)
      gr,['회차 낙찰대수 증가','팀별 이행 실적 비교'])
    +card('2','adj','가격 조정 필요 재고',`${f(O.tot.p)}<small>대</small>`,`현재 유찰 재고 ${f(O.car)}대 중 · ${O.urgK}회 이상 유찰 ${f(O.urg)}대`,
      '희망가가 낙찰가 중앙값보다 높은 유찰 차량의 조정 근거 제시',TM,
-     [`출품처에 조정 폭 안내(${O.urgK}회 이상 유찰 차량 먼저)`,'요청 리스트에 결과 기록'],
+     [`출품처에 같은 조건 낙찰가 범위 안내(${O.urgK}회 이상 유찰 차량 먼저)`,'요청 리스트에 결과 기록'],
      ['재출품 감소 · 낙찰률 상승'])
    +`</div></section>`;
   h+=`<section class="ovs s2"><header><h2>2. 경매운영사업부</h2><span>희망가는 적정한데 응찰 회원이 없어 유찰된 차량에 회원 연결 · 회원 부족 차량 ${f(O.tot.m)}대</span></header><div class="ovg">`
@@ -775,7 +775,7 @@ function render(){sbOn(); if(!FRS[mode]) yShut(); if(FRS[mode]) return renderFra
   const it=D.g.map(g=>{const t=g.u.filter(u=>u.v==='강함'&&main(u)).length, c=g.u.filter(u=>(u.v==='약함'||u.v==='중단')&&main(u)).length; return {v:g.w,k:'g:'+g.g,t:g.g,s:f(g.w)+'대',m:(t?'더 가져올 차 '+t+'종':'')+(t&&c?' · ':'')+(c?'수요 약함 '+c+'종':''),c:(W&&g.g===grp?'cur ':'')+(t?(t>=3?'t-take':'t-take2'):(c?'t-chk':'t-hold2'))}});
   const H1=(W&&!FO.o)?(TMH.o||340):340;   /* 2026-12-01 사용자 지시: 아래 영업 오더 목록이 접혀 있으면 칸 그림을 키움 */
   p1+=`<div class="tm" style="height:${H1}px">${tiles(it,H1,pw)}</div><div class="lg"><span><i style="background:var(--b1)"></i>더 가져올 차가 있는 차군</span><span><i style="background:var(--w1)"></i>수요 약함만 있는 차군</span><span><i style="background:var(--g1)"></i>지시 없음</span><span>칸 크기 = ${mk} 낙찰 대수 · 누르면 차종</span></div>`;
-  p1+=`<div class="gap" style="margin-top:14px"></div><details class="fd" data-fd="o"${FO.o?' open':''}><summary><h2>이번 주 영업 오더 · 세부모델 × 연식 <small class="cnt">${fl.length}건 · 경매 1회당 ${f(fl.reduce((a,x)=>a+x[0].q,0))}대</small></h2></summary><div class="list">`+(fl.length?fl.map(x=>fineRow(x[0],`data-k="f:${x[1]}"`,sel&&sel.fine===x[1])).join(''):`<div class="row"><span>해당 없음</span></div>`)+`</div><div class="lg"><span>출품 10대 이상 · 낙찰률 55% 초과 · 신뢰도 80% 이상 · 신뢰도 높은 순${mk==='전체'?'':' · '+mk+' 회원사가 낙찰의 절반 '+(mk==='수출'?'이상':'미만')+'을 사 간 차'}</span></div></details><a class="lnk tofull" href="./detail.html">판정 근거 표 (상세 화면) ›</a><a class="lnk tofull" href="./guide.html">설계 핵심 한 장 ›</a>`;
+  p1+=`<div class="gap" style="margin-top:14px"></div><details class="fd" data-fd="o"${FO.o?' open':''}><summary><h2>이번 주 영업 오더 · 세부모델 × 연식 <small class="cnt">${fl.length}건 · 경매 1회당 ${f(fl.reduce((a,x)=>a+x[0].q,0))}대</small></h2></summary><div class="list">`+(fl.length?fl.map(x=>fineRow(x[0],`data-k="f:${x[1]}"`,sel&&sel.fine===x[1])).join(''):`<div class="row"><span>해당 없음</span></div>`)+`</div><div class="lg"><span>출품 10대 이상 · 낙찰률 55% 초과 · 신뢰도 80% 이상 · 신뢰도 높은 순${mk==='전체'?'':' · '+mk+' 회원사가 낙찰의 절반 '+(mk==='수출'?'이상':'미만')+'을 사 간 차'}</span></div></details><a class="lnk tofull" href="./guide.html">설계 핵심 한 장 ›</a>`;
   // 2단계
   let p2='';
   if(grp){const G=D.g.find(g=>g.g===grp), top=G.u.slice(0,14), rest=G.u.slice(14).reduce((a,u)=>a+u.w,0);
@@ -799,7 +799,7 @@ function sheet(u){const t=u.v==='강함', c=u.v==='약함'||u.v==='중단';
    <details class="more"><summary>많이 사 간 나라 · 회원사 · 연식 1년 단위 표</summary>${u.ct.length?`<div class="sh4">많이 사 간 나라 (대)</div>`+u.ct.map(x=>`<div class="br"><span>${x[0]}</span><u><i style="width:${x[1]/mxc*100}%"></i></u><b>${f(x[1])}대</b></div>`).join(''):''}
    ${buyers(u.tb,u.w)}${segT(u.seg)}</details><button class="lnk" data-pop="${u.nm}|${u.yr}">${u.nm} ${u.yr} 판정 세부 근거 보기 ›</button><button class="cls" data-close="1">닫기</button></div>`;}
 // 세부 근거 팝업: 상세 화면을 한 번만 미리 불러 두고(숨김), 누르면 차종만 바꿔 바로 보여 줌(2026-11-26 사용자 지적: 매번 새로 불러와 느림)
-let popReady=false, popWant=null; const POPV='261218024948';
+let popReady=false, popWant=null; const POPV='261218030921';
 const popUrl=k=>'about:blank';   /* 2026-12-18 v2 0-2: 구버전 엔진(detail.html) 연결 끊음 */
 function popFrame(){let d=document.getElementById('popf'); if(!d){d=document.createElement('div'); d.id='popf'; d.className='off wait'; d.innerHTML=`<div class="pl">세부 근거를 불러오는 중</div><iframe title="차량 선정 세부 근거"></iframe><button data-popx="1" aria-label="세부 근거 닫기">닫기 ✕</button>`; document.body.appendChild(d);
     const fr=d.querySelector('iframe'); fr.addEventListener('load',()=>{popReady=true; d.classList.remove('wait'); if(popWant&&!decodeURIComponent(fr.src).endsWith('#pop='+popWant)) fr.src=popUrl(popWant);}); fr.src=popUrl(popWant||'_');} return d;}
