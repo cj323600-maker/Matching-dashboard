@@ -484,7 +484,7 @@ const OKS={}; if(TOP0) Object.values(TOP0.mk).forEach(L=>L.forEach(r=>{OKS[r.mod
 const CONX=c=>{if(OKS[c.k]) return {v:'p',ok:1,h:`<div class="ord c kq"><small>결론</small><p class="kq1">확보 대상 · 초회 출품 희망가 조정 요청(출품처)</p><p class="kq2">차량 ${f(c.n)}대 중 ${f(c.w)}대 낙찰(차량 기준 ${(c.w/c.n*100).toFixed(1)}%) · 차량 1대당 평균 ${(c.runs/c.n).toFixed(1)}회 출품 · 출품 회 기준 ${c.rate.toFixed(1)}%</p></div>`};
   if(c.vm==null||!c.un) return null;   /* 2026-12-04 사용자 승인: 유찰 차량 분석과 같은 판정(mt_verdict.py). 남은 유찰 차량 전부를 가격 조정 · 회원 부족 · 차량 상태 확인 · 판단 불가로 나눠 많은 쪽으로 */
   const v=c.vp>c.vm?'p':c.vm>0?'m':c.vo>0?'o':c.vc>0?'c':c.vs>0?'s':'n';   /* 2026-12-18 v2 2단계: 관찰 · 표본 부족 */
-  const a={p:'가격 조정 · 희망가를 낙찰가 중앙값 수준으로 조정 요청(출품처)',m:'회원 부족 · 회원 모집 요청(회원운영팀)',o:'관찰 · 다음 회차 결과 확인 뒤 판단',c:'차량 상태 확인 · 요청 보류',s:'표본 부족 · 같은 조건 낙찰이 적어 요청 보류',n:'판단 불가 · 요청 보류'}[v];
+  const a={p:'가격 조정 · 희망가를 낙찰가 범위(중앙값 +15%) 안으로 조정 요청(출품처)',m:'회원 부족 · 회원 모집 요청(회원운영팀)',o:'관찰 · 다음 회차 결과 확인 뒤 판단',c:'차량 상태 확인 · 요청 보류',s:'표본 부족 · 같은 조건 낙찰이 적어 요청 보류',n:'판단 불가 · 요청 보류'}[v];
   const b=`남은 유찰 차량 ${f(c.un)}대 중 가격 조정 ${f(c.vp)}대 · 회원 부족 ${f(c.vm)}대 · 관찰 ${f(c.vo||0)}대 · 차량 상태 확인 ${f(c.vc)}대 · 표본 부족 ${f(c.vs||0)}대 · 판단 불가 ${f(c.vn)}대`;
   return {v,h:`<div class="ord c kq"><small>결론</small><p class="kq1">${a}</p><p class="kq2">${b}</p></div>`};};
 const CON=c=>{const x=CONX(c);return x?x.h:''};
@@ -509,13 +509,13 @@ function renderBal(){REB(BAL);const W=wide(), B=BAL, R=B.rounds, ln=Math.round(B
   const col=(k,cls,nm,ds)=>{const S=B.sum[k], A=B.side[k], o=k==='member'?0:B.side.member.length;return `<section class="gc1 ${cls}"><header><b>${nm}</b><em>${f(S.cars)}종</em><span>${ds}<br>모자란 낙찰 경매 1회당 ${f(per(S.q))}대</span></header><div class="olhs">${bh}${k==='price'?bh.replace('class="olh"','class="olh o2"'):''}</div><div class="olw">${A.map((c,j)=>brow(c,o+j,j)).join('')}</div></section>`};
   const one=bview==='price'; let p=`<div class="sec"><h2>${one?`경매영업사업부 · 출품처 가격 조정 <small class="tot">희망가 높은 유찰 차 ${f(B.sum.price.cars)}종</small>`:`수급 판정 · 출품 회 기준 낙찰률 ${lw}% 미만 차 <small class="tot">차종 총 ${f(B.sum.member.cars+B.sum.price.cars)}종</small>`}</h2></div>${bSl()}
    <div class="lg" style="padding-top:0"><span>출품 회 기준 = 낙찰 ÷ 출품 횟수(재출품 포함) · 차량 기준 = 공급 부족 차량 리스트와 같은 기준 · 순위 = 모자란 낙찰 많은 순 · 세로선 = ${ln}%</span></div>
-   <div class="gcs b2${one?' one':''}">${col('member','gM','회원운영팀 요청',`회원 감소 ${f(B.mem3.dec.cars)}종 · 출품 차량 급증 ${f(B.mem3.sup.cars)}종 · 재출품 누적 ${f(B.mem3.rep.cars)}종 · 원인 확인 ${f(B.mem3.chk.cars)}종`)}${col('price','gP','출품처 가격 조정 요청','남은 유찰 차량 희망가가 낙찰가 중앙값보다 5% 넘게 높음 · 희망가 조정')}</div>`;
+   <div class="gcs b2${one?' one':''}">${col('member','gM','회원운영팀 요청',`회원 감소 ${f(B.mem3.dec.cars)}종 · 출품 차량 급증 ${f(B.mem3.sup.cars)}종 · 재출품 누적 ${f(B.mem3.rep.cars)}종 · 원인 확인 ${f(B.mem3.chk.cars)}종`)}${col('price','gP','출품처 가격 조정 요청','남은 유찰 차량 희망가가 낙찰가 중앙값보다 15% 넘게 높음 · 희망가 조정')}</div>`;
   let pop=''; const c=bsel!=null?L[bsel]:null;
   if(c){const m=c.side==='member', hp=c.hopen?Math.round(c.hi/c.hopen*100):0;
     const LOSTM=m?`<div class="cl2 lm"><b>빠진 회원 ${f(c.lap)}개소 · 많이 사 간 순</b><table><thead><tr><th>회원</th><th>구분</th><th>이 차 낙찰 (대)</th><th>마지막 낙찰</th></tr></thead><tbody>${c.lst.map(b=>`<tr><td>${b[0]}</td><td>${b[2]}</td><td>${b[1]}</td><td>${b[3]}</td></tr>`).join('')||'<tr><td colspan="4">해당 없음</td></tr>'}</tbody></table></div>`:'';
     pop=`<div class="tpd" data-bclose="1"></div><div class="tp tp1" role="dialog" aria-modal="true"><button class="tpx" data-bclose="1" aria-label="닫기">×</button>
      <div class="h3r"><h3>${c.m} ${c.y}년식</h3></div><span class="tg t-chk">${(CONX(c)||{}).ok?'공급 부족 차량 리스트 확보 대상 · 출품처 가격 조정 요청':(CONX(c)||{}).v==='p'?'출품처 가격 조정 요청':(CONX(c)||{}).v==='m'?'회원운영팀 회원 모집 요청':(CONX(c)||{}).v==='c'?'차량 상태 확인 · 요청 보류':(CONX(c)||{}).v==='n'?'판단 불가 · 요청 보류':m?(c.why==='chk'?'요청 보류 · 원인 확인 필요':c.why==='sup'?'회원운영팀 + 출품 조직 요청 · 출품 차량 급증':c.why==='rep'?'출품 조직 요청 · 재출품 누적':'회원운영팀 요청 · 회원 감소'):'출품처 가격 조정 요청'}</span>
-     ${CON(c)}<!--RQB-->${LOSTM}${CARS(c)}<details class="kqd"><summary>근거 보기 ›</summary><div class="ord c"><small>${m?'원인 · 요청':'요청'}</small>${m?whySay(c):UL([`남은 유찰 차량 ${f(c.un)}대 중 가격 조정 차량 ${f(c.unhi)}대`,`출품처: 위 표의 가격 조정 차량 ${f(c.unhi)}대 희망가를 낙찰가 중앙값 수준으로 조정`])}</div>
+     ${CON(c)}<!--RQB-->${LOSTM}${CARS(c)}<details class="kqd"><summary>근거 보기 ›</summary><div class="ord c"><small>${m?'원인 · 요청':'요청'}</small>${m?whySay(c):UL([`남은 유찰 차량 ${f(c.un)}대 중 가격 조정 차량 ${f(c.unhi)}대`,`출품처: 위 표의 가격 조정 차량 ${f(c.unhi)}대 희망가를 낙찰가 범위(중앙값 +15%) 안으로 조정`])}</div>
      ${m?`<div class="fx"><div class="hi"><span>출품 회 기준 낙찰률</span><b>${c.pr?(c.pw/c.pr*100).toFixed(1)+'%':'-'} → ${c.rate.toFixed(1)}%</b><small>직전 → 최근 ${NR}개 회차 · 차량 기준 ${(c.w/c.n*100).toFixed(1)}%</small></div><div><span>낙찰 회원 (개소)</span><b>${f(c.pb)} → ${f(c.buyers)}</b><small>직전 → 최근 ${NR}개 회차</small></div><div><span>차량 (대)</span><b>${f(c.pn)} → ${f(c.n)}</b><small>출품 ${f(c.pr)} → ${f(c.runs)}회</small></div></div>`
        :`<div class="fx"><div class="hi"><span>출품 회 기준 낙찰률</span><b>${c.rate.toFixed(1)}%</b><small>출품 ${f(c.runs)}회 중 ${f(c.w)}대 · 차량 ${f(c.n)}대 기준 ${(c.w/c.n*100).toFixed(1)}%</small></div><div><span>가격 조정 차량</span><b>${f(c.unhi)}대</b><small>낙찰가 중앙값이 있는 남은 유찰 차량 ${f(c.unc)}대 중</small></div><div><span>낙찰가 중앙값</span><b>${f(c.med)}</b><small>만원</small></div></div>`}
      <div class="fx"><div><span>모자란 낙찰</span><b>${f(c.q)}대</b><small>낙찰률 ${ln}%까지</small></div><div><span>낙찰 중 수출 · 내수</span><b>${f(c.ex)} · ${f(c.dm)}대</b><small>낙찰 ${f(c.w)}대</small></div><div><span>${m?'낙찰가 중앙값':'낙찰 회원'}</span><b>${m?f(c.med):f(c.buyers)+'개소'}</b><small>${m?'만원':'최근 '+NR+'개 회차'}</small></div></div>
@@ -665,7 +665,7 @@ let asel=null;
 const BMAX=10, BMIN=4, bLab=N=>{const R=BAL.rounds;return `최근 ${N}개 회차 · ${R[0]}~${R[R.length-1]}`};
 const bSl=()=>`<div class="lg" style="padding-top:0"><span>기간 <b>${bLab(BAL.N)}</b> (고정)</span></div>`;   /* 2026-12-18 v2 0-2: 운영 화면 기간 고정 */
 function setB(N){const go=()=>{BAL=BALW[N].bal; REACT=BALW[N].react; _reb=0; BKM.m=null; bsel=null; asel=null; ttr=null; render();};
-  if(BALW[N]) return go(); const sc=document.createElement('script'); sc.src='balw/'+N+'.js?v=261219082157'; sc.onload=go; sc.onerror=()=>{const e=document.querySelector('.wsl .wlb'); if(e) e.textContent='기간 자료를 불러오지 못했습니다';}; document.head.appendChild(sc);}
+  if(BALW[N]) return go(); const sc=document.createElement('script'); sc.src='balw/'+N+'.js?v=261219083030'; sc.onload=go; sc.onerror=()=>{const e=document.querySelector('.wsl .wlb'); if(e) e.textContent='기간 자료를 불러오지 못했습니다';}; document.head.appendChild(sc);}
 /* 2026-12-04 사용자 지시: 경매운영사업부 = 신규 회원 · 기존 회원. 기존 회원은 차종이 아니라 회원 축(전체 · 수출 · 내수). 비활성 회원 중 유찰 차종을 받아 갈 수 있는 회원사를 찾아 오더 */
 let omk='전체', oview='m', omore=false;
 const BKM=()=>{if(BKM.m)return BKM.m;REB(BAL);const m={};BAL.side.member.concat(BAL.side.price).forEach((c,i)=>{m[c.k]=[c,i]});return BKM.m=m};
@@ -799,7 +799,7 @@ function sheet(u){const t=u.v==='강함', c=u.v==='약함'||u.v==='중단';
    <details class="more"><summary>많이 사 간 나라 · 회원사 · 연식 1년 단위 표</summary>${u.ct.length?`<div class="sh4">많이 사 간 나라 (대)</div>`+u.ct.map(x=>`<div class="br"><span>${x[0]}</span><u><i style="width:${x[1]/mxc*100}%"></i></u><b>${f(x[1])}대</b></div>`).join(''):''}
    ${buyers(u.tb,u.w)}${segT(u.seg)}</details><button class="lnk" data-pop="${u.nm}|${u.yr}">${u.nm} ${u.yr} 판정 세부 근거 보기 ›</button><button class="cls" data-close="1">닫기</button></div>`;}
 // 세부 근거 팝업: 상세 화면을 한 번만 미리 불러 두고(숨김), 누르면 차종만 바꿔 바로 보여 줌(2026-11-26 사용자 지적: 매번 새로 불러와 느림)
-let popReady=false, popWant=null; const POPV='261219082157';
+let popReady=false, popWant=null; const POPV='261219083030';
 const popUrl=k=>'about:blank';   /* 2026-12-18 v2 0-2: 구버전 엔진(detail.html) 연결 끊음 */
 function popFrame(){let d=document.getElementById('popf'); if(!d){d=document.createElement('div'); d.id='popf'; d.className='off wait'; d.innerHTML=`<div class="pl">세부 근거를 불러오는 중</div><iframe title="차량 선정 세부 근거"></iframe><button data-popx="1" aria-label="세부 근거 닫기">닫기 ✕</button>`; document.body.appendChild(d);
     const fr=d.querySelector('iframe'); fr.addEventListener('load',()=>{popReady=true; d.classList.remove('wait'); if(popWant&&!decodeURIComponent(fr.src).endsWith('#pop='+popWant)) fr.src=popUrl(popWant);}); fr.src=popUrl(popWant||'_');} return d;}
