@@ -197,7 +197,7 @@ html body .rrb:hover{background:#1B64DA;color:#fff;border-color:#1B64DA}
 html body td.rrc,html body th.rrc{text-align:center!important;width:1%;white-space:nowrap}
 html body .rw.rrw{position:relative!important;padding-right:66px!important}
 html body .rw.rrw>.rrs{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
-@media(max-width:760px){html body td.rrc{text-align:left!important}}
+@media(max-width:760px){html body td.rrc{text-align:left!important}@media(max-width:760px){html body td.rrc{grid-column:1/-1!important;width:auto!important;white-space:normal!important;justify-content:flex-end!important}html body td.rrc::before{content:none!important}}html body table.cmp th{white-space:normal!important;word-break:keep-all}@media(max-width:1400px){html body table.cmp td,html body table.cmp th{padding-left:6px!important;padding-right:6px!important}}}
 </style><script id="rowreqjs">(function(){
 var TEAMS=['출품영업','FC','법인영업','플랫폼매입','코오롱인증중고차(시너지)','경매운영','회원운영','전략기획'];
 function mode(){var p=new URLSearchParams(location.search).get('p');if(p)return p;var f=location.pathname.split('/').pop();
