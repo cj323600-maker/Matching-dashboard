@@ -55,7 +55,7 @@ function draw(){document.getElementById('rl').innerHTML=TEAMS.map(function(t,i){
  document.getElementById('ih').textContent=t;document.getElementById('is').textContent='받은 요청 '+my.length+'건 · 처리 중 '+open.length+'건';
  document.getElementById('steps').innerHTML=(open.length?open.map(card).join(''):'<div class="none">처리할 요청 없음</div>')+'<button class="go" data-go="1">요청 리스트에서 처리</button>';
  b.dataset.k='t'+cur;b.style.display='block';b.innerHTML=open.length?'<b>'+SN[open[0].s]+'</b>'+esc(open[0].o):'<b>여유</b>처리할 요청 없음'}
-function openTeam(i){cur=i;draw();window.__focusRoom&&window.__focusRoom('t'+i);var t=TEAMS[i],my=L.filter(function(x){return x.b===t});
+function openTeam(i){cur=i;draw();var t=TEAMS[i],my=L.filter(function(x){return x.b===t});
  document.getElementById('pc').style.background=AC[i];document.getElementById('pt').textContent=t+' · 받은 요청 '+my.length+'건';
  document.getElementById('pb').innerHTML='<div class="ps" style="margin-bottom:6px">'+pills(cnt(t))+'</div>'+[0,1,5,2].map(function(s){var g=my.filter(function(x){return x.s===s});return g.length?'<div class="grp">'+SN[s]+' '+g.length+'건</div>'+g.map(card).join(''):''}).join('')+(my.length?'':'<div class="none">받은 요청 없음</div>')+'<button class="go" data-go="1">요청 리스트에서 처리</button>';
  document.getElementById('pop').classList.add('on')}
@@ -79,11 +79,11 @@ const R = new THREE.WebGLRenderer({antialias: true});
 R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.08; R.outputColorSpace = THREE.SRGBColorSpace; host.appendChild(R.domElement);
 const S = new THREE.Scene(); S.background = new THREE.Color('#E9E6E1');
-const CAM = new THREE.PerspectiveCamera(26, 1, 1, 600); CAM.position.set(70, 66, 80);
+const CAM = new THREE.PerspectiveCamera(26, 1, 6, 400); CAM.position.set(70, 66, 80);
 const OC = new OrbitControls(CAM, R.domElement); OC.target.set(0, 3, -2); OC.enableDamping = true; OC.maxPolarAngle = 1.2; OC.minPolarAngle = .4; OC.minDistance = 40; OC.maxDistance = 220; OC.zoomToCursor = true;
 S.add(new THREE.HemisphereLight('#FFF8EE', '#C9BBA8', 1.5));
 const SUN = new THREE.DirectionalLight('#FFF1DC', 2.2); SUN.position.set(-40, 90, 60); SUN.castShadow = true; SUN.shadow.mapSize.set(2048, 2048);
-Object.assign(SUN.shadow.camera, {left: -60, right: 60, top: 60, bottom: -60, near: 10, far: 250}); SUN.shadow.bias = -.0004; SUN.shadow.normalBias = .03; S.add(SUN);
+Object.assign(SUN.shadow.camera, {left: -60, right: 60, top: 60, bottom: -60, near: 10, far: 250}); SUN.shadow.bias = -.0012; SUN.shadow.normalBias = .06; SUN.shadow.mapSize.set(2048, 2048); S.add(SUN);
 
 const MC = {}; const mat = (c, o = {}) => { const k = c + JSON.stringify(o); return MC[k] || (MC[k] = new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: .6}, o))); };
 const sh = m => { m.castShadow = m.receiveShadow = true; return m; };
@@ -99,20 +99,20 @@ const WOOD = tex(g => { g.fillStyle = '#C99B6D'; g.fillRect(0, 0, 256, 256); for
   for (let i = 0; i < 300; i++) { g.fillStyle = 'rgba(110,70,35,.08)'; g.fillRect(Math.random() * 256, Math.random() * 256, 30, 1); } }, 6);
 const CONC = tex(g => { g.fillStyle = '#D9D6D0'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 1500; i++) { const v = 190 + Math.random() * 40 | 0; g.fillStyle = `rgba(${v},${v - 3},${v - 8},.35)`; g.fillRect(Math.random() * 256, Math.random() * 256, 2, 2); } }, 4);
 const RUG = (a, b, c) => tex(g => { g.fillStyle = a; g.fillRect(0, 0, 256, 256); g.fillStyle = b; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) g.fillRect(i * 64, j * 64, 64, 64); g.strokeStyle = c; g.lineWidth = 10; g.strokeRect(8, 8, 240, 240); });
-const flat = (w, d, t, x, y, z, p = S, ry = 0) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({map: t, roughness: .9})); o.rotation.x = -Math.PI / 2; o.rotation.z = ry; o.position.set(x, y, z); o.receiveShadow = true; p.add(o); return o; };
+const flat = (w, d, t, x, y, z, p = S, ry = 0) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({map: t, roughness: .9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2})); o.rotation.x = -Math.PI / 2; o.rotation.z = ry; o.position.set(x, y, z); o.receiveShadow = true; p.add(o); return o; };
 
 // ── 건물 껍데기: 바닥판(단면 띠) · 낮게 자른 벽 · 창 · 2층 메자닌 · 계단 · 유리 난간 ──
 const W = 64, D = 44, H2 = 6.4, WALL = mat('#F4EFE7', {roughness: .8}), TRIM = mat('#FFFFFF', {roughness: .6});
 rb(W + 2, 1.6, D + 2, 1.2, mat('#A99B88', {roughness: .9}), 0, -1.6, 0);                 // 단면 띠(흙 · 기초)
 rb(W + 1.4, .3, D + 1.4, 1, mat('#E7E1D7'), 0, -.3, 0);
-flat(W, D, WOOD, 0, .02, 0);
+flat(W, D, WOOD, 0, .08, 0);
 bx(W, 3.2, .6, WALL, 0, 0, -D / 2 + .3); bx(.6, 3.2, D, WALL, -W / 2 + .3, 0, 0);       // 뒤 · 왼쪽 바깥벽(낮게 자름)
 for (let i = 0; i < 5; i++) { const x = -W / 2 + 8 + i * 12; bx(5, 2, .7, mat('#BFD6EA', {roughness: .1, metalness: .2, transparent: true, opacity: .7}), x, .8, -D / 2 + .3); }
 for (let i = 0; i < 3; i++) bx(.7, 2, 5, mat('#BFD6EA', {roughness: .1, metalness: .2, transparent: true, opacity: .7}), -W / 2 + .3, .8, -D / 2 + 9 + i * 12);
 // 2층 메자닌(뒤쪽 절반)
 const MZ = {x0: -W / 2, x1: W / 2, z0: -D / 2, z1: -2};
 rb(W, .7, MZ.z1 - MZ.z0, .3, mat('#F2EEE8'), 0, H2 - .7, (MZ.z0 + MZ.z1) / 2);
-flat(W - .4, MZ.z1 - MZ.z0 - .4, WOOD, 0, H2 + .01, (MZ.z0 + MZ.z1) / 2);
+flat(W - .4, MZ.z1 - MZ.z0 - .4, WOOD, 0, H2 + .08, (MZ.z0 + MZ.z1) / 2);
 bx(W, 3, .6, WALL, 0, H2, -D / 2 + .3); bx(.6, 3, MZ.z1 - MZ.z0, WALL, -W / 2 + .3, H2, (MZ.z0 + MZ.z1) / 2);
 [-W / 2 + 10, -8, 8, W / 2 - 10].forEach(x => cy(.35, .35, H2 - .7, TRIM, x, 0, MZ.z1 - .4, S, 16));     // 기둥
 const GL = mat('#DDEBF5', {roughness: .05, metalness: .1, transparent: true, opacity: .35}), RAIL = mat('#2B2B2B', {roughness: .4, metalness: .6});
@@ -122,8 +122,8 @@ for (let i = 0; i < 12; i++) rb(5, .3, 1.15, .1, mat('#D8B48A'), W / 2 - 4, i * 
 bx(.08, 1.1, 14, GL, W / 2 - 6.6, H2 / 2, MZ.z1 + 6.3).rotation.x = Math.atan2(H2, 13.8);
 // 칸막이 벽(낮게)
 const part = (x, z, w, d, y = 0) => bx(w, 2.4, d, WALL, x, y, z);
-part(-18, 6, .4, 14); part(-4, 6, .4, 14); part(10, 6, .4, 14);
-part(-10, -12, .4, 18, H2); part(10, -12, .4, 18, H2);
+part(-18, 8.5, .4, 9); part(-4, 8.5, .4, 9); part(10, 8.5, .4, 9);
+part(-10, -14, .4, 14, H2); part(10, -14, .4, 14, H2);
 
 // ── 가구 ──
 const WHITE = mat('#FAFAF8', {roughness: .5}), DARK = mat('#2F3540', {roughness: .5}), SCR = c => new THREE.MeshStandardMaterial({color: '#0F172A', emissive: c, emissiveIntensity: .7});
@@ -131,7 +131,6 @@ function desk(x, y, z, ry = 0, c = '#3B82F6') { const g = new THREE.Group(); g.p
   rb(4.2, .16, 2, .2, WHITE, 0, 1.25, 0, g); [[-1.9, -.8], [1.9, -.8], [-1.9, .8], [1.9, .8]].forEach(([a, b]) => cy(.06, .06, 1.25, mat('#9CA3AF'), a, 0, b, g, 8));
   bx(1.8, 1.05, .08, SCR(c), -.6, 1.55, -.6, g); bx(.15, .3, .15, DARK, -.6, 1.41, -.55, g); bx(1.3, .8, .06, SCR(c), 1.1, 1.5, -.55, g).rotation.y = -.35;
   bx(1.1, .05, .4, DARK, -.4, 1.41, .1, g); cy(.12, .1, .22, mat('#E8D7C3'), 1.6, 1.41, .4, g, 12);
-  const ch = new THREE.Group(); ch.position.set(0, 0, 1.6); g.add(ch); cy(.5, .5, .1, DARK, 0, .1, 0, ch, 16); cy(.05, .05, .7, DARK, 0, .1, 0, ch, 8); rb(1.1, .18, 1, .25, mat('#E9E4DC'), 0, .8, 0, ch); rb(1.1, .9, .18, .2, mat('#E9E4DC'), 0, .95, .45, ch);
   return g; }
 function plant(x, y, z, s = 1) { const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); S.add(g); cy(.45, .35, .8, mat('#E8E0D4'), 0, 0, 0, g, 18);
   const lf = mat('#3E8E4A', {roughness: .7}), lf2 = mat('#5BAE5E', {roughness: .7});
@@ -149,14 +148,14 @@ desk(-25, 0, 8, 0, '#3B6CF6'); desk(-25, 0, 15, Math.PI, '#3B6CF6'); shelf(-29, 
 desk(-11, 0, 8, 0, '#16A37A'); board(-11, 0, 15.5, Math.PI, '#16A37A'); plant(-5.5, 0, 17, 1);
 desk(3, 0, 8, 0, '#E8962C'); board(3, 0, 15.5, Math.PI, '#E8962C');
 rb(6, 1.3, 1.6, .5, WHITE, 18, 0, 9); bx(1.6, 1, .08, SCR('#7E5FE6'), 18, 1.35, 8.6); sofa(19, 0, 16, Math.PI, '#3550B8'); sofa(25.5, 0, 13, -Math.PI / 2, '#E2733E');
-flat(8, 6, RUG('#2D3A8C', '#F2C230', '#F4F1EA'), 21, .03, 14);
+flat(8, 6, RUG('#2D3A8C', '#F2C230', '#F4F1EA'), 21, .16, 14);
 // 1층 뒤(메자닌 아래): 리서치 · 출품 구조 · 선적 구역
 desk(-22, 0, -14, 0, '#0EA5E9'); shelf(-29, 0, -12, Math.PI / 2); shelf(-25, 0, -19.5, 0);
 desk(-6, 0, -14, 0, '#9333EA'); bx(1.4, 2.2, 1, mat('#CBD5E1'), -1.5, 0, -18.5); bx(1.4, 2.2, 1, mat('#CBD5E1'), 0, 0, -18.5);
 desk(12, 0, -14, 0, '#E5484D'); rtable(22, 0, -12, 4); plant(28, 0, -18, 1.2);
 // 2층: 점검실 · 총괄실 · 예측실
 [-26, -21].forEach(x => desk(x, H2, -16, 0, '#475569')); bx(8, 2.6, .2, mat('#111827', {emissive: '#1FA45A', emissiveIntensity: .25}), -23, H2 + .4, -21.4);
-flat(12, 9, RUG('#EAD9C3', '#D8C2A6', '#8B6B4A'), 0, H2 + .03, -13); rb(5, 1.3, 2.2, .3, mat('#3A2A20', {roughness: .5}), 0, H2, -15.5); sofa(-3.5, H2, -9, 0, '#F4EFE7'); sofa(3.5, H2, -9, 0, '#F4EFE7');
+flat(12, 9, RUG('#EAD9C3', '#D8C2A6', '#8B6B4A'), 0, H2 + .16, -13); rb(5, 1.3, 2.2, .3, mat('#3A2A20', {roughness: .5}), 0, H2, -15.5); sofa(-3.5, H2, -9, 0, '#F4EFE7'); sofa(3.5, H2, -9, 0, '#F4EFE7');
 bx(4, 2.4, .1, mat('#FF6B9A', {emissive: '#FF6B9A', emissiveIntensity: .15}), 0, H2 + 1.2, -21.6); plant(-7, H2, -19.5, 1.1); plant(7, H2, -19.5, 1.1);
 desk(21, H2, -15, 0, '#E8962C'); board(26, H2, -19.5, 0, '#F2B12B'); plant(28.5, H2, -6, 1);
 plant(-29, 0, 19, 1.3); plant(13, 0, 19.5, 1);
@@ -172,17 +171,18 @@ function person(c, x, y, z, ry, seated, hi = 0) {
   const hd = sh(new THREE.Mesh(new THREE.SphereGeometry(.22, 20, 14), SKIN)); hd.scale.set(.95, 1.08, .98); hd.position.y = 2.17; r.add(hd);
   const hr = sh(new THREE.Mesh(new THREE.SphereGeometry(.235, 20, 12, 0, Math.PI * 2, 0, Math.PI * .55), HAIR[hi % 3])); hr.position.set(0, 2.2, -.02); hr.rotation.x = -.25; r.add(hr);
   const arms = [-1, 1].map(sx => { const a = new THREE.Group(); a.position.set(sx * .36, 1.68, 0); cap(.08, .3, shirt, 0, -.2, 0, a); const el = new THREE.Group(); el.position.y = -.42; a.add(el); cap(.07, .26, shirt, 0, -.16, 0, el); const hn = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 8), SKIN); hn.position.y = -.35; el.add(hn); r.add(a); return {a, el}; });
-  if (seated) { legs.forEach(l => { l.hp.rotation.x = -1.45; l.kn.rotation.x = 1.45; }); r.position.set(x, y - .42, z); arms.forEach(o => { o.a.rotation.x = -.55; o.el.rotation.x = -.9; }); }
+  if (seated) { const ch = new THREE.Group(); ch.position.set(x, y, z); ch.rotation.y = ry; S.add(ch); cy(.5, .5, .1, DARK, 0, .1, 0, ch, 16); cy(.05, .05, .7, DARK, 0, .1, 0, ch, 8); rb(1.1, .18, 1, .25, mat('#E9E4DC'), 0, .8, 0, ch); rb(1.1, .9, .18, .2, mat('#E9E4DC'), 0, .95, -.5, ch);
+    legs.forEach(l => { l.hp.rotation.x = -1.45; l.kn.rotation.x = 1.45; }); r.position.set(x, y - .42, z); arms.forEach(o => { o.a.rotation.x = -.55; o.el.rotation.x = -.9; }); }
   else r.position.set(x, y, z);
   r.rotation.y = ry; r.scale.setScalar(1.5); S.add(r); const o = {r, legs, arms, seated}; PPL.push(o); return o; }
 
 // 팀 방(시안의 방 자리를 팀에 배정) · 이름표 위치
 const TEAMS = window.OFC_TEAMS || [];
-const SEAT = [[-25, 0, 9.6], [-11, 0, 9.6], [3, 0, 9.6], [18, 0, 10.6], [-22, 0, -12.4], [-6, 0, -12.4], [-23.5, H2, -14.4], [0, H2, -13]];
+const SEAT = [[-25, 0, 9.6], [-11, 0, 9.6], [3, 0, 9.6], [18, 0, 10.6], [-26, H2, -14.4], [21, H2, -13.4], [-21, H2, -14.4], [0, H2, -13]];
 const ROOMS = [];
 TEAMS.forEach((t, i) => { const s = SEAT[i]; if (!s) return; person(t.ac, s[0], s[1], s[2], Math.PI, true, i); ROOMS.push({k: t.k, x: s[0], y: s[1], z: s[2]}); });
-person('#94A3B8', 12, 0, -12.4, Math.PI, true, 1); person('#94A3B8', 21, H2, -13.4, Math.PI, true, 2); person('#94A3B8', -25, 0, 16.6, 0, true, 0);   // 함께 일하는 직원
-const W1 = person('#16A37A', 0, 0, 2, 0, false, 0), W2 = person('#E8962C', -14, 0, -4, 0, false, 1), W3 = person('#334155', 0, H2, -9, 0, false, 2);
+[[12, -12.4], [-22, -12.4], [-6, -12.4]].forEach(([a, b], i) => person('#94A3B8', a, 0, b, Math.PI, true, i)); person('#94A3B8', -25, 0, 13.4, 0, true, 0);   // 함께 일하는 직원
+const W1 = person('#16A37A', 0, 0, 2, 0, false, 0), W2 = person('#E8962C', -14, 0, -4, 0, false, 1), W3 = person('#334155', 0, H2, -4.2, 0, false, 2);
 [W1, W2].forEach(o => { const f = sh(new THREE.Mesh(rgeo(.5, .08, .7, .06), mat('#F8FAFC'))); f.position.set(.32, 1.2, .25); f.rotation.x = -.3; o.r.add(f); });   // 서류철
 window.ROOMS3 = ROOMS;
 
@@ -206,7 +206,7 @@ function resize() { const w = host.clientWidth, h = host.clientHeight; R.setSize
 addEventListener('resize', resize); resize();
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function walkPath(t, pts) { const n = pts.length, u = (t % 1) * n, i = Math.floor(u), f = u - i, a = pts[i], b = pts[(i + 1) % n]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.atan2(b[0] - a[0], b[1] - a[1])]; }
-const P1 = [[-25, 4], [-11, 4], [3, 4], [18, 4], [18, -6], [-6, -6], [-22, -6], [-25, 4]], P2 = [[-22, -6], [12, -6], [12, 2], [-11, 2], [-22, -6]], P3 = [[-22, -9], [20, -9], [0, -6], [-22, -9]];
+const P1 = [[-27, 1.2], [24, 1.2], [24, -6], [-27, -6]], P2 = [[-15, -8], [17, -8], [17, -5], [-15, -5]], P3 = [[-28, -4.2], [24, -4.2]];
 function tick(now) { const T = now / 1000;
   if (!RM) { PPL.forEach((o, i) => { if (o.seated) { o.arms[0].el.rotation.x = -.9 + Math.sin(T * 9 + i) * .18; o.arms[1].el.rotation.x = -.9 + Math.sin(T * 8 + i + 1) * .18; } });
     [[W1, P1, .022, 0], [W2, P2, .028, 0], [W3, P3, .02, H2]].forEach(([o, pts, sp, yy], i) => { const [x, z, a] = walkPath(T * sp, pts), ph = T * 5.2 + i; o.r.position.set(x, yy + Math.abs(Math.sin(ph)) * .06, z); o.r.rotation.y = a;
