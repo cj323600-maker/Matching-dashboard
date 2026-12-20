@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="ko"><head><!--GATE--><script src="https://cj323600-maker.github.io/the-other-dashboard/track/gate.js"></script><!--/GATE--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>팀 사무실 · 수요-공급 매칭테이블</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -31,7 +31,7 @@ h1{font-size:19px;margin:0 0 2px}.sub{font-size:12.5px;color:#5B6472;margin-bott
 #scp .big{border:1px solid #F4C9A0;border-top:5px solid #C2560A;background:#FFF5EB;border-radius:14px;padding:14px 18px;margin-bottom:12px}#scp .big span{font-weight:700;color:#6B3B12;font-size:15px}#scp .big b{display:block;font-size:44px;color:#9A3F05;font-weight:900}#scp .big b small{font-size:18px;font-weight:700}#scp .big i{font-style:normal;color:#7C4A1E;font-size:14px}
 #scp .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#scp .c{border:1px solid #D5DBE3;border-top:5px solid #64748B;background:#F6F8FA;border-radius:14px;padding:12px 16px}#scp .c span{font-weight:700;color:#1F2937;font-size:15px}#scp .c b{display:block;font-size:34px;font-weight:900;color:#1F2937}#scp .c b small{font-size:16px;font-weight:700}#scp .c i{font-style:normal;color:#475569;font-size:13.5px}
 #scp .go{cursor:pointer;transition:transform .12s,box-shadow .12s}#scp .go:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,23,42,.12)}#scp .c.p{border-top-color:#1B64DA;background:#EEF3FF}#scp .c.p b{color:#1B4FB5}#scp .c.m{border-top-color:#6D28D9;background:#F4EEFF}#scp .c.m b{color:#5B21B6}
-@media(max-width:700px){#scp .g{grid-template-columns:1fr 1fr}#scp .big b{font-size:34px}#scp .c b{font-size:26px}}@media(max-width:380px){#scp .g{grid-template-columns:1fr}}</style><script type="importmap">{"imports":{"three":"https://cj323600-maker.github.io/the-other-dashboard/ops/vendor/three.module.min.js"}}</script></head><body>
+@media(max-width:700px){#scp .g{grid-template-columns:1fr 1fr}#scp .big b{font-size:34px}#scp .c b{font-size:26px}}@media(max-width:380px){#scp .g{grid-template-columns:1fr}}</style><script type="importmap">{"imports":{"three":"https://cj323600-maker.github.io/the-other-dashboard/ops/vendor/three.module.min.js"}}</script><style id="popw">@media(min-width:761px){html body .ypl,html body .tp{width:min(1780px,97vw)!important;max-width:97vw!important}html body .modal{max-width:min(1780px,97vw)!important}html body .ypl table,html body .tp table,html body .modal table{width:100%}html body .ypl th,html body .tp th,html body .modal th{word-break:keep-all;overflow-wrap:normal}html body .ypl td,html body .tp td{word-break:keep-all}}@media(min-width:761px) and (max-width:1500px){html body .ypl th,html body .ypl td,html body .tp th,html body .tp td{padding-left:5px!important;padding-right:5px!important;font-size:12.5px!important}html body .ypl th small,html body .ypl td small{font-size:12.5px!important}html body .ypl th,html body .tp th{min-width:4.4em}html body .ypl td .rg15{display:block}html body .ypl,html body .tp{width:99vw!important;max-width:99vw!important;padding-left:10px!important;padding-right:10px!important}}@media(min-width:761px) and (max-width:1320px){html body .ypl td,html body .tp td{white-space:normal!important}html body .ypl th,html body .tp th{min-width:4.5em}}</style></head><body>
 <script>if(/[?&]e=1/.test(location.search))document.documentElement.classList.add('emb')</script>
 <div class="app">
 <div class="pn l1"><h1>팀 사무실</h1><div class="sub">팀마다 받은 요청 · 진행 · 종료 · 미완료</div><div id="rl"></div></div>
@@ -266,4 +266,97 @@ document.getElementById('scpb').innerHTML='<h2>수요-공급 매칭테이블 개
 c('p','가격 조정',T.p,'경매영업사업부 · 가격 조정 필요 재고','adj')+c('m','회원 부족',T.m,'경매운영사업부 · 기존 회원 활성화','oldm')+c('','관찰',T.o,'유찰 1회 · 다음 회차 확인')+c('','차량 상태 확인',T.c,'주행거리 · 사고 이력 확인')+c('','표본 부족',T.s,'같은 조건 낙찰 1~4대 · 참고')+c('','판단 불가',T.n,'낙찰가 중앙값 없음 · 희망가 없음')+'</div>';
 P.classList.add('on');try{parent!==window&&parent.postMessage({kaaH:Math.max(850,document.body.scrollHeight)},'*')}catch(e){}};
 var cl=function(){P.classList.remove('on')};var go=function(k){cl();try{if(parent!==window){parent.postMessage({kaaNav:k},'*');return}}catch(x){}location.href='index.html#'+k};P.addEventListener('click',function(e){var g=e.target.closest('.go');if(g){go(g.dataset.go);return}if(e.target===P||e.target.closest('.x'))cl()});P.addEventListener('keydown',function(e){var g=e.target.closest&&e.target.closest('.go');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.go)}});addEventListener('keydown',function(e){if(e.key==='Escape')cl()});})();
-</script></body></html>
+</script><!--EMPTY--><style id="empty1214">.mtempty{text-align:center;padding:22px 12px;margin:8px 0;border:1px dashed #9AA0AA;border-radius:14px}
+.mtempty i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 8px;border-radius:50%;background:#E8F0FD;color:#1B64DA;font-style:normal;font-size:18px;font-weight:800}
+.mtempty b{display:block;font-size:15.5px;margin-bottom:4px}.mtempty span{font-size:13.5px;opacity:.85}</style>
+<script id="emptyjs">(function(){var q=0;function run(){q=0;document.querySelectorAll("table").forEach(function(t){var b=t.tBodies[0];if(!b||!t.tHead)return;
+var n=0;[].forEach.call(b.rows,function(r){if(r.style.display!=="none")n++});var nx=t.nextElementSibling,has=nx&&nx.classList&&nx.classList.contains("mtempty");
+if(n===0&&!has){var d=document.createElement("div");d.className="mtempty";d.setAttribute("role","status");d.innerHTML="<i>0</i><b>조건에 맞는 항목 0건</b><span>기간 · 판정 · 검색 조건을 넓히면 보입니다.</span>";t.parentNode.insertBefore(d,t.nextSibling);t.style.display="none";t.setAttribute("data-mte","1")}
+else if(n>0&&has){nx.remove()}if(n>0&&t.getAttribute("data-mte")){t.style.display="";t.removeAttribute("data-mte")}})}
+function later(){if(!q){q=1;requestAnimationFrame(run)}}new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});
+if(document.readyState!=="loading")later();else document.addEventListener("DOMContentLoaded",later)})();</script><!--/EMPTY--><!--RG15--><script>(function(){
+var SK=/−|대비|차이|%|희망가 중앙값|±15%/;
+function n(s){var m=String(s).replace(/,/g,'').match(/(\d{2,6})/);return m?+m[1]:null}
+function f(v){return Math.floor(Math.round(v*1e6)/1e6+0.5)}
+function fm(v){return f(v).toLocaleString('ko-KR')}
+function rg(v){return '('+fm(Math.round(v*85)/100)+'~'+fm(Math.round(v*115)/100)+'만원)'}
+function mk(v){var s=document.createElement('span');s.className='rg15';s.textContent=' '+rg(v);return s}
+function done(e){return e.getAttribute('data-rg')||(e.textContent||'').indexOf('~')>=0&&/\(\s*[\d,]+\s*~/.test(e.textContent)}
+function tables(){document.querySelectorAll('table').forEach(function(t){var hs=t.tHead?[].slice.call(t.tHead.rows[0]?t.tHead.rows[0].cells:[]):[];var ix=[];
+ hs.forEach(function(h,i){var x=h.textContent;if(/낙찰가 중앙값/.test(x)&&!SK.test(x))ix.push(i)});
+ [].forEach.call(t.tBodies,function(b){[].forEach.call(b.rows,function(r){[].forEach.call(r.cells,function(c,i){var l=c.getAttribute('data-l')||'';var hit=ix.indexOf(i)>=0||(/낙찰가 중앙값/.test(l)&&!SK.test(l));if(!hit||done(c))return;var v=n(c.textContent);if(v==null||v<50){c.setAttribute('data-rg','0');return}c.setAttribute('data-rg','1');c.appendChild(mk(v))})})})})}
+function cards(){document.querySelectorAll('span,dt,small').forEach(function(k){var x=k.textContent;if(!/낙찰가 중앙값/.test(x)||SK.test(x)||x.length>40)return;var v=k.nextElementSibling;if(!v||!/^(B|DD)$/.test(v.tagName)||done(v)||(v.parentNode&&done(v.parentNode)))return;var num=n(v.textContent);if(num==null||num<50){v.setAttribute('data-rg','0');return}v.setAttribute('data-rg','1');var s=mk(num);s.classList.add('rgb');if(v.tagName==='DD')v.appendChild(s);else{var af=v.nextElementSibling;var at=(af&&af.tagName==='SMALL'&&/^\s*만원/.test(af.textContent))?af:v;at.parentNode.insertBefore(s,at.nextSibling)}})}
+function texts(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),a=[],x;while((x=w.nextNode()))if(/낙찰가 중앙값\s*[\d,]+\s*만원(?!\s*\()/.test(x.nodeValue)&&!(x.nextSibling&&x.nextSibling.className==='rg15')&&!(x.parentNode&&x.parentNode.closest&&x.parentNode.closest('script,style,.rg15,[data-rg]')))a.push(x);
+ a.forEach(function(t){t.nodeValue=t.nodeValue.replace(/낙찰가 중앙값\s*([\d,]+)\s*만원(?!\s*\()/g,function(m,g){var v=+g.replace(/,/g,'');return v>=50?m+rg(v):m})})}
+var busy=0;function run(){if(busy)return;busy=1;try{tables();cards();texts()}catch(e){}setTimeout(function(){busy=0},0)}
+var st=document.createElement('style');st.textContent='.rg15{font-size:max(12.5px,.82em);font-weight:600;opacity:.85;white-space:nowrap;font-style:normal}.rg15.rgb{display:block;margin-top:1px}@media(max-width:760px){.rg15{display:block;white-space:normal;font-size:max(12.5px,.78em)}}';document.head.appendChild(st);
+var tm=0;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,60)}).observe(document.documentElement,{childList:true,subtree:true});
+if(document.readyState!=='loading')run();else addEventListener('DOMContentLoaded',run)})();</script><!--/RG15--><!--XLS--><style id="xls1215">.xlsw{display:flex;justify-content:flex-end;margin:2px 0 6px;grid-column:1/-1;width:100%;box-sizing:border-box}.xlsb{font-size:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;cursor:pointer;line-height:0}.xlsb::before{content:"\2193  엑셀로 내려받기";display:inline-block;font:800 13.5px/1 Pretendard Variable,Pretendard,sans-serif;padding:9px 15px;border-radius:9px;background:#15803D;color:#fff;-webkit-text-fill-color:#fff;white-space:pre;box-shadow:0 1px 3px rgba(0,0,0,.22)}.xlsb:hover::before{background:#106A31}.xlsb:focus-visible{outline:2px solid #15803D;outline-offset:2px}.xlsr{display:flex!important;justify-content:flex-start;align-items:center;gap:12px!important;flex-wrap:wrap;margin-bottom:14px!important}.xlsr+table,.xlsr+div,.xlsw+table{margin-top:0}.xlsw{margin-bottom:12px!important}.xlsr>.vsw,.xlsr>.xlsb{margin-left:0!important}.xlsr>.rqb1+.vsw,.xlsr>.rqb1+.xlsb,.xlsr>.vsw:first-child,.xlsr>.xlsb:first-child{margin-left:auto!important}@media print{.xlsw,.xlsb{display:none!important}}</style><script id="xlsjs">(function(){
+/* 목록 찾기: 표 · 순위 줄 목록 · 오더 줄 목록 */
+function vis(e){return !!(e&&e.offsetParent!==null)}
+function shown(x){var c=getComputedStyle(x);return c.display!=='none'&&c.visibility!=='hidden'}
+function txt(e){var ks=[].filter.call(e.children||[],function(x){return !/^(BR|SCRIPT|STYLE)$/.test(x.tagName)&&shown(x)});
+ var own=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.nodeValue.trim()});
+ if(ks.length>1&&!own){var J=ks.map(txt).filter(function(x){return x});if(J.length)return J.join(' · ')}
+ return txt0(e)}
+function txt0(e){var t=(e.innerText!=null&&vis(e)?e.innerText:e.textContent)||'';
+ t=t.replace(/ /g,' ').replace(/세부\s*›/g,'').replace(/›/g,'').replace(/\s*\n+\s*/g,' · ').replace(/\s{2,}/g,' ').trim();
+ return t.replace(/^· | ·$/g,'')}
+function cellsOf(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children);return c.filter(function(x){return !(x.classList&&x.classList.contains('xlsw'))&&shown(x)}).map(txt)}
+function groups(){var G=[];
+ [].forEach.call(document.querySelectorAll('table'),function(t){if(!vis(t)||t.closest('.xlsw')||t.closest('.noxls'))return;/* 2026-12-16: 사양 비교표처럼 목록이 아닌 표는 내려받기 없음 */
+  var hr=t.tHead&&t.tHead.rows.length?t.tHead.rows[t.tHead.rows.length-1]:(t.rows[0]&&t.rows[0].querySelector('th')?t.rows[0]:null);
+  if(!hr)return;var body=[].filter.call(t.rows,function(r){return r!==hr&&!(t.tHead&&t.tHead.contains(r))&&r.style.display!=='none'&&!r.closest('.xlsw')});
+  if(body.length<2)return;G.push({at:t,head:hr,rows:function(){return [].filter.call(t.rows,function(r){return r!==hr&&!(t.tHead&&t.tHead.contains(r))&&r.style.display!=='none'})}})});
+ [].forEach.call(document.querySelectorAll('.rw.h'),function(h){var P=h.parentElement;
+  var rs=function(){return [].filter.call(P.children,function(x){return x!==h&&x.classList.contains('rw')&&!x.classList.contains('h')})};
+  var r=rs();if(!r.length||!(vis(h)||vis(r[0])))return;G.push({at:vis(h)?h:r[0],head:h,rows:rs})});
+ [].forEach.call(document.querySelectorAll('.olw'),function(w){if(!vis(w)||w.closest('.gc1'))return;/* 2026-12-16 사용자 지시: 공급 부족 차량 리스트 등급 카드(스테디셀러 등)는 내려받기 버튼 없음 */var pv=w.previousElementSibling;
+  if(pv&&pv.classList.contains('xlsw'))pv=pv.previousElementSibling;
+  var h=pv&&(pv.classList.contains('olh')?pv:pv.querySelector&&pv.querySelector('.olh'));
+  var rs=function(){return [].filter.call(w.children,function(x){return x.classList.contains('orw')})};
+  if(!rs().length)return;G.push({at:h?(pv.classList.contains('olh')?h:pv):w,head:h,rows:rs})});
+ G.sort(function(a,b){return a.at.compareDocumentPosition(b.at)&2?1:-1});return G}
+/* 목록 이름 = 가까운 제목 */
+function title(g){var e=g.at;for(var k=0;k<8&&e;k++){var p=e.previousElementSibling;
+  while(p){if(/^H[1-4]$/.test(p.tagName)||/(^| )(ttl|hd|sth|cth|pt|tt)( |$)/.test(p.className||'')){var t=txt(p);if(t)return t}
+   var q=p.querySelector&&p.querySelector('h1,h2,h3,h4');if(q&&txt(q))return txt(q);p=p.previousElementSibling}
+  e=e.parentElement;if(e&&/^H[1-4]$/.test(e.tagName))return txt(e)}
+ return (document.title||'목록').replace(/\s*[|·-].*$/,'')}
+function csv(a){return a.map(function(r){return r.map(function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\r\n')}
+function more(g){/* 같은 구역의 "나머지 … 더 보기" 버튼 */var e=g.at;for(var k=0;k<5&&e;k++){e=e.parentElement;if(!e)break;
+  var b=[].filter.call(e.querySelectorAll('button'),function(x){return vis(x)&&/나머지.*더 보기/.test(x.textContent)&&(g.at.compareDocumentPosition(x)&4)});
+  if(b.length)return b[0]}return null}
+function save(i){var G=groups(),g=G[i];if(!g)return;var m=more(g);
+ if(m){m.click();setTimeout(function(){var H=groups(),g2=H[i]||g;out(g2);
+   var e=g2.at,c=null;for(var k=0;k<5&&e&&!c;k++){e=e.parentElement;if(e)c=[].filter.call(e.querySelectorAll('button'),function(x){return vis(x)&&/^\s*접기\s*$/.test(x.textContent)})[0]}
+   if(c)c.click()},120)}else out(g)}
+/* 2026-12-16 사용자 지시("회원사 이름 옆에 글자가 붙어 엑셀 필터를 못 한다"): 칸 안 꼬리표(.ch · .nt · .tg · .chip)는 따로 열로 나눔 */
+var CHS='.ch,.nt,.tg,.chip';
+function cellsX(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children);c=c.filter(function(x){return !(x.classList&&x.classList.contains('xlsw'))&&shown(x)});
+ return c.map(function(x){var ch=[].filter.call(x.querySelectorAll(CHS),function(y){return shown(y)&&y.textContent.trim()});if(!ch.length)return {t:txt(x),ch:[]};
+  var cl=x.cloneNode(true);[].forEach.call(cl.querySelectorAll(CHS),function(y){y.remove()});
+  var t=(cl.textContent||'').replace(/ /g,' ').replace(/\s+/g,' ').trim();
+  return {t:t,ch:ch.map(function(y){return {k:(y.className||'').trim(),v:y.textContent.replace(/\s+/g,' ').trim()}})}})}
+function out(g){var rows=g.rows(),hd0=g.head?cellsOf(g.head):[],X=rows.map(cellsX);
+ var nc=X.reduce(function(a,r){return Math.max(a,r.length)},hd0.length),K=[];for(var c=0;c<nc;c++){var ks=[];X.forEach(function(r){(r[c]?r[c].ch:[]).forEach(function(h){if(ks.indexOf(h.k)<0)ks.push(h.k)})});K.push(ks)}
+ var hd=[];for(c=0;c<nc;c++){hd.push(hd0[c]||'');K[c].forEach(function(k,j){hd.push((hd0[c]||'')+' 구분'+(K[c].length>1?' '+(j+1):''))})}
+ var D=X.map(function(r){var o=[];for(var c=0;c<nc;c++){var e=r[c];o.push(e?e.t:'');K[c].forEach(function(k){var h=e?e.ch.filter(function(z){return z.k===k})[0]:null;o.push(h?h.v:'')})}return o});
+ if(!g.head)hd=[];
+ var n=Math.max(hd.length,D.reduce(function(a,r){return Math.max(a,r.length)},0));
+ function pad(r){r=r.slice();while(r.length<n)r.push('');return r}
+ var nm=title(g),d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+ var A=[[nm+' · '+rows.length+'줄 · 내려받은 날 '+ds.slice(0,4)+'.'+ds.slice(4,6)+'.'+ds.slice(6)]].concat(hd.length?[pad(hd)]:[]).concat(D.map(pad));
+ var blob=new Blob(['﻿'+csv(A)],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=('수요공급매칭_'+nm).replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,'_').slice(0,80)+'_'+ds+'.csv';
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+/* 버튼 붙이기 */
+var q=0;function run(){q=0;var G=groups();G.forEach(function(g,i){var at=g.at,pv=at.previousElementSibling;
+ if(pv&&pv.classList.contains('xlsw')){pv.firstChild.setAttribute('data-i',i);return}
+ if(pv&&pv.classList.contains('rqr')){var ob=pv.querySelector('.xlsb');if(ob){ob.setAttribute('data-i',i);return}pv.classList.add('xlsr');var bb=document.createElement('button');bb.type='button';bb.className='xlsb';bb.setAttribute('data-i',i);bb.title='이 목록을 엑셀(CSV)로 내려받기';bb.setAttribute('aria-label','엑셀로 내려받기');pv.appendChild(bb);return}
+ var w=document.createElement('div');w.className='xlsw';w.innerHTML='<button type="button" class="xlsb" data-i="'+i+'" title="이 목록을 엑셀(CSV)로 내려받기" aria-label="엑셀로 내려받기"></button>';
+ at.parentNode.insertBefore(w,at)})}
+function later(){if(!q){q=1;requestAnimationFrame(run)}}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.xlsb');if(!b)return;e.preventDefault();e.stopPropagation();save(+b.getAttribute('data-i'))},true);
+new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});
+if(document.readyState!=='loading')later();else document.addEventListener('DOMContentLoaded',later)})();</script><!--/XLS--></body></html>
