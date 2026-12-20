@@ -155,7 +155,7 @@ desk(-6, 0, -14, 0, '#9333EA'); bx(1.4, 2.2, 1, mat('#CBD5E1'), -1.5, 0, -18.5);
 desk(12, 0, -14, 0, '#E5484D'); rtable(22, 0, -12, 4); plant(28, 0, -18, 1.2);
 // 2층: 점검실 · 총괄실 · 예측실
 [-26, -21].forEach(x => desk(x, H2, -16, 0, '#475569')); bx(8, 2.6, .2, mat('#111827', {emissive: '#1FA45A', emissiveIntensity: .25}), -23, H2 + .4, -21.4);
-flat(12, 9, RUG('#EAD9C3', '#D8C2A6', '#8B6B4A'), 0, H2 + .16, -13); rb(5, 1.3, 2.2, .3, mat('#3A2A20', {roughness: .5}), 0, H2, -15.5); sofa(-3.5, H2, -9, 0, '#F4EFE7'); sofa(3.5, H2, -9, 0, '#F4EFE7');
+flat(12, 9, RUG('#EAD9C3', '#D8C2A6', '#8B6B4A'), 0, H2 + .16, -13); desk(0, H2, -15, 0, '#0EA5E9'); sofa(-3.5, H2, -9, 0, '#F4EFE7'); sofa(3.5, H2, -9, 0, '#F4EFE7');
 bx(4, 2.4, .1, mat('#FF6B9A', {emissive: '#FF6B9A', emissiveIntensity: .15}), 0, H2 + 1.2, -21.6); plant(-7, H2, -19.5, 1.1); plant(7, H2, -19.5, 1.1);
 desk(21, H2, -15, 0, '#E8962C'); board(26, H2, -19.5, 0, '#F2B12B'); plant(28.5, H2, -6, 1);
 plant(-29, 0, 19, 1.3); plant(13, 0, 19.5, 1);
@@ -178,11 +178,13 @@ function person(c, x, y, z, ry, seated, hi = 0) {
 
 // 팀 방(시안의 방 자리를 팀에 배정) · 이름표 위치
 const TEAMS = window.OFC_TEAMS || [];
-const SEAT = [[-25, 0, 9.6], [-11, 0, 9.6], [3, 0, 9.6], [18, 0, 10.6], [-26, H2, -14.4], [21, H2, -13.4], [-21, H2, -14.4], [0, H2, -13]];
+const SEAT = [[-25, 0, 9.6], [-11, 0, 9.6], [3, 0, 9.6], [18, 0, 10.6], [21, H2, -13.4], [0, H2, -13.4], [-21, H2, -14.4], null];   // 시너지 · 경매운영 · 회원운영 2층 앞쪽, 전략기획은 돌아다님
 const ROOMS = [];
+person('#94A3B8', -26, H2, -14.4, Math.PI, true, 1);
 TEAMS.forEach((t, i) => { const s = SEAT[i]; if (!s) return; person(t.ac, s[0], s[1], s[2], Math.PI, true, i); ROOMS.push({k: t.k, x: s[0], y: s[1], z: s[2]}); });
 [[12, -12.4], [-22, -12.4], [-6, -12.4]].forEach(([a, b], i) => person('#94A3B8', a, 0, b, Math.PI, true, i)); person('#94A3B8', -25, 0, 13.4, 0, true, 0);   // 함께 일하는 직원
-const W1 = person('#16A37A', 0, 0, 2, 0, false, 0), W2 = person('#E8962C', -14, 0, -4, 0, false, 1), W3 = person('#334155', 0, H2, -4.2, 0, false, 2);
+const W1 = person('#16A37A', 0, 0, 2, 0, false, 0), W2 = person('#E8962C', -14, 0, -4, 0, false, 1), W3 = person((TEAMS[7] || {}).ac || '#334155', 0, H2, -4.2, 0, false, 2);
+if (TEAMS[7]) ROOMS.push({k: TEAMS[7].k, x: 0, y: H2, z: -4.2, wk: W3});
 [W1, W2].forEach(o => { const f = sh(new THREE.Mesh(rgeo(.5, .08, .7, .06), mat('#F8FAFC'))); f.position.set(.32, 1.2, .25); f.rotation.x = -.3; o.r.add(f); });   // 서류철
 window.ROOMS3 = ROOMS;
 
@@ -212,6 +214,7 @@ function tick(now) { const T = now / 1000;
     [[W1, P1, .022, 0], [W2, P2, .028, 0], [W3, P3, .02, H2]].forEach(([o, pts, sp, yy], i) => { const [x, z, a] = walkPath(T * sp, pts), ph = T * 5.2 + i; o.r.position.set(x, yy + Math.abs(Math.sin(ph)) * .06, z); o.r.rotation.y = a;
       o.legs.forEach((l, j) => { const q = Math.sin(ph) * (j ? -.55 : .55); l.hp.rotation.x = q; l.kn.rotation.x = Math.max(0, -q) * .8; }); o.arms.forEach((m, j) => m.a.rotation.x = Math.sin(ph) * (j ? .45 : -.45)); }); }
   if (FLY.on) { const u = Math.min(1, (now - FLY.t0) / 700), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; CAM.position.lerpVectors(FLY.p0, FLY.p1, e); OC.target.lerpVectors(FLY.g0, FLY.g1, e); if (u >= 1) FLY.on = false; }
+  ROOMS.forEach(o => { if (o.wk) { o.x = o.wk.r.position.x; o.z = o.wk.r.position.z; } });
   OC.update(); R.render(S, CAM); place(); requestAnimationFrame(tick); }
 requestAnimationFrame(tick); window.__ready3d = true;
 
