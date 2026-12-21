@@ -67,7 +67,7 @@ function openTeam(i){document.body.classList.remove('wv');cur=i;draw();var t=TEA
  document.getElementById('pb').innerHTML='<div class="ps" style="margin-bottom:6px">'+pills(cnt(t))+'</div>'+[0,1,5,2].map(function(s){var g=my.filter(function(x){return x.s===s});return g.length?'<div class="grp">'+SN[s]+' '+g.length+'건</div>'+g.map(card).join(''):''}).join('')+(my.length?'':'<div class="none">받은 요청 없음</div>')+'<button class="go" data-go="1">요청 리스트에서 처리</button>';
  document.getElementById('pop').classList.add('on')}
 window.__ofcOpen=function(k){openTeam(+String(k).slice(1))};
-document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){if(parent!==window)parent.postMessage({kaaNav:'req'},'*');else location.href='request.html';return}
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g&&g.closest('#scp'))return;if(g){if(parent!==window)parent.postMessage({kaaNav:'req'},'*');else location.href='request.html';return}
  var r=e.target.closest('[data-i]');if(r){openTeam(+r.dataset.i);return}if(e.target.id==='pop'||e.target.id==='px')document.getElementById('pop').classList.remove('on')});
 addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('pop').classList.remove('on')});
 document.getElementById('hm').onclick=function(){window.__homeRoom&&window.__homeRoom()};document.getElementById('hm2').onclick=function(){window.__wallView&&window.__wallView()};
