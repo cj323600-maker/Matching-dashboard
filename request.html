@@ -164,7 +164,7 @@ var NEXT='12/23';var TEAMS=['출품영업','FC','법인영업','플랫폼매입'
    화면은 보관분 + 중계 실시간 구독을 합쳐 시간 순으로 다시 계산. 팀 링크 ?tm=1~8(TEAMS 순서)로 들어오면 그 팀으로 기록. */
 var NT='kaa-erp-req-626782b61f7fb4e8',ARC='https://cj323600-maker.github.io/the-other-dashboard/track/req.json',MK='kaa_req_team';
 var EV=[],SEEN={},M={},L=[],lf='전체',me='',live=0;
-function mFmt(m){m=String(m||'').replace(/낙찰가 중앙값[,·]? ?범위 ±?\d+%\s+([\d,]+)\s+([\d,]+)\s*~\s*([\d,]+)/g,'낙찰가 중앙값 $1만원(범위 $2 ~ $3만원)').replace(/희망가 변화\(만원\)\s*초회\s*→\s*최근\s+([\d,]+(?:\s*→\s*[\d,]+)+)\s*([▼+]\s*[\d,]+)?/g,function(a,x,y){return '희망가 변화 '+x.replace(/\s*→\s*/g,' → ')+'만원'+(y?'('+y.replace(/\s/g,'')+')':'')});
+function mFmt(m){m=String(m||'').replace(/기준 낙찰가[,·]? ?범위 ±?\d+%\s+([\d,]+)\s+([\d,]+)\s*~\s*([\d,]+)/g,'기준 낙찰가 $1만원(범위 $2 ~ $3만원)').replace(/희망가 변화\(만원\)\s*초회\s*→\s*최근\s+([\d,]+(?:\s*→\s*[\d,]+)+)\s*([▼+]\s*[\d,]+)?/g,function(a,x,y){return '희망가 변화 '+x.replace(/\s*→\s*/g,' → ')+'만원'+(y?'('+y.replace(/\s/g,'')+')':'')});
  var K=['트림','출품처','차종','연식','유종','사고 구분','평가등급','받는 팀','기준'];
  return m.split(' · ').filter(function(t){return t.trim()}).map(function(t,i){t=t.trim();var r=t.match(/^([^\d▼+]+?)\s+([\d▼+].*)$/);if(r)return [r[1],r[2]];for(var k=0;k<K.length;k++)if(t.indexOf(K[k]+' ')===0)return [K[k],t.slice(K[k].length+1)];return ['',t]})}
 function mHtml(m,cls){var P=mFmt(m);if(!P.length)return '';var head=P[0][0]===''?P.shift()[1]:'';return (head?'<div class="mh">'+esc(head)+'</div>':'')+'<dl class="'+(cls||'mg2')+'">'+P.map(function(p){return '<div>'+(p[0]?'<dt>'+esc(p[0])+'</dt>':'')+'<dd>'+esc(p[1])+'</dd></div>'}).join('')+'</dl>'}
@@ -222,11 +222,11 @@ function det(x){var D=SD();if(!D)return mItems(x.m)+'<div class="dtw">대상 차
    '<div class="dhw"><b>받는 팀 순서</b> 수락 → 출품처와 협의 → 완료(결과 수에 희망가를 내린 대수) · 회색 칸은 경매 뒤 자료가 갱신되면 자동으로 채워짐</div>'}
  var KK=null;V.some(function(v){if(K[v]){KK=K[v][1];return 1}});if(!KK)D.keys.some(function(k){if(k.nm===x.o){KK=k;return 1}});
  var nl=KK?(KK.ll||[]).concat(KK.nl||[]).slice(0,10):[],cnt=0,rows2=V.map(function(v,i){var c=K[v];if(!c){if(done)cnt++;return '<tr class="gone">'+td('번호',i+1)+'<td colspan="5" class="gl">회원 부족 목록에서 빠짐(낙찰 · 출품 취소 · 다른 판정)</td>'+rs('목록에서 빠짐')+'</tr>'}c=c[0];
-   return '<tr>'+td('번호',i+1)+td('출품 번호',esc(c[0]))+td('트림',esc(c[2]||'-'))+td('희망가(만원)','<b>'+gN(c[6])+'</b>')+td('낙찰가 중앙값(만원)',gN(c[7]))+td('유찰(회)',gN(c[5]))+rs('유찰 · 회원 부족')+'</tr>'}).join('');
+   return '<tr>'+td('번호',i+1)+td('출품 번호',esc(c[0]))+td('트림',esc(c[2]||'-'))+td('희망가(만원)','<b>'+gN(c[6])+'</b>')+td('기준 낙찰가(만원)',gN(c[7]))+td('유찰(회)',gN(c[5]))+rs('유찰 · 회원 부족')+'</tr>'}).join('');
  var mr=nl.map(function(m,i){var lo=(KK.ll||[]).indexOf(m)>=0;return '<tr>'+td('번호',i+1)+td('회원사','<b>'+esc(m[0])+'</b>')+td('구분',esc(m[2]||'-'))+td('이 차종 낙찰(대)',gN(m[1]))+td('마지막 낙찰일',esc(m[3]||'-'))+td('최근 8개 회차 전체 낙찰(대)',gN(m[4]))+td('연락 이유',lo?'비활성 · 재접촉':'최근 구매 · 출품 안내')+'</tr>'}).join('');
  return '<div class="dto"><span>할 일</span>이 차종을 산 회원사 '+nl.length+'개소에 '+esc(x.d)+' 경매에 나오는 같은 차 '+V.length+'대를 문자 · 전화로 안내</div>'+
   '<div class="dkp"><div><span>회원 부족 차량</span><b>'+V.length+'대</b></div><div><span>연락할 회원사</span><b>'+nl.length+'개소</b></div><div><span>목표</span><b>'+Math.min(3,V.length)+'대 이상 낙찰</b></div><div><span>'+(done?esc(x.d)+' 경매 뒤 목록에서 빠진 차':'결과')+'</span><b>'+(done?cnt+'대':'경매 뒤 자동')+'</b></div></div>'+
-  '<div class="dtw"><table class="dtb"><thead><tr><th>번호</th><th>출품 번호</th><th>트림</th><th>희망가(만원)</th><th>낙찰가 중앙값(만원)</th><th>유찰(회)</th><th class="rs">'+esc(x.d)+' 경매 뒤 결과</th></tr></thead><tbody>'+rows2+'</tbody></table></div>'+
+  '<div class="dtw"><table class="dtb"><thead><tr><th>번호</th><th>출품 번호</th><th>트림</th><th>희망가(만원)</th><th>기준 낙찰가(만원)</th><th>유찰(회)</th><th class="rs">'+esc(x.d)+' 경매 뒤 결과</th></tr></thead><tbody>'+rows2+'</tbody></table></div>'+
   (mr?'<div class="dtw"><table class="dtb"><thead><tr><th>번호</th><th>회원사</th><th>구분</th><th>이 차종 낙찰(대)</th><th>마지막 낙찰일</th><th>최근 8개 회차 전체 낙찰(대)</th><th>연락 이유</th></tr></thead><tbody>'+mr+'</tbody></table></div>':'')+
   '<div class="dhw"><b>받는 팀 순서</b> 수락 → 회원사 연락 → 완료(결과 수에 연락한 개소) · 회색 칸은 경매 뒤 자료가 갱신되면 자동으로 채워짐</div>'}
 (function(){var sc=document.createElement('script');sc.src='stockw/8.js?_='+Math.floor(Date.now()/36e5);sc.onload=function(){draw()};document.head.appendChild(sc)})();
