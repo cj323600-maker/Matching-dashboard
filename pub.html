@@ -481,11 +481,12 @@ function buildRw(r,md){var a=ACT[md];if(!a)return null;var h=rowsOf(r),hs=h?cell
 function scanRw(){var md=mode();if(!ACT[md])return;[].forEach.call(document.querySelectorAll('.rw:not(.h)'),function(r){if(r.dataset.rr||!rowsOf(r)||r.closest('#rqd,.rqc'))return;r.dataset.rr='1';r.classList.add('rrw');var s=document.createElement('span');s.className='rrb rrs';s.setAttribute('role','button');s.tabIndex=0;s.textContent='요청';s.title='이 줄 내용으로 요청 리스트에 올리기';r.appendChild(s)});
  [].forEach.call(document.querySelectorAll('.rw.h'),function(h){if(!h.classList.contains('rrw'))h.classList.add('rrw')})}
 function vis(tr){return tr.offsetParent!==null&&getComputedStyle(tr).display!=='none'}
-function bulkUp(){if(mode()!=='pcmp')return;[].forEach.call(document.querySelectorAll('table[data-rr]'),function(tb){var w=tb.closest('.tw,.tbw,.cw')||tb;var b=w.previousElementSibling&&w.previousElementSibling.classList.contains('rrall')?w.previousElementSibling:null;
+function bulkUp(){if(mode()!=='pcmp')return;[].forEach.call(document.querySelectorAll('table[data-rr]'),function(tb){var w=tb.closest('.tw,.tbw,.cw')||tb;var b=tb._rrb&&tb._rrb.isConnected?tb._rrb:null;   /* 2026-12-21: 엑셀 단추가 사이에 끼면 다시 만드는 무한 반복이 생겨 표에 단추를 직접 기억 */
  var rows=[].filter.call(tb.querySelectorAll('tbody tr'),function(tr){return tr.querySelector('.rrb')&&vis(tr)});
- if(!b){b=document.createElement('button');b.type='button';b.className='rrall';w.parentNode.insertBefore(b,w)}
+ if(!b){b=document.createElement('button');b.type='button';b.className='rrall';b._tb=tb;tb._rrb=b;w.parentNode.insertBefore(b,w)}
+ var nt='보이는 '+rows.length.toLocaleString('ko-KR')+'줄 전체 요청 보내기(줄마다 1건) · 받는 팀 '+ACT.pcmp[1];if(b.hidden===!rows.length&&b.textContent===nt)return;
  b.hidden=!rows.length;b.textContent='보이는 '+rows.length.toLocaleString('ko-KR')+'줄 전체 요청 보내기(줄마다 1건) · 받는 팀 '+ACT.pcmp[1]})}
-function bulkSend(b){var w=b.nextElementSibling,tb=w&&(w.tagName==='TABLE'?w:w.querySelector('table[data-rr]'));if(!tb)return;var md=mode();
+function bulkSend(b){var tb=b._tb;if(!tb){var w=b.nextElementSibling;tb=w&&(w.tagName==='TABLE'?w:w.querySelector&&w.querySelector('table[data-rr]'))}if(!tb)return;var md=mode();
  var L=[].filter.call(tb.querySelectorAll('tbody tr'),function(tr){return tr.querySelector('.rrb')&&vis(tr)}).map(function(tr){return build(tb,tr,md)}).filter(Boolean).slice(0,300);if(!L.length)return;
  var fe=null;try{fe=window.frameElement}catch(e){}
  if(fe&&fe.dataset&&fe.dataset.fr&&parent!==window){parent.postMessage({kaaReqs:L,id:fe.dataset.fr},'*');return}
