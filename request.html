@@ -45,7 +45,15 @@ details.col>summary{list-style:none;cursor:pointer}details.col>summary::-webkit-
 @media(max-width:380px){.form{grid-template-columns:1fr}.form .w{grid-column:auto}}
 html.emb h1,html.emb .sub{display:none}html.emb .wrap{padding:0 0 4px;max-width:none}html.emb body{background:transparent}
 .stl{font-size:12.5px;font-weight:700;margin:8px 0 2px;color:#FFB74D}.stl.ok{color:#8fb8ff}
-</style><script>if(/[?&]e=1/.test(location.search))document.documentElement.classList.add('emb');</script><style id="vis1205d">.or1.t3,.tlr:nth-child(-n+4) .tl1,.rqb button,.rsw button.on,.tso button[aria-pressed="true"],.tfn.on,.row.fr .fch u.x1,.row.fr .fch u.d1,.tr1 .fch u.x1,.oc .fch u.x1,.tcd .trk i+i,.t-take,.mode button[aria-pressed=true],.go,.acts button.p,.sg button[aria-pressed=true],.sg button.on,.rw.m5 i.t{background:#1B64DA}.rqb button,.rsw button.on,.tso button[aria-pressed="true"],.tfn.on,.acts button.p{border-color:#1B64DA}td small{font-size:12.5px}</style><style id="req1207">
+</style><script>if(/[?&]e=1/.test(location.search))document.documentElement.classList.add('emb');</script><style id="vis1205d">.or1.t3,.tlr:nth-child(-n+4) .tl1,.rqb button,.rsw button.on,.tso button[aria-pressed="true"],.tfn.on,.row.fr .fch u.x1,.row.fr .fch u.d1,.tr1 .fch u.x1,.oc .fch u.x1,.tcd .trk i+i,.t-take,.mode button[aria-pressed=true],.go,.acts button.p,.sg button[aria-pressed=true],.sg button.on,.rw.m5 i.t{background:#1B64DA}.rqb button,.rsw button.on,.tso button[aria-pressed="true"],.tfn.on,.acts button.p{border-color:#1B64DA}td small{font-size:12.5px}</style><style id="req1221">
+.cols>.c0,.cols>.c1{grid-column:1/-1}
+.it .dto{margin:8px 0 0;background:#1B2A45;border-radius:10px;padding:9px 12px;font-size:15.5px;font-weight:800;line-height:1.45}.it .dto span{display:block;font-size:12.5px;color:#9CC2FF;font-weight:800}
+.it .dkp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.it .dkp div{background:var(--in);border-radius:10px;padding:7px 10px}.it .dkp span{display:block;font-size:12.5px;color:var(--mut);font-weight:600}.it .dkp b{font-size:16.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.it .dtw{margin-top:8px;font-size:13px;color:var(--mut)}.dtb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.dtb th{background:#2A2B35;font-size:13px;font-weight:700;padding:7px 4px;text-align:center;vertical-align:middle}.dtb td{padding:7px 4px;text-align:center;vertical-align:middle;border-top:1px solid var(--line);font-weight:600}
+.dtb td.tg{color:#8FB8FF;font-weight:800}.dtb td.dn{color:#FF8A80;font-weight:800}.dtb .rs{background:#26262E;color:#C9CCD4}.dtb td.rs.on{color:#F2F3F5;font-weight:800}.dtb .hvd{color:#FF8A80;font-weight:800}.dtb tr.gone td{color:#C9CCD4}
+.it .dhw{margin-top:8px;font-size:13.5px;color:#D5D8DE}.it .dhw b{color:#fff}
+@media(max-width:900px){.it .dkp{grid-template-columns:1fr 1fr}.dtb thead{display:none}.dtb,.dtb tbody,.dtb tr,.dtb td{display:block;width:100%}.dtb tr{border-top:1px solid var(--line);padding:6px 0}.dtb td{border:0;display:flex;justify-content:space-between;gap:10px;text-align:right;padding:3px 4px}.dtb td::before{content:attr(data-l);color:var(--mut);font-weight:600;text-align:left}.dtb td.gl{display:block;text-align:left}.dtb td.gl::before{content:none}}
+</style><style id="req1207">
 .me{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.me label{font-size:14px;font-weight:800}.me select{width:auto;min-width:150px;font-weight:700}.me span{font-size:13px;color:#C9CCD4}
 select:disabled{opacity:1;color:#C9CCD4}
 details.hs{margin-top:10px;background:var(--in);border-radius:10px}details.hs>summary{list-style:none;cursor:pointer;padding:8px 10px;font-size:13.5px;font-weight:700;color:#9CC2FF}details.hs>summary::-webkit-details-marker{display:none}
@@ -162,10 +170,10 @@ function hm(ts){var d=new Date(ts*1000+9*3600e3);return (d.getUTCMonth()+1)+'/'+
 /* 기록 한 건 검사 · 넣기(같은 번호는 한 번만) */
 function take(e,ts){if(!e||typeof e!=='object'||!e.n||SEEN[e.n])return 0;if(e.t!=='add'&&e.t!=='upd')return 0;if(TEAMS.indexOf(e.by)<0||!e.id)return 0;
  if(e.t==='add'&&(TEAMS.indexOf(e.b)<0||!e.o))return 0;
- SEEN[e.n]=1;EV.push({n:S(e.n,24),t:e.t,id:S(e.id,24),by:e.by,ts:+ts||+e.ts||0,b:e.b,o:S(e.o,60),m:S(e.m,200),q:S(e.q,20),d:S(e.d,12),s:e.s==null?null:+e.s,r:e.r==null?null:S(e.r,200)});return 1}
+ SEEN[e.n]=1;EV.push({n:S(e.n,24),t:e.t,id:S(e.id,24),by:e.by,ts:+ts||+e.ts||0,b:e.b,o:S(e.o,60),m:S(e.m,200),q:S(e.q,20),d:S(e.d,12),s:e.s==null?null:+e.s,r:e.r==null?null:S(e.r,200),k:/^[PM]$/.test(e.k||'')?e.k:'',x:/^[A-Za-z0-9,]*$/.test(e.x||'')?S(e.x,800):''});return 1}
 var SN=['요청','수락','완료','보류','요청 취소','미완료'];   /* 2026-12-08 사용자 지시: 보류 폐지(3은 예전 기록, 무시), 미완료(5) 추가, 전략기획팀 기록 삭제(9) */
 function build(){EV.sort(function(a,b){return a.ts-b.ts});M={};
- EV.forEach(function(e){if(e.t==='add'){if(M[e.id])return;M[e.id]={id:e.id,a:e.by,b:e.b,o:e.o,m:e.m,q:e.q||'-',d:e.d||NEXT,s:0,r:'',h:[{ts:e.ts,by:e.by,k:'요청'}],u:e.ts};return}
+ EV.forEach(function(e){if(e.t==='add'){if(M[e.id])return;M[e.id]={id:e.id,a:e.by,b:e.b,o:e.o,m:e.m,k:e.k,x:e.x,q:e.q||'-',d:e.d||NEXT,s:0,r:'',h:[{ts:e.ts,by:e.by,k:'요청'}],u:e.ts};return}
   var x=M[e.id];if(!x)return;if(e.s==9){if(e.by==='전략기획')delete M[e.id];return}var fin=0;var ok={0:[1,4],1:[2,5]}[x.s]||[];if(e.s!=null&&ok.indexOf(+e.s)>=0){x.s=+e.s;fin=e.r?1:0;if(fin)x.z=e.r;x.h.push({ts:e.ts,by:e.by,k:SN[e.s],r:fin?e.r:''});if(+e.s===2&&e.k){x.res={w:e.w,k:e.k,c:e.c,u:e.u}}}if(!fin&&e.s==null&&e.r!=null&&e.r!==''){x.r=e.r;x.rb=e.by;x.h.push({ts:e.ts,by:e.by,k:'회신',r:e.r})}x.u=e.ts});
  L=Object.keys(M).map(function(k){return M[k]}).sort(function(a,b){return b.u-a.u})}
 var dt=0;function draw(){clearTimeout(dt);dt=setTimeout(function(){build();led();note()},80)}
@@ -187,13 +195,41 @@ function sub(){try{var es=new EventSource('https://ntfy.sh/'+NT+'/sse?since=12h'
  es.onmessage=function(m){try{var j=JSON.parse(m.data);if(j.event==='message'&&take(JSON.parse(j.message),j.time))draw()}catch(e){}}}catch(e){}}
 function pullArc(){fetch(ARC+'?_='+Math.floor(Date.now()/6e4)).then(function(r){return r.json()}).then(function(j){var c=0;(j.ev||[]).forEach(function(e){if(e&&e.n&&SEEN[e.n]&&e.m){EV.forEach(function(x){if(x.n===e.n&&x.m!==e.m){x.m=S(e.m,200);c++}});return}c+=take(e,e.ts)});if(c)draw()}).catch(function(){})}
 var CN=[['새 요청','받는 팀 답 기다림'],['진행 중','받는 팀이 수락함'],['종료','완료된 요청'],['미완료','진행했으나 끝내지 못한 요청 · 사유'],['요청 취소','취소한 요청 · 사유']],FO={};
+
+/* 2026-12-21 사용자 지시("요청 리스트 시안대로 출품처 단위로"): 출품처 묶음 가격 조정(k=P) · 차종 회원 부족(k=M) 요청은 차대번호 목록(x)으로
+   현재 유찰 재고 자료(stockw/8.js, 최근 8개 회차)에서 차를 찾아 할 일 · 숫자 4개 · 대상 표 · 경매 뒤 결과 칸을 그림. 결과 칸은 그 경매 뒤 자료가 갱신되면 자동으로 채워짐 */
+function SD(){var w=window.STKW||{};return w[8]||w[Object.keys(w)[0]]||null}
+function gN(v){return v==null||v!==v?'-':Math.round(v).toLocaleString('ko-KR')}
+function hv1(h){if(!h||h.length<2)return '첫 출품';var a=h[0][1],z=h[h.length-1][1];if(a===z)return '변동 없음 · 출품 '+h.length+'회';return gN(a)+' → <b>'+gN(z)+'</b>'+(z<a?' <span class="hvd">▼'+gN(a-z)+'</span>':' ▲'+gN(z-a))}
+function dOf(md,ref){var m=/^(\d+)\/(\d+)/.exec(md||'');if(!m)return null;var r=new Date(ref),d=new Date(r.getFullYear(),+m[1]-1,+m[2]);if(d-r>200*864e5)d.setFullYear(d.getFullYear()-1);if(r-d>200*864e5)d.setFullYear(d.getFullYear()+1);return d}
+function det(x){var D=SD();if(!D)return mItems(x.m)+'<div class="dtw">대상 차량 표를 불러오는 중</div>';
+ var V=x.x.split(',').filter(Boolean),P={},K={},ref=x.h[0].ts*1000;D.teams.forEach(function(t){t.cars.forEach(function(r){P[r[16]]=r})});D.keys.forEach(function(k){k.cars.forEach(function(c){K[c[16]]=[c,k]})});
+ var dd=dOf(x.d,ref),dl=dOf(D.last,Date.now()),done=!!(dd&&dl&&dl>=dd),td=function(l,v,c){return '<td data-l="'+l+'"'+(c?' class="'+c+'"':'')+'>'+v+'</td>'},rs=function(t){return td(x.d+' 경매 뒤 결과',done?t:'경매 전','rs'+(done?' on':''))};
+ if(x.k==='P'){var cut=0,inn=0,rows=V.map(function(v,i){var r=P[v];if(!r){var kk=K[v];if(done&&kk)inn++;return '<tr class="gone">'+td('번호',i+1)+'<td colspan="9" class="gl">'+(kk?esc(kk[0][1])+' · 희망가가 낙찰가 범위 안으로 들어와 회원 부족 판정으로 옮겨짐':'가격 조정 목록에서 빠짐(낙찰 · 출품 취소 · 다른 판정)')+'</td>'+rs(kk?'범위 안 · 회원 부족':'목록에서 빠짐')+'</tr>'}
+   var hi=(r[19]||[])[1],dn=hi!=null?r[6]-hi:null;if(dn>0)cut+=dn;var last=(r[21]||[]).filter(function(h){return h[0]===x.d})[0];
+   return '<tr>'+td('번호',i+1)+td('출품 번호',esc(r[0]))+td('차종 · 연식','<b>'+esc(r[1])+'</b>')+td('트림',esc(r[2]||'-'))+td('2026년 유찰(회)',gN(r[17]))+td('지금 희망가(만원)','<b>'+gN(r[6])+'</b>')+td('희망가 변화(만원)',hv1(r[21]))+td('낙찰가 범위(만원)',(r[19]&&r[19][0]!=null?gN(r[19][0])+' ~ '+gN(hi):'-'))+td('목표 희망가(만원)',hi!=null?gN(hi)+' 이하':'-','tg')+td('내릴 폭(만원)',dn>0?'▼'+gN(dn):'범위 안','dn')+rs(last?'희망가 '+gN(last[1])+' · 유찰':'재출품 없음')+'</tr>'}).join('');
+  var n=V.length,gl=Math.ceil(n/2);
+  return '<div class="dto"><span>할 일</span>출품처와 아래 '+n+'대의 희망가를 낙찰가 범위 상단 이하로 낮추도록 협의해 '+esc(x.d)+' 경매에 다시 출품</div>'+
+   '<div class="dkp"><div><span>대상 차량</span><b>'+n+'대</b></div><div><span>목표</span><b>'+gl+'대 이상 범위 안으로</b></div><div><span>내릴 폭 합계(지금 기준)</span><b>'+gN(cut)+'만원</b></div><div><span>'+(done?esc(x.d)+' 경매 뒤 범위 안으로':'결과')+'</span><b>'+(done?inn+'대 / 목표 '+gl+'대':'경매 뒤 자동')+'</b></div></div>'+
+   '<div class="dtw"><table class="dtb"><thead><tr><th>번호</th><th>출품 번호</th><th>차종 · 연식</th><th>트림</th><th>2026년 유찰(회)</th><th>지금 희망가(만원)</th><th>희망가 변화(만원) 초회 → 최근</th><th>낙찰가 범위(만원)</th><th>목표 희망가(만원)</th><th>내릴 폭(만원)</th><th class="rs">'+esc(x.d)+' 경매 뒤 결과</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+   '<div class="dhw"><b>받는 팀 순서</b> 수락 → 출품처와 협의 → 완료(결과 수에 희망가를 내린 대수) · 회색 칸은 경매 뒤 자료가 갱신되면 자동으로 채워짐</div>'}
+ var KK=null;V.some(function(v){if(K[v]){KK=K[v][1];return 1}});if(!KK)D.keys.some(function(k){if(k.nm===x.o){KK=k;return 1}});
+ var nl=KK?(KK.ll||[]).concat(KK.nl||[]).slice(0,10):[],cnt=0,rows2=V.map(function(v,i){var c=K[v];if(!c){if(done)cnt++;return '<tr class="gone">'+td('번호',i+1)+'<td colspan="5" class="gl">회원 부족 목록에서 빠짐(낙찰 · 출품 취소 · 다른 판정)</td>'+rs('목록에서 빠짐')+'</tr>'}c=c[0];
+   return '<tr>'+td('번호',i+1)+td('출품 번호',esc(c[0]))+td('트림',esc(c[2]||'-'))+td('희망가(만원)','<b>'+gN(c[6])+'</b>')+td('낙찰가 중앙값(만원)',gN(c[7]))+td('유찰(회)',gN(c[5]))+rs('유찰 · 회원 부족')+'</tr>'}).join('');
+ var mr=nl.map(function(m,i){var lo=(KK.ll||[]).indexOf(m)>=0;return '<tr>'+td('번호',i+1)+td('회원사','<b>'+esc(m[0])+'</b>')+td('구분',esc(m[2]||'-'))+td('이 차종 낙찰(대)',gN(m[1]))+td('마지막 낙찰일',esc(m[3]||'-'))+td('최근 8개 회차 전체 낙찰(대)',gN(m[4]))+td('연락 이유',lo?'비활성 · 재접촉':'최근 구매 · 출품 안내')+'</tr>'}).join('');
+ return '<div class="dto"><span>할 일</span>이 차종을 산 회원사 '+nl.length+'개소에 '+esc(x.d)+' 경매에 나오는 같은 차 '+V.length+'대를 문자 · 전화로 안내</div>'+
+  '<div class="dkp"><div><span>회원 부족 차량</span><b>'+V.length+'대</b></div><div><span>연락할 회원사</span><b>'+nl.length+'개소</b></div><div><span>목표</span><b>'+Math.min(3,V.length)+'대 이상 낙찰</b></div><div><span>'+(done?esc(x.d)+' 경매 뒤 목록에서 빠진 차':'결과')+'</span><b>'+(done?cnt+'대':'경매 뒤 자동')+'</b></div></div>'+
+  '<div class="dtw"><table class="dtb"><thead><tr><th>번호</th><th>출품 번호</th><th>트림</th><th>희망가(만원)</th><th>낙찰가 중앙값(만원)</th><th>유찰(회)</th><th class="rs">'+esc(x.d)+' 경매 뒤 결과</th></tr></thead><tbody>'+rows2+'</tbody></table></div>'+
+  (mr?'<div class="dtw"><table class="dtb"><thead><tr><th>번호</th><th>회원사</th><th>구분</th><th>이 차종 낙찰(대)</th><th>마지막 낙찰일</th><th>최근 8개 회차 전체 낙찰(대)</th><th>연락 이유</th></tr></thead><tbody>'+mr+'</tbody></table></div>':'')+
+  '<div class="dhw"><b>받는 팀 순서</b> 수락 → 회원사 연락 → 완료(결과 수에 연락한 개소) · 회색 칸은 경매 뒤 자료가 갱신되면 자동으로 채워짐</div>'}
+(function(){var sc=document.createElement('script');sc.src='stockw/8.js?_='+Math.floor(Date.now()/36e5);sc.onload=function(){draw()};document.head.appendChild(sc)})();
 function item(x,op){var st=x.s>=2?'<s>'+SN[x.s]+'</s>':'',rc=me===x.b||me==='전략기획',sd=me===x.a,b='';
  /* 2026-12-08 사용자 지시: 새 요청 = 수락 · 요청 취소(사유 필수), 진행 중 = 완료 · 미완료(사유 필수), 전략기획팀은 어느 칸이든 기록 삭제 */
  if(x.s==0){if(rc)b+='<button class="p" data-a="1" data-id="'+x.id+'">수락</button>';if(rc||sd)b+='<button data-a="4" data-id="'+x.id+'">요청 취소</button>'}
  if(x.s==1&&rc)b+='<button class="p" data-a="2" data-id="'+x.id+'">완료</button><button data-a="5" data-id="'+x.id+'">미완료</button>';
  if(me==='전략기획')b+='<button class="dl" data-a="9" data-id="'+x.id+'">기록 삭제</button>';
 
- return '<div class="it"><div class="tm"><i>'+esc(x.a)+'</i><u>→</u><i class="to">'+esc(x.b)+'</i>'+st+'</div><h3>'+esc(x.o)+'</h3>'+mItems(x.m)+(x.r?'<div class="rp">'+esc(x.rb)+' 회신: '+esc(x.r)+'</div>':'')+(x.z?'<div class="rp z'+x.s+'">'+(x.s==2?'완료 결과':SN[x.s]+' 사유')+': '+esc(x.z)+'</div>':'')+
+ return '<div class="it"><div class="tm"><i>'+esc(x.a)+'</i><u>→</u><i class="to">'+esc(x.b)+'</i>'+st+'</div><h3>'+esc(x.o)+'</h3>'+(x.k&&x.x?det(x):mItems(x.m))+(x.r?'<div class="rp">'+esc(x.rb)+' 회신: '+esc(x.r)+'</div>':'')+(x.z?'<div class="rp z'+x.s+'">'+(x.s==2?'완료 결과':SN[x.s]+' 사유')+': '+esc(x.z)+'</div>':'')+
   '<div class="nb"><div><span>대수 · 개소</span><b>'+esc(x.q)+'</b></div><div><span>기한 (경매일)</span><b>'+esc(x.d)+'</b></div></div>'+(b?'<div class="acts">'+b+'</div>':'')+
   '<details class="hs" data-h="'+x.id+'"'+(op[x.id]?' open':'')+'><summary>처리 이력 '+x.h.length+'건 · 마지막 '+hm(x.u)+'</summary>'+x.h.map(function(h){return '<div><b>'+hm(h.ts)+'</b><i>'+esc(h.by)+'</i><span>'+h.k+(h.r?' · '+esc(h.r):'')+'</span></div>'}).join('')+'</details></div>'}
 function led(){var h='';['전체'].concat(TEAMS).forEach(function(t){h+='<button class="chip'+(t==lf?' on':'')+'" data-t="'+t+'">'+t+'</button>'});document.getElementById('flt').innerHTML=h;
@@ -208,7 +244,7 @@ function led(){var h='';['전체'].concat(TEAMS).forEach(function(t){h+='<button
  document.getElementById('act').innerHTML=A.length?A.slice(0,50).map(function(a){return '<div class="ar"><b>'+hm(a[0])+'</b><i>'+esc(a[1])+'</i><em class="k'+SN.indexOf(a[2])+'">'+a[2]+'</em><span>'+esc(a[3])+(a[6]?' · '+esc(a[6]):'')+'</span><u>'+esc(a[4])+' → '+esc(a[5])+'</u></div>'}).join('')+(A.length>50?'<div class="none">최근 50건 표시 · 전체 '+A.length+'건</div>':''):'<div class="none">아직 기록 없음</div>'}
 /* 사업부 화면에서 넘어온 요청(kaa_req_inbox): 내 팀이 정해져 있으면 바로 올림 */
 function inbox(){try{return JSON.parse(localStorage.getItem('kaa_req_inbox')||'[]')}catch(e){return []}}
-function flush(){var q=inbox();if(!q.length||!me)return;try{localStorage.removeItem('kaa_req_inbox')}catch(e){}var sk=0;q.forEach(function(o){if(!o||TEAMS.indexOf(o.b)<0||!o.o){sk++;return}send({t:'add',id:'R'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b:o.b,o:S(o.o,60),m:S(o.m,200),q:S(o.q,20)||'-',d:S(o.d,12)||NEXT})});if(sk)alert('받는 팀이나 대상이 비어 있는 요청 '+sk+'건은 올리지 못했습니다')}
+function flush(){var q=inbox();if(!q.length||!me)return;try{localStorage.removeItem('kaa_req_inbox')}catch(e){}var sk=0;q.forEach(function(o){if(!o||TEAMS.indexOf(o.b)<0||!o.o){sk++;return}send({t:'add',id:'R'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b:o.b,o:S(o.o,60),m:S(o.m,200),q:S(o.q,20)||'-',d:S(o.d,12)||NEXT,k:/^[PM]$/.test(o.k||'')?o.k:'',x:S(o.x,800)})});if(sk)alert('받는 팀이나 대상이 비어 있는 요청 '+sk+'건은 올리지 못했습니다')}
 function need(){if(me)return 1;alert('내 팀을 먼저 골라 주세요');document.getElementById('me').focus();return 0}
 function setMe(t){me=TEAMS.indexOf(t)>=0?t:'';try{me?localStorage.setItem(MK,me):localStorage.removeItem(MK)}catch(e){}document.getElementById('me').value=me;document.getElementById('fa').value=me||TEAMS[0];
  document.getElementById('meh').textContent=me?'이 기기에서 누르는 수락 · 완료 · 미완료 · 요청 취소는 '+me+' 이름으로 기록':'팀을 고르면 이 기기에 저장되고 그 팀 이름으로 기록';flush();draw()}
