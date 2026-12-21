@@ -188,7 +188,7 @@ function getW(ch){return fetch(RLY+'?ch='+ch+'&since=0&_='+Date.now()).then(func
 /* 2026-12-17: ntfy는 회사 IP · Cloudflare IP 모두 하루 보내기 한도(429)에 걸려, 기록은 중계 서버의 저장소(Cloudflare KV)에 먼저 보관하고 안 되면 ntfy로 바로 보냄. 읽기도 저장소를 15초마다 */
 function post(e){return putW('req',e).catch(function(){return fetch('https://ntfy.sh/'+NT,{method:'POST',body:JSON.stringify(e)}).then(function(r){if(!r.ok)throw 0})})}
 var rqBusy=0;function rqFlush(){var q=rq();if(!q.length||rqBusy)return;rqBusy=1;(function nx(){var q2=rq();if(!q2.length){rqBusy=0;note();return}post(q2[0]).then(function(){rqSet(rq().slice(1));note();setTimeout(nx,1500)},function(){rqBusy=0;note()})})()}
-function send(e){e.n=Date.now().toString(36)+Math.random().toString(36).slice(2,8);e.by=me;e.ts=Math.floor(Date.now()/1000);var ts=e.ts;
+function send(e){e.n=Date.now().toString(36)+Math.random().toString(36).slice(2,8);e.by=TEAMS.indexOf(e.by)>=0?e.by:me;e.ts=Math.floor(Date.now()/1000);var ts=e.ts;
  take(e,ts);draw();
  post(e).catch(function(){var q=rq();q.push(e);rqSet(q);note();stl('요청을 공용 목록에 아직 올리지 못했습니다(중계 서버 혼잡) · 이 브라우저에 보관하고 20초마다 자동으로 다시 보냄')})}
 setInterval(rqFlush,2e4);
@@ -245,7 +245,7 @@ function led(){var h='';['전체'].concat(TEAMS).forEach(function(t){h+='<button
  document.getElementById('act').innerHTML=A.length?A.slice(0,50).map(function(a){return '<div class="ar"><b>'+hm(a[0])+'</b><i>'+esc(a[1])+'</i><em class="k'+SN.indexOf(a[2])+'">'+a[2]+'</em><span>'+esc(a[3])+(a[6]?' · '+esc(a[6]):'')+'</span><u>'+esc(a[4])+' → '+esc(a[5])+'</u></div>'}).join('')+(A.length>50?'<div class="none">최근 50건 표시 · 전체 '+A.length+'건</div>':''):'<div class="none">아직 기록 없음</div>'}
 /* 사업부 화면에서 넘어온 요청(kaa_req_inbox): 내 팀이 정해져 있으면 바로 올림 */
 function inbox(){try{return JSON.parse(localStorage.getItem('kaa_req_inbox')||'[]')}catch(e){return []}}
-function flush(){var q=inbox();if(!q.length||!me)return;try{localStorage.removeItem('kaa_req_inbox')}catch(e){}var sk=0;q.forEach(function(o){if(!o||TEAMS.indexOf(o.b)<0||!o.o){sk++;return}send({t:'add',id:'R'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b:o.b,o:S(o.o,60),m:S(o.m,200),q:S(o.q,20)||'-',d:S(o.d,12)||NEXT,k:/^[PM]$/.test(o.k||'')?o.k:'',x:S(o.x,800)})});if(sk)alert('받는 팀이나 대상이 비어 있는 요청 '+sk+'건은 올리지 못했습니다')}
+function flush(){var q=inbox();if(!q.length||!me)return;try{localStorage.removeItem('kaa_req_inbox')}catch(e){}var sk=0;q.forEach(function(o){if(!o||TEAMS.indexOf(o.b)<0||!o.o){sk++;return}send({t:'add',by:TEAMS.indexOf(o.a)>=0?o.a:me,id:'R'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b:o.b,o:S(o.o,60),m:S(o.m,200),q:S(o.q,20)||'-',d:S(o.d,12)||NEXT,k:/^[PM]$/.test(o.k||'')?o.k:'',x:S(o.x,800)})});if(sk)alert('받는 팀이나 대상이 비어 있는 요청 '+sk+'건은 올리지 못했습니다')}
 function need(){if(me)return 1;alert('내 팀을 먼저 골라 주세요');document.getElementById('me').focus();return 0}
 function setMe(t){me=TEAMS.indexOf(t)>=0?t:'';lf=me&&me!=='전략기획'?me:'전체';/* 2026-12-21 사용자 지시: 내 팀을 고르면 그 팀 것만(보낸 · 받은 요청) */try{me?localStorage.setItem(MK,me):localStorage.removeItem(MK)}catch(e){}document.getElementById('me').value=me;document.getElementById('fa').value=me||TEAMS[0];
  document.getElementById('meh').textContent=me?'이 기기에서 누르는 수락 · 완료 · 미완료 · 요청 취소는 '+me+' 이름으로 기록':'팀을 고르면 이 기기에 저장되고 그 팀 이름으로 기록';flush();draw()}
