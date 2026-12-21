@@ -25,7 +25,7 @@ h1{font-size:19px;margin:0 0 2px}.sub{font-size:12.5px;color:#5B6472;margin-bott
 #pop .ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}#pop .ph b{font-size:18px}#pop .x{margin-left:auto;border:0;background:#F1F5F9;border-radius:10px;width:36px;height:36px;font-size:18px;cursor:pointer}
 .grp{margin:10px 0 4px;font-size:13px;font-weight:800;color:#334155}.go{display:inline-block;margin-top:8px;border:0;background:#1B64DA;color:#fff;border-radius:10px;padding:9px 14px;font:700 13.5px inherit;cursor:pointer}
 @media(max-width:1100px){.app{grid-template-columns:minmax(0,1fr);height:auto}#cv{height:62vh;order:1}.pn.l1{order:2}.pn.r1{order:3}}
-#brand{position:absolute;left:18px;top:14px;z-index:5;display:flex;align-items:center;gap:10px;pointer-events:none}#brand img{height:30px;width:auto}#brand b{font-size:22px;font-weight:800;letter-spacing:.02em;color:#1F2937}@media(max-width:700px){#brand img{height:22px}#brand b{font-size:16px}}table.tpt{width:100%;border-collapse:collapse;font-size:15px}table.tpt th,table.tpt td{padding:10px 8px;border-bottom:1px solid #E5E8EE;text-align:center}table.tpt td:first-child{text-align:left}table.tpt th{background:#F3F5F8;font-size:13.5px}table.tpt td.tpr{font-size:20px;font-weight:900;color:#1B64DA}@media(max-width:600px){table.tpt{font-size:13px}table.tpt th,table.tpt td{padding:7px 4px}}body.wv #lbs{opacity:0;pointer-events:none}</style><style id="scpcss">#scp{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}#scp.on{display:flex}
+#brand{position:absolute;left:18px;top:14px;z-index:5;display:flex;align-items:center;gap:10px;pointer-events:none}#brand img{height:21px;width:auto}#brand b{font-size:15.5px;font-weight:800;letter-spacing:.02em;color:#1F2937}@media(max-width:700px){#brand img{height:16px}#brand b{font-size:12.5px}}table.tpt{width:100%;border-collapse:collapse;font-size:15px}table.tpt th,table.tpt td{padding:10px 8px;border-bottom:1px solid #E5E8EE;text-align:center}table.tpt td:first-child{text-align:left}table.tpt th{background:#F3F5F8;font-size:13.5px}table.tpt td.tpr{font-size:20px;font-weight:900;color:#1B64DA}@media(max-width:600px){table.tpt{font-size:13px}table.tpt th,table.tpt td{padding:7px 4px}}body.wv #lbs{opacity:0;pointer-events:none}</style><style id="scpcss">#scp{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}#scp.on{display:flex}
 #scp .bx{background:#fff;border-radius:18px;max-width:1100px;width:100%;max-height:92vh;overflow:auto;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative}
 #scp h2{margin:0 0 4px;font-size:22px;color:#0F172A}#scp .sb{color:#475569;font-size:14px;margin-bottom:14px}#scp .x{position:absolute;right:14px;top:12px;border:0;background:#F1F5F9;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
 #scp .big{border:1px solid #F4C9A0;border-top:5px solid #C2560A;background:#FFF5EB;border-radius:14px;padding:14px 18px;margin-bottom:12px}#scp .big span{font-weight:700;color:#6B3B12;font-size:15px}#scp .big b{display:block;font-size:44px;color:#9A3F05;font-weight:900}#scp .big b small{font-size:18px;font-weight:700}#scp .big i{font-style:normal;color:#7C4A1E;font-size:14px}
@@ -86,8 +86,8 @@ const R = new THREE.WebGLRenderer({antialias: true});
 R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.08; R.outputColorSpace = THREE.SRGBColorSpace; host.appendChild(R.domElement);
 const S = new THREE.Scene(); S.background = new THREE.Color('#E9E6E1');
-const CAM = new THREE.PerspectiveCamera(26, 1, 6, 400); CAM.position.set(88, 84, 99);
-const OC = new OrbitControls(CAM, R.domElement); OC.target.set(2, 5, -3); OC.enableDamping = true; OC.maxPolarAngle = 1.2; OC.minPolarAngle = .4; OC.minDistance = 40; OC.maxDistance = 220; OC.zoomToCursor = true;
+const CAM = new THREE.PerspectiveCamera(26, 1, 6, 400); CAM.position.set(79, 83, 89);
+const OC = new OrbitControls(CAM, R.domElement); OC.target.set(2, 12, -3); OC.enableDamping = true; OC.maxPolarAngle = 1.2; OC.minPolarAngle = .4; OC.minDistance = 40; OC.maxDistance = 220; OC.zoomToCursor = true;
 S.add(new THREE.HemisphereLight('#FFF8EE', '#C9BBA8', 1.5));
 const SUN = new THREE.DirectionalLight('#FFF1DC', 2.2); SUN.position.set(-40, 90, 60); SUN.castShadow = true; SUN.shadow.mapSize.set(2048, 2048);
 Object.assign(SUN.shadow.camera, {left: -60, right: 60, top: 60, bottom: -60, near: 10, far: 250}); SUN.shadow.bias = -.0012; SUN.shadow.normalBias = .06; SUN.shadow.mapSize.set(2048, 2048); S.add(SUN);
@@ -180,7 +180,7 @@ function drawScreen(g, O) { const W2 = 2048, H3 = 1000; g.fillStyle = '#0E1526';
     g.fillStyle = '#1F2937'; g.font = `800 54px ${FN}`; g.fillText(n, x + 36, y + 92);
     g.fillStyle = fg; g.font = `900 120px ${FN}`; const s1 = fmt(v); g.fillText(s1, x + 36, y + 225); const w1 = g.measureText(s1).width; g.font = `800 48px ${FN}`; g.fillText(`대 · ${pc(v)}%`, x + 54 + w1, y + 225); }); }
 const [SCT, , SCG] = cvTex(2048, 1000, g => drawScreen(g, null));
-const SCW = 29.5, SCH = SCW * 1000 / 2048, SCX = 0, SCG2 = 1.2, SCY = H2 + 3 + SCH / 2 + .6, SCZ = -D / 2 + .6;
+const SCW = 29.5, SCH = SCW * 1000 / 2048, SCX = 0, SCG2 = 1.2, SCY = H2 + 3 + SCH / 2 + 9.6, SCZ = -D / 2 + .6;
 const BB = new THREE.Group(); BB.position.set(SCX, SCY, SCZ); S.add(BB);   // 벽 위 화면(누르면 팝업으로 크게)
 // 2026-12-21 사용자 지시: 화면 2개(왼쪽 개요 · 오른쪽 팀별 달성률)
 const SX1 = -(SCW + SCG2) / 2, SX2 = (SCW + SCG2) / 2;
@@ -252,7 +252,7 @@ const FLY = {on: false};
 window.__focusRoom = k => { const o = ROOMS.find(q => q.k === k); if (!o) return; const t = new THREE.Vector3(o.x, o.y + 2, o.z), d = CAM.position.clone().sub(OC.target).normalize().multiplyScalar(58);
   FLY.p0 = CAM.position.clone(); FLY.g0 = OC.target.clone(); FLY.p1 = t.clone().add(d); FLY.g1 = t; FLY.t0 = performance.now(); FLY.on = true; };
 window.__wallView = () => { FLY.p0 = CAM.position.clone(); FLY.g0 = OC.target.clone(); FLY.g1 = new THREE.Vector3(SCX, SCY, SCZ); FLY.p1 = new THREE.Vector3(SCX, SCY + 6, SCZ + (CAM.aspect < 1 ? 230 : 112)); FLY.t0 = performance.now(); FLY.on = true; document.body.classList.add('wv'); };
-window.__homeRoom = () => { document.body.classList.remove('wv'); FLY.p0 = CAM.position.clone(); FLY.g0 = OC.target.clone(); FLY.p1 = new THREE.Vector3(88, 84, 99); FLY.g1 = new THREE.Vector3(2, 5, -3); FLY.t0 = performance.now(); FLY.on = true; };
+window.__homeRoom = () => { document.body.classList.remove('wv'); FLY.p0 = CAM.position.clone(); FLY.g0 = OC.target.clone(); FLY.p1 = new THREE.Vector3(79, 83, 89); FLY.g1 = new THREE.Vector3(2, 12, -3); FLY.t0 = performance.now(); FLY.on = true; };
 // 방(바닥 · 가구)을 누르면 가장 가까운 팀
 const RC = new THREE.Raycaster(), M2 = new THREE.Vector2(); let dn = null;
 R.domElement.addEventListener('pointerdown', e => dn = [e.clientX, e.clientY]);
