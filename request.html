@@ -247,7 +247,7 @@ function led(){var h='';['전체'].concat(TEAMS).forEach(function(t){h+='<button
 function inbox(){try{return JSON.parse(localStorage.getItem('kaa_req_inbox')||'[]')}catch(e){return []}}
 function flush(){var q=inbox();if(!q.length||!me)return;try{localStorage.removeItem('kaa_req_inbox')}catch(e){}var sk=0;q.forEach(function(o){if(!o||TEAMS.indexOf(o.b)<0||!o.o){sk++;return}send({t:'add',id:'R'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b:o.b,o:S(o.o,60),m:S(o.m,200),q:S(o.q,20)||'-',d:S(o.d,12)||NEXT,k:/^[PM]$/.test(o.k||'')?o.k:'',x:S(o.x,800)})});if(sk)alert('받는 팀이나 대상이 비어 있는 요청 '+sk+'건은 올리지 못했습니다')}
 function need(){if(me)return 1;alert('내 팀을 먼저 골라 주세요');document.getElementById('me').focus();return 0}
-function setMe(t){me=TEAMS.indexOf(t)>=0?t:'';try{me?localStorage.setItem(MK,me):localStorage.removeItem(MK)}catch(e){}document.getElementById('me').value=me;document.getElementById('fa').value=me||TEAMS[0];
+function setMe(t){me=TEAMS.indexOf(t)>=0?t:'';lf=me&&me!=='전략기획'?me:'전체';/* 2026-12-21 사용자 지시: 내 팀을 고르면 그 팀 것만(보낸 · 받은 요청) */try{me?localStorage.setItem(MK,me):localStorage.removeItem(MK)}catch(e){}document.getElementById('me').value=me;document.getElementById('fa').value=me||TEAMS[0];
  document.getElementById('meh').textContent=me?'이 기기에서 누르는 수락 · 완료 · 미완료 · 요청 취소는 '+me+' 이름으로 기록':'팀을 고르면 이 기기에 저장되고 그 팀 이름으로 기록';flush();draw()}
 document.getElementById('flt').addEventListener('click',function(e){if(e.target.dataset.t){lf=e.target.dataset.t;led()}});
 document.getElementById('led').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a||!need())return;var id=e.target.dataset.id,x=M[id];if(!x)return;
