@@ -45,6 +45,7 @@ details.col>summary{list-style:none;cursor:pointer}details.col>summary::-webkit-
 @media(max-width:380px){.form{grid-template-columns:1fr}.form .w{grid-column:auto}}
 html.emb h1,html.emb .sub{display:none}html.emb .wrap{padding:0 0 4px;max-width:none}html.emb body{background:transparent}
 .stl{font-size:12.5px;font-weight:700;margin:8px 0 2px;color:#FFB74D}.stl.ok{color:#8fb8ff}
+.mh{font-size:13px;font-weight:800;color:#1B64DA;margin:6px 0 4px}.mg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;margin:4px 0 6px}.mg2>div{border:1px solid rgba(100,116,139,.35);border-radius:9px;padding:6px 9px;background:rgba(148,163,184,.08)}.mg2 dt{font-size:12.5px;font-weight:600;opacity:.75;margin:0}.mg2 dd{margin:1px 0 0;font-size:14px;font-weight:800;word-break:keep-all;overflow-wrap:anywhere}
 </style><script>if(/[?&]e=1/.test(location.search))document.documentElement.classList.add('emb');</script><style id="vis1205d">.or1.t3,.tlr:nth-child(-n+4) .tl1,.rqb button,.rsw button.on,.tso button[aria-pressed="true"],.tfn.on,.row.fr .fch u.x1,.row.fr .fch u.d1,.tr1 .fch u.x1,.oc .fch u.x1,.tcd .trk i+i,.t-take,.mode button[aria-pressed=true],.go,.acts button.p,.sg button[aria-pressed=true],.sg button.on,.rw.m5 i.t{background:#1B64DA}.rqb button,.rsw button.on,.tso button[aria-pressed="true"],.tfn.on,.acts button.p{border-color:#1B64DA}td small{font-size:12.5px}</style><style id="req1221">
 /* 2026-12-21 사용자 지시: 새 요청(왼쪽) · 진행 중(오른쪽) 나란히 */
 @media(min-width:1101px){html body .cols>.c0,html body .cols>.c1{grid-column:span 3}}
@@ -148,7 +149,7 @@ window.addEventListener('load',()=>{go();[600,1500,3000,6000].forEach(t=>setTime
    <div><label>보내는 팀</label><select id="fa" disabled></select></div><div><label>받는 팀</label><select id="fb"></select></div>
    <div><label>대수 (대) 또는 개소</label><input id="fq" maxlength="20" placeholder="예: 14대"></div><div><label>기한 (경매일)</label><input id="fd" maxlength="12" value="12/23"></div>
    <div class="w"><label>대상 (차 · 출품처 · 회원)</label><input id="fo" maxlength="60" placeholder="예: E클래스(5세대) 2020년식"></div>
-   <div class="w"><label>요청 내용 (연락처 · 개인 이름은 적지 않기)</label><input id="fm" maxlength="200" placeholder="예: 다음 회차 14대 출품 예정, 살 회원 붙여 주기"></div>
+   <div class="w"><label>요청 내용</label><input id="fm" maxlength="200" placeholder="예: 다음 회차 14대 출품 예정, 살 회원 붙여 주기"></div>
   </div><button class="go" id="add">요청 보내기</button></details>
  <div class="stl" id="stl"></div>
  <div class="bar" id="flt"></div>
@@ -163,7 +164,12 @@ var NEXT='12/23';var TEAMS=['출품영업','FC','법인영업','플랫폼매입'
    화면은 보관분 + 중계 실시간 구독을 합쳐 시간 순으로 다시 계산. 팀 링크 ?tm=1~8(TEAMS 순서)로 들어오면 그 팀으로 기록. */
 var NT='kaa-erp-req-626782b61f7fb4e8',ARC='https://cj323600-maker.github.io/the-other-dashboard/track/req.json',MK='kaa_req_team';
 var EV=[],SEEN={},M={},L=[],lf='전체',me='',live=0;
-function mItems(m){m=String(m||'');if(!m)return '';return '<ul class="mi">'+m.split(' · ').map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'}
+function mFmt(m){m=String(m||'').replace(/낙찰가 중앙값[,·]? ?범위 ±?\d+%\s+([\d,]+)\s+([\d,]+)\s*~\s*([\d,]+)/g,'낙찰가 중앙값 $1만원(범위 $2 ~ $3만원)').replace(/희망가 변화\(만원\)\s*초회\s*→\s*최근\s+([\d,]+(?:\s*→\s*[\d,]+)+)\s*([▼+]\s*[\d,]+)?/g,function(a,x,y){return '희망가 변화 '+x.replace(/\s*→\s*/g,' → ')+'만원'+(y?'('+y.replace(/\s/g,'')+')':'')});
+ var K=['트림','출품처','차종','연식','유종','사고 구분','평가등급','받는 팀','기준'];
+ return m.split(' · ').filter(function(t){return t.trim()}).map(function(t,i){t=t.trim();var r=t.match(/^([^\d▼+]+?)\s+([\d▼+].*)$/);if(r)return [r[1],r[2]];for(var k=0;k<K.length;k++)if(t.indexOf(K[k]+' ')===0)return [K[k],t.slice(K[k].length+1)];return ['',t]})}
+function mHtml(m,cls){var P=mFmt(m);if(!P.length)return '';var head=P[0][0]===''?P.shift()[1]:'';return (head?'<div class="mh">'+esc(head)+'</div>':'')+'<dl class="'+(cls||'mg2')+'">'+P.map(function(p){return '<div>'+(p[0]?'<dt>'+esc(p[0])+'</dt>':'')+'<dd>'+esc(p[1])+'</dd></div>'}).join('')+'</dl>'}
+
+function mItems(m){return mHtml(m)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function S(v,n){return String(v==null?'':v).slice(0,n)}
 function stl(t,ok){var e=document.getElementById('stl');e.textContent=t;e.className='stl'+(ok?' ok':'')}
@@ -251,10 +257,10 @@ function setMe(t){me=TEAMS.indexOf(t)>=0?t:'';lf=me&&me!=='전략기획'?me:'전
  document.getElementById('meh').textContent=me?'이 기기에서 누르는 수락 · 완료 · 미완료 · 요청 취소는 '+me+' 이름으로 기록':'팀을 고르면 이 기기에 저장되고 그 팀 이름으로 기록';flush();draw()}
 document.getElementById('flt').addEventListener('click',function(e){if(e.target.dataset.t){lf=e.target.dataset.t;led()}});
 document.getElementById('led').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a||!need())return;var id=e.target.dataset.id,x=M[id];if(!x)return;
- var o={t:'upd',id:id,s:+a};if(a=='9'){if(!confirm('이 기록을 지웁니다 · 목록 · 팀별 활동 · 처리 이력에서 모두 빠집니다'))return}else if(a=='4'||a=='5'){var z=prompt((a=='4'?'요청 취소':'미완료')+' 사유(꼭 적기 · 연락처 · 개인 이름은 적지 않기)','');if(z===null)return;if(!z.trim()){alert('사유를 적어 주세요');return}o.r=z.trim().slice(0,200)}else if(a=='2'){openDone(o,x);return}send(o)});
+ var o={t:'upd',id:id,s:+a};if(a=='9'){if(!confirm('이 기록을 지웁니다 · 목록 · 팀별 활동 · 처리 이력에서 모두 빠집니다'))return}else if(a=='4'||a=='5'){var z=prompt((a=='4'?'요청 취소':'미완료')+' 사유(꼭 적기)','');if(z===null)return;if(!z.trim()){alert('사유를 적어 주세요');return}o.r=z.trim().slice(0,200)}else if(a=='2'){openDone(o,x);return}send(o)});
 /* 2026-12-10 사용자 지시(실행 추적 기록 보강 '누가 / 언제 / 무엇을 했고 결과가 어떠했는지'): 완료할 때 한 일 · 결과 종류 · 결과 대수를 고르게 함(개인 이름은 공개 통로라 받지 않음, 누가 = 팀) */
 var HW=['전화','방문','문자 · 메일','회의 · 협의','기타'],HR=[['희망가 조정','대'],['재출품','대'],['낙찰','대'],['신규 출품 확보','대'],['회원 연락','개소'],['회원 가입','개소'],['기타','건']];
-function openDone(o,x){var d=document.getElementById('dn');d.innerHTML='<div class="dbx"><h3>완료 기록 · '+esc(x.o)+'</h3><label>한 일<select id="dw">'+HW.map(function(w){return '<option>'+w+'</option>'}).join('')+'</select></label><label>결과 종류<select id="dk">'+HR.map(function(r,i){return '<option value="'+i+'">'+r[0]+' ('+r[1]+')</option>'}).join('')+'</select></label><label>결과 수<input id="dq" type="number" min="0" step="1" inputmode="numeric" placeholder="숫자만"></label><label>메모(선택 · 연락처 · 개인 이름은 적지 않기)<input id="dm" maxlength="150"></label><div class="acts"><button class="p" id="dok">완료 기록 보내기</button><button id="dno">닫기</button></div></div>';d.hidden=false;
+function openDone(o,x){var d=document.getElementById('dn');d.innerHTML='<div class="dbx"><h3>완료 기록 · '+esc(x.o)+'</h3><label>한 일<select id="dw">'+HW.map(function(w){return '<option>'+w+'</option>'}).join('')+'</select></label><label>결과 종류<select id="dk">'+HR.map(function(r,i){return '<option value="'+i+'">'+r[0]+' ('+r[1]+')</option>'}).join('')+'</select></label><label>결과 수<input id="dq" type="number" min="0" step="1" inputmode="numeric" placeholder="숫자만"></label><label>메모(선택)<input id="dm" maxlength="150"></label><div class="acts"><button class="p" id="dok">완료 기록 보내기</button><button id="dno">닫기</button></div></div>';d.hidden=false;
  document.getElementById('dno').onclick=function(){d.hidden=true};document.getElementById('dok').onclick=function(){var q=document.getElementById('dq').value.trim();if(q!==''&&!(+q>=0)){alert('결과 수는 숫자로 적어 주세요');return}var k=HR[+document.getElementById('dk').value];o.w=document.getElementById('dw').value;o.k=k[0];o.u=k[1];if(q!=='')o.c=Math.round(+q);var m=document.getElementById('dm').value.trim();o.r=(o.w+' · '+o.k+(q!==''?' '+Math.round(+q)+k[1]:'')+(m?' · '+m:'')).slice(0,200);d.hidden=true;send(o)}}
 document.getElementById('add').onclick=function(){if(!need())return;var v=function(i){return document.getElementById(i).value.trim()};if(!v('fo')||!v('fm')){alert('대상과 요청 내용을 적어 주세요');return}
  send({t:'add',id:'R'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b:v('fb'),o:v('fo'),m:v('fm'),q:v('fq')||'-',d:v('fd')||NEXT});document.getElementById('fo').value='';document.getElementById('fm').value='';document.getElementById('fq').value='';document.getElementById('nw').open=false};
