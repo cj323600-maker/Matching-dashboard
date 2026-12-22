@@ -7,23 +7,23 @@
 *{box-sizing:border-box}
 body{margin:0;background:#F4F6F9;color:#191F28;font-family:"Pretendard Variable",Pretendard,sans-serif;word-break:keep-all}
 .wrap{max-width:1800px;margin:0 auto;padding:18px 22px 30px}
-h1{font-size:24px;margin:0 0 4px}.sub{color:#4E5968;font-size:14.5px;margin-bottom:16px}
-.board{position:relative;display:grid;grid-template-columns:1fr 1.2fr 1.5fr 1.1fr;gap:64px;align-items:stretch}
+h1{font-size:24px;margin:0 0 4px}.sub{color:#4E5968;font-size:14.5px;margin-bottom:16px}.sub b{color:#191F28;font-size:16px;font-weight:800}.sub #rs{color:#1B56C4}
+.board{position:relative;display:grid;grid-template-columns:1fr 1.15fr 1.62fr 1.13fr;gap:64px;align-items:stretch}
 svg#ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .col h2{font-size:15px;color:#4E5968;margin:0 0 10px;display:flex;align-items:center;gap:8px}
-.col h2 b{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#191F28;color:#fff;align-items:center;justify-content:center;font-size:14px}
+.col h2 b{flex:none;display:inline-flex;width:26px;height:26px;border-radius:50%;background:#191F28;color:#fff;align-items:center;justify-content:center;font-size:14px}
 .nd{position:relative;background:#fff;border:2px solid #D7DEE8;border-radius:16px;padding:11px 14px;margin-bottom:11px;z-index:1}
 .nd[data-go]{cursor:pointer}.nd[data-go]:hover,.job[data-go]:hover{border-color:#1B64DA;background:#F7FAFF}
 .nd .t{font-size:15px;font-weight:800}.nd .v{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
 .nd .v small{font-size:14.5px;margin-left:3px}.nd .d{font-size:13.5px;color:#4E5968;margin-top:2px}
 .nd.k{border-left-width:8px}.cp{border-left-color:#E07A00}.cm{border-left-color:#1B64DA}.co{border-left-color:#8B95A1}.cc{border-left-color:#7B61FF}.cn{border-left-color:#C9D3E0}
 .own{background:#fff;border-radius:18px;border:2px solid #D7DEE8;padding:12px 14px;margin-bottom:12px;position:relative;z-index:1}
-.own h3{margin:0 0 6px;font-size:17px}.own.sa{border-color:#F5C78A}.own.op{border-color:#A9C4F5}.own.wt{background:#FAFBFC}
+.own h3{margin:0 0 6px;font-size:17px}.own.sa,.own.op{border-color:#D5DBE5}.own.wt{background:#FAFBFC}
 .job{display:flex;align-items:baseline;gap:8px;padding:7px 4px;border-top:1px solid #EEF1F5;border-radius:8px}
 .job:first-of-type{border-top:0}.job[data-go]{cursor:pointer}.job .n{font-size:22px;font-weight:800;min-width:66px;text-align:right;font-variant-numeric:tabular-nums}
 .job .n small{font-size:13.5px}.job .w{font-size:14.5px;line-height:1.4}.job .w em{display:block;font-style:normal;color:#4E5968;font-size:13.5px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.chips span{background:#FFF4E6;color:#8A4B00;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:700}
-.chips span.z{background:#EEF1F5;color:#5B6675}.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}#my{appearance:none;border:0;border-radius:12px;background:#1B64DA;color:#fff;font:800 15px "Pretendard Variable",Pretendard,sans-serif;padding:9px 16px;cursor:pointer}#my:hover{background:#1550B3}#my.z{background:#fff;color:#1B3FB5;box-shadow:inset 0 0 0 1px #BFD3F8}#my[hidden]{display:none}@media(max-width:900px){#my{order:-1;flex:1 1 100%;min-height:46px}}
+.chips span[data-go]:hover{background:#FFE3BF}.chips span.z{background:#EEF1F5;color:#5B6675}.hdr{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}#my{appearance:none;border:0;border-radius:12px;background:#1B64DA;color:#fff;font:800 15px "Pretendard Variable",Pretendard,sans-serif;padding:9px 16px;cursor:pointer}#my:hover{background:#1550B3}#my.z{background:#fff;color:#1B3FB5;box-shadow:inset 0 0 0 1px #BFD3F8}#my[hidden]{display:none}@media(max-width:900px){#my{order:-1;flex:1 1 100%;min-height:46px}}
 .res .big{font-size:32px;font-weight:800}.res .big small{font-size:15px}
 .loop{margin-top:8px;background:#191F28;color:#fff;border-radius:14px;padding:11px 14px;font-size:14.5px;font-weight:700;text-align:center}
 .tl{margin-top:22px;background:#fff;border:1px solid #E1E5EB;border-radius:18px;padding:16px 18px}
@@ -31,9 +31,9 @@ svg#ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;over
 .tr{display:grid;grid-template-columns:190px 1fr 30px 1fr 30px 1.4fr;align-items:stretch;padding:9px 0;border-top:1px solid #EEF1F5}
 .tr .tn{font-weight:800;font-size:16.5px;align-self:center}.tr .tn small{display:block;font-weight:600;color:#4E5968;font-size:13px}
 .sg{border-radius:14px;padding:9px 13px;border:2px solid;cursor:pointer}.sg:hover{filter:brightness(.97)}.sg .h{font-size:13.5px;font-weight:800}.sg .n{font-size:22px;font-weight:800}.sg .n small{font-size:13.5px;margin-left:2px}.sg .e{font-size:13.5px;color:#4E5968}
-.g1{border-color:#B9CDF5;background:#F4F8FF}.g1 .h{color:#1B64DA}.g2{border-color:#D2C8FF;background:#F8F6FF}.g2 .h{color:#5B3FE0}.g3{border-color:#B7E0C9;background:#F3FBF6}.g3 .h{color:#137A47}
+.g1{border-color:#B9CDF5;background:#F4F8FF}.g1 .h{color:#1B64DA}.g2{border-color:#D2C8FF;background:#F8F6FF}.g2 .h{color:#5B3FE0}.g3{border-color:#D5DBE5;background:#FAFBFC}.g3 .h{color:#333D4B}
 .ar{display:flex;align-items:center;justify-content:center;color:#8B95A1;font-size:20px;font-weight:800}
-.pr{display:flex;align-items:center;gap:8px;margin-top:3px;font-size:13.5px}.pr i{flex:1;height:9px;background:#E7EBF0;border-radius:5px;overflow:hidden}.pr i s{display:block;height:100%;background:#1E8E5A;text-decoration:none}
+.pr{display:flex;align-items:center;gap:8px;margin-top:3px;font-size:13.5px}.pr i{flex:1;height:9px;background:#E7EBF0;border-radius:5px;overflow:hidden}.pr i s{display:block;height:100%;background:#1B64DA;text-decoration:none}
 .mt{opacity:.55}
 /* 2026-12-22 사용자 지시: 맨 위에 프로젝트 이름 · 부제 · 슬로건(글자만) */
 .mu{display:flex;align-items:center;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;background:linear-gradient(100deg,#0F1A38,#17306B 62%,#1B4FB8);color:#fff;border-radius:16px;padding:14px 24px;margin-bottom:14px}
@@ -42,8 +42,8 @@ svg#ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;over
 @media(max-height:720px) and (min-width:901px){.mu{padding:9px 20px;margin-bottom:9px}.mu b{font-size:23px}.mu span{font-size:14px}.mu p{font-size:17px}.mu p em{font-size:21px}h1{font-size:19px}}
 @media(max-width:520px){.mu{padding:14px 16px}.mu b{font-size:23px}.mu p{font-size:17px}.mu p em{font-size:21px}}
 @media(max-width:1300px) and (min-width:901px){.wrap{padding:12px 12px 20px}.board{gap:34px;grid-template-columns:.8fr 1.1fr 1.45fr 1fr}.nd{padding:8px 10px;margin-bottom:8px}.nd .v{font-size:22px}.nd .d,.job .w em,.nd .t{font-size:12.5px}.nd .t{font-size:14px}.own{padding:9px 10px;margin-bottom:9px}.job{padding:5px 2px}.job .n{font-size:18px;min-width:54px}.job .w{font-size:13.5px}.res .big{font-size:26px}.chips span{font-size:12.5px;padding:1px 7px}.col h2{font-size:14px}.tr{grid-template-columns:150px 1fr 22px 1fr 22px 1.4fr}}
-@media(max-height:720px) and (min-width:901px){.sub{margin-bottom:10px}.nd{padding:7px 12px;margin-bottom:7px}.nd .v{font-size:23px;display:inline-block;margin-right:8px}.nd .d{margin-top:0}.own{padding:8px 12px;margin-bottom:8px}.job{padding:4px}}
-@media(max-width:900px){.board{grid-template-columns:1fr;gap:22px}svg#ln{display:none}.col:not(:last-child):after{content:"↓";display:block;text-align:center;font-size:26px;color:#8B95A1;margin-top:4px}.tr{grid-template-columns:1fr;gap:6px}.ar{transform:rotate(90deg);height:20px}}
+@media(max-height:720px) and (min-width:901px){.wrap{padding-top:10px}.sub{margin-bottom:8px}.nd{padding:7px 12px;margin-bottom:7px}.nd .v{font-size:23px;display:inline-block;margin-right:8px}.nd .d{margin-top:0}.own{padding:8px 12px;margin-bottom:8px}.job{padding:4px}}
+@media(max-width:900px){.board{grid-template-columns:1fr;gap:22px}svg#ln{display:none}.col:not(:last-child):after{content:"↓";display:block;text-align:center;font-size:26px;color:#8B95A1;margin-top:4px}.tr{grid-template-columns:1fr 1fr;gap:6px}.tr .tn,.sg.g3{grid-column:1/-1}.ar{display:none}.sg{min-width:0;padding:8px 11px}}
 @media(max-width:520px){.wrap{padding:12px 10px}h1{font-size:20px}}
 </style><style id="popw">@media(min-width:761px){html body .ypl,html body .tp{width:min(1780px,97vw)!important;max-width:97vw!important}html body .modal{max-width:min(1780px,97vw)!important}html body .ypl table,html body .tp table,html body .modal table{width:100%}html body .ypl th,html body .tp th,html body .modal th{word-break:keep-all;overflow-wrap:normal}html body .ypl td,html body .tp td{word-break:keep-all}}@media(min-width:761px) and (max-width:1500px){html body .ypl th,html body .ypl td,html body .tp th,html body .tp td{padding-left:5px!important;padding-right:5px!important;font-size:12.5px!important}html body .ypl th small,html body .ypl td small{font-size:12.5px!important}html body .ypl th,html body .tp th{min-width:4.4em}html body .ypl td .rg15{display:block}html body .ypl,html body .tp{width:99vw!important;max-width:99vw!important;padding-left:10px!important;padding-right:10px!important}}@media(min-width:761px) and (max-width:1320px){html body .ypl td,html body .tp td{white-space:normal!important}html body .ypl th,html body .tp th{min-width:4.5em}}</style></head><body><div class="wrap">
 <div class="mu"><div class="ml"><b><em>MATCH-UP</em> 프로젝트</b><span>데이터 기반 경매장 수요-공급 매칭 체계</span></div><p>수요와 공급을 <em>MATCH</em>, 낙찰률을 <em>UP</em></p></div>
@@ -53,34 +53,37 @@ svg#ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;over
 <div class="tl"><h2>팀별 요청 → 진행 → 결과</h2><div class="hint">요청 · 진행 = 요청 리스트(실시간) · 결과 = 직전 경매 이행률(공급 부족 리스트 차종 초회 출품 · 가격 조정 대상 차 희망가 내림 · 회원운영은 회원 이행률, 지금 기준으로 다시 계산) · 칸을 누르면 해당 화면</div><div id="tl"></div></div>
 </div>
 <script>
-const D={"last": "12/16", "nxt": "12/23", "n": 2338, "w": 1058, "uns": 1280, "exc": 8, "car": 1272, "tot": {"p": 42, "m": 434, "o": 0, "c": 136, "n": 660}, "teams": [["출품영업", 13, 160], ["법인영업", 12, 99], ["플랫폼매입", 3, 28], ["코오롱인증중고차(시너지)", 3, 37], ["FC", 11, 110]], "top": 30, "ina": 256, "old": [37, 73], "kpi": {"r": "12/16", "base": "10/21~12/9", "kinds": 30, "came": 27, "pn": 36, "dn": 33, "re": 33, "ok": 32, "mem": {"old": 72, "back": 7, "new": 81, "st": 45}, "tm": {"출품영업": {"kc": 17, "kinds": 30, "pn": 19, "dn": 16, "re": 16, "ok": 16}, "FC": {"kc": 15, "kinds": 30, "pn": 9, "dn": 9, "re": 9, "ok": 8}, "법인영업": {"kc": 8, "kinds": 30, "pn": 4, "dn": 4, "re": 4, "ok": 4}, "코오롱인증중고차(시너지)": {"kc": 3, "kinds": 30, "pn": 0, "dn": 0, "re": 0}, "플랫폼매입": {"kc": 5, "kinds": 30, "pn": 4, "dn": 4, "re": 4, "ok": 4}}}},T=D.tot,f=n=>Number(n||0).toLocaleString('ko-KR'),pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'-';
+const D={"last": "12/16", "nxt": "12/23", "n": 2338, "w": 1058, "uns": 1280, "exc": 8, "car": 1272, "tot": {"p": 42, "m": 434, "o": 0, "c": 136, "n": 660}, "nwhy": [490, 159, 11], "pv": ["12/9", 2243, 1021], "teams": [["출품영업", 13, 160], ["법인영업", 12, 99], ["플랫폼매입", 3, 28], ["코오롱인증중고차(시너지)", 3, 37], ["FC", 11, 110]], "top": 30, "ina": 256, "old": [37, 73], "kpi": {"nr": 8, "ka": [215, 240], "pa": [193, 229], "r": "12/16", "base": "10/21~12/9", "kinds": 30, "came": 27, "pn": 36, "dn": 33, "re": 33, "ok": 32, "mem": {"old": 72, "back": 7, "new": 81, "st": 45}, "tm": {"출품영업": {"kc": 17, "kinds": 30, "pn": 19, "dn": 16, "re": 16, "ok": 16}, "FC": {"kc": 15, "kinds": 30, "pn": 9, "dn": 9, "re": 9, "ok": 8}, "법인영업": {"kc": 8, "kinds": 30, "pn": 4, "dn": 4, "re": 4, "ok": 4}, "코오롱인증중고차(시너지)": {"kc": 3, "kinds": 30, "pn": 0, "dn": 0, "re": 0}, "플랫폼매입": {"kc": 5, "kinds": 30, "pn": 4, "dn": 4, "re": 4, "ok": 4}}}},T=D.tot,f=n=>Number(n||0).toLocaleString('ko-KR'),pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'-';
 /* 요청 기록 · 저장값에서 온 글은 모두 esc를 거쳐 화면에 넣음(태그 실행 막음) */
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const EMB=parent!==window,go=(m,x,tm)=>{if(EMB){parent.postMessage(m==='nav'?{kaaNav:x,rtm:tm||''}:{kaaList:m,tm:x},'*')}};
 const VN={p:'가격 조정',m:'회원 부족',c:'차량 상태 확인',n:'가격 가이드 없음'};
-const VD={p:'희망가가 기준 낙찰가보다 15~20% 높음',m:'희망가가 기준 낙찰가 ±15% 안',c:'희망가가 기준 낙찰가보다 15% 넘게 낮음',n:'비교할 낙찰 차량 없음 · 희망가가 20% 넘게 높음 · 최근 낙찰가가 희망가보다 높음'};
-document.getElementById('sub').textContent=`${D.last} 경매 뒤 남은 차가 어디로 가고 어느 팀이 무엇을 하는지 · 기준 낙찰가 = 같은 트림 · 연식 · 유종 · 선루프 중 주행거리가 가장 가까운 최근 낙찰 차 1대 · 상자를 누르면 목록`;
+const NW=D.nwhy,VD={p:'희망가가 기준 낙찰가보다 15~20% 높음',m:'희망가가 기준 낙찰가 ±15% 안',c:'희망가가 기준 낙찰가보다 15% 넘게 낮음',n:NW?`비교할 낙찰 차 없음 ${f(NW[0])}대 · 희망가 20% 초과 ${f(NW[1])}대 · 최근 낙찰가가 더 높음 ${f(NW[2])}대`:'비교할 낙찰 차량 없음 · 희망가가 20% 넘게 높음 · 최근 낙찰가가 희망가보다 높음'};
+/* 2026-12-23 3차 시험: 첫 줄은 결론(유찰 대수 · 할 일이 가장 많은 구분), 기준 낙찰가 설명은 2번 제목에 마우스를 올리면 나옴 */
+const TOPK=['p','m','c'].sort((a,b)=>T[b]-T[a])[0],PV=D.pv,PU=PV?PV[1]-PV[2]:0,DU=D.uns-PU;
+document.getElementById('sub').innerHTML=`<b>${D.last} 경매 유찰 ${f(D.uns)}대(${pc(D.uns,D.n)}) · 할 일이 가장 많은 구분은 ${VN[TOPK]} ${f(T[TOPK])}대</b> · <b id="rs">요청 불러오는 중</b> · 상자를 누르면 목록`;
 document.getElementById('c1').innerHTML=`<h2><b>1</b>${D.last} 경매 결과</h2>
-<div class="nd"><div class="t">출품</div><div class="v">${f(D.n)}<small>대</small></div></div>
-<div class="nd"><div class="t">낙찰</div><div class="v">${f(D.w)}<small>대</small></div><div class="d">낙찰률 ${pc(D.w,D.n)}</div></div>
-<div class="nd" id="n_u" data-go="avl:전체"><div class="t">유찰</div><div class="v">${f(D.uns)}<small>대</small></div><div class="d">최근 낙찰 이력 ${f(D.exc)}대를 빼고 ${f(D.car)}대 판정</div></div>`;
-document.getElementById('c2').innerHTML=`<h2><b>2</b>남은 유찰 차량 판정 · ${f(D.car)}대</h2>`+['p','m','c','n'].map(k=>`<div class="nd k c${k}" id="v_${k}" data-go="avl:${VN[k]}"><div class="t">${VN[k]}</div><div class="v">${f(T[k])}<small>대 · ${pc(T[k],D.car)}</small></div><div class="d">${VD[k]}</div></div>`).join('');
+<div class="nd"><div class="t">출품</div><div class="v">${f(D.n)}<small>대</small></div>${PV?`<div class="d">직전 ${PV[0]} ${f(PV[1])}대</div>`:''}</div>
+<div class="nd"><div class="t">낙찰</div><div class="v">${f(D.w)}<small>대</small></div><div class="d">낙찰률 ${pc(D.w,D.n)}${PV?` · 직전 ${pc(PV[2],PV[1])}`:''}</div></div>
+<div class="nd" id="n_u" data-go="avl:전체"><div class="t">유찰</div><div class="v">${f(D.uns)}<small>대</small></div><div class="d">${PV?`직전 ${f(PU)}대${DU?`보다 ${f(Math.abs(DU))}대 ${DU>0?'많음':'적음'}`:'와 같음'} · `:''}최근 낙찰 이력 ${f(D.exc)}대를 빼고 ${f(D.car)}대 판정</div></div>`;
+document.getElementById('c2').innerHTML=`<h2 title="기준 낙찰가 = 같은 트림 · 연식 · 유종 · 선루프 중 주행거리가 가장 가까운 최근 낙찰 차 1대"><b>2</b>남은 유찰 차량 판정 · ${f(D.car)}대</h2>`+['p','m','c','n'].map(k=>`<div class="nd k c${k}" id="v_${k}" data-go="avl:${VN[k]}"><div class="t">${VN[k]}</div><div class="v">${f(T[k])}<small>대 · ${pc(T[k],D.car)}</small></div><div class="d">${VD[k]}</div></div>`).join('');
 const S=D.teams.slice().sort((a,b)=>b[1]-a[1]);   /* 조정 대상 0대 팀도 흐리게 표시 */
 /* 경매 당일 18시부터는 끝난 경매로 봄(2026-12-23 2차 시험) */
 const nxOver=(()=>{const m=/^(\d+)\/(\d+)/.exec(D.nxt||'');if(!m)return false;const n=new Date(Date.now()+216e5),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),d=new Date(n.getFullYear(),m[1]-1,+m[2]);if(t-d>200*864e5)d.setFullYear(d.getFullYear()+1);if(d-t>200*864e5)d.setFullYear(d.getFullYear()-1);return d<t})();
 document.getElementById('c3').innerHTML=`<h2><b>3</b>누가 무엇을 · ${D.nxt} 경매 ${nxOver?'결과 반영 ':''}전</h2>
 <div class="own sa" id="o_sa"><h3>경매영업사업부</h3>
- <div class="job" data-go="nav:adj"><div class="n">${f(T.p)}<small>대</small></div><div class="w">출품처 희망가 조정 요청<div class="chips">${S.map(t=>`<span${t[1]?'':' class="z"'}>${t[0]} ${t[1]}대</span>`).join('')}</div></div></div>
+ <div class="job" data-go="nav:adj"><div class="n">${f(T.p)}<small>대</small></div><div class="w">출품처 희망가 조정 요청<div class="chips">${S.map(t=>`<span${t[1]?` data-go="adj:${t[0]}"`:' class="z"'}>${t[0]} ${t[1]}대</span>`).join('')}</div></div></div>
  <div class="job" data-go="nav:top"><div class="n">${f(D.top)}<small>종</small></div><div class="w">공급 부족 차량 더 확보<em>2회차 이상 연속 낙찰 · 초회 차량 낙찰률 높은 차</em></div></div></div>
 <div class="own op" id="o_op"><h3>경매운영사업부</h3>
  <div class="job" data-go="nav:oldm"><div class="n">${f(T.m)}<small>대</small></div><div class="w">회원운영 · 구매 회원 찾기<em>비활성 회원사 ${f(D.old[0])}개소에 연락(${f(D.old[1])}대) · 나머지 ${f(T.m-D.old[1])}대는 최근 낙찰 회원사 안내 · 신규 모집</em></div></div>
  <div class="job" data-go="avl:차량 상태 확인"><div class="n">${f(T.c)}<small>대</small></div><div class="w">경매운영 · 차량 상태 확인</div></div></div>
 <div class="own wt" id="o_wt"><h3>지켜보기</h3>
  <div class="job" data-go="avl:가격 가이드 없음"><div class="n">${f(T.n)}<small>대</small></div><div class="w">가격 가이드 없음 · 요청 안 함</div></div></div>`;
-const K=D.kpi;
-document.getElementById('c4').innerHTML=`<h2><b>4</b>${K?K.r:''} 경매 결과 · 이행률</h2>
-<div class="nd res" id="r1" data-go="nav:kpi"><div class="t">공급 부족 리스트 · 차종 이행</div><div class="big">${K?pc(K.came,K.kinds):'-'}</div><div class="d">${K?`${K.base} 리스트 ${f(K.kinds)}종 중 ${f(K.came)}종을 초회로 출품`:'집계 전'}</div></div>
-<div class="nd res" id="r2" data-go="nav:kpi"><div class="t">가격 조정 · 희망가 조정 이행</div><div class="big">${K?pc(K.dn,K.pn):'-'}</div><div class="d">${K?`직전 조정 대상 ${f(K.pn)}대 = 내림 ${f(K.dn)}${K.ok!=null?`(요청 희망가 이하 ${f(K.ok)})`:''} · 내리지 않고 재출품 ${f(K.re-K.dn)} · 재출품 안 함 ${f(K.pn-K.re)}대`:'집계 전'}</div></div>
+const K=D.kpi,AV=x=>x&&x[1]&&K.nr>1?` · ${K.nr}개 회차 평균 ${pc(x[0],x[1])}`:'';
+document.getElementById('c4').innerHTML=`<h2><b>4</b>직전 대상 결과${K?` · ${K.r}(소급 계산)`:''}</h2>
+<div class="nd res" id="r1" data-go="nav:kpi"><div class="t">공급 부족 리스트 · 차종 이행</div><div class="big">${K?pc(K.came,K.kinds):'-'}</div><div class="d">${K?`${K.base} 리스트 ${f(K.kinds)}종 중 ${f(K.came)}종을 한 팀 이상이 초회로 출품${AV(K.ka)}`:'집계 전'}</div></div>
+<div class="nd res" id="r2" data-go="nav:kpi"><div class="t">가격 조정 · 희망가 조정 이행</div><div class="big">${K?pc(K.dn,K.pn):'-'}</div><div class="d">${K?`직전 조정 대상 ${f(K.pn)}대 = 내림 ${f(K.dn)}${K.ok!=null?`(요청 희망가 이하 ${f(K.ok)})`:''} · 내리지 않고 재출품 ${f(K.re-K.dn)} · 재출품 안 함 ${f(K.pn-K.re)}대${AV(K.pa)}`:'집계 전'}</div></div>
+${K&&K.mem?`<div class="nd res" id="r3" data-go="nav:kpi"><div class="t">회원운영 · 기존 회원 활성화</div><div class="big">${pc(K.mem.back,K.mem.old)}</div><div class="d">${f(K.mem.old)}개소 중 ${f(K.mem.back)}개소 다시 낙찰 · 신규 회원 ${pc(K.mem.st,K.mem.new)}(${f(K.mem.new)}개소 중 ${f(K.mem.st)}개소)</div></div>`:''}
 <div class="loop">매주 경매 뒤 1번부터 다시</div>`;
 function line(a,b,col,w){const B=document.getElementById('bd').getBoundingClientRect(),A=document.getElementById(a).getBoundingClientRect(),C=document.getElementById(b).getBoundingClientRect();
  const x1=A.right-B.left,y1=A.top+A.height/2-B.top,x2=C.left-B.left,y2=C.top+Math.min(C.height/2,40)-B.top,m=(x1+x2)/2;
@@ -89,27 +92,29 @@ const wd=v=>Math.max(3,Math.min(26,Math.sqrt(v)*1.2));
 function draw(){const s=document.getElementById('ln');if(innerWidth<=900){s.innerHTML='';return}
  s.innerHTML=line('n_u','v_p','#E07A00',wd(T.p))+line('n_u','v_m','#1B64DA',wd(T.m))+line('n_u','v_c','#7B61FF',wd(T.c))+line('n_u','v_n','#C9D3E0',wd(T.n))
  +line('v_p','o_sa','#E07A00',wd(T.p))+line('v_m','o_op','#1B64DA',wd(T.m))+line('v_c','o_op','#7B61FF',wd(T.c))+line('v_n','o_wt','#C9D3E0',wd(T.n))
- +line('o_sa','r1','#E07A00',8)+line('o_sa','r2','#E07A00',8);post()}
+ +line('o_sa','r1','#C9D3E0',4)+line('o_sa','r2','#C9D3E0',4)+(document.getElementById('r3')?line('o_op','r3','#C9D3E0',4):'');post()}
 const TL=['출품영업','FC','법인영업','플랫폼매입','코오롱인증중고차(시너지)','회원운영','경매운영'],ORG=[["대표이사",[["대표이사","대표이사"]]],["경매영업사업부",[["출품영업","출품영업팀"],["FC","FC"],["법인영업","법인영업팀"],["플랫폼매입","플랫폼매입팀"],["코오롱인증중고차(시너지)","코오롱인증중고차(시너지)팀"],["소매판매","소매판매팀"]]],["경매운영사업부",[["경매운영","경매운영팀"],["경매지원","경매지원팀"],["회원운영","회원운영팀"],["공매사업TF","공매사업TF"]]],["전략기획실",[["전략기획","전략기획팀"],["수출사업","수출사업팀"]]],["디지털혁신실",[["차세대개발","차세대개발팀"]]],["경영관리실",[["경영지원","경영지원팀"],["재무회계","재무회계팀"]]]],DV={'회원운영':'경매운영사업부','경매운영':'경매운영사업부'};ORG.forEach(d=>(d[1]||[]).forEach(t=>{DV[t[0]]=t[0]===d[0]?'':d[0]}));   /* 사업부 이름 = 조직표(mt_org.py) */
 /* 이 기기에 저장된 내 팀의 새 요청 · 진행 중 건수(누르면 그 팀 요청 리스트) */
-function mine(R){let t='';try{t=localStorage.getItem('kaa_req_team')||''}catch(e){}const b=document.getElementById('my'),ok=!!t.trim();b.hidden=!ok;if(!ok)return;   /* 어느 팀이든 보임 */
+function mine(R){let t='';try{t=localStorage.getItem('kaa_req_team')||''}catch(e){}const b=document.getElementById('my'),ok=!!t.trim();b.hidden=false;if(!ok){b.dataset.tm='';b.className='z';b.textContent='내 팀 고르기 · 받은 요청 보기 ›';return}   /* 어느 팀이든 보임 · 팀을 안 고른 기기는 요청 리스트로 */
  const A=R.filter(r=>r.b===t),n=A.filter(r=>r.s===0).length,g=A.filter(r=>r.s===1).length;b.dataset.tm=t;b.className=n?'':'z';b.textContent=`내 팀 ${t} · 새 요청 ${n}건 · 진행 중 ${g}건 ›`}
 /* 회원운영 결과 = 기존 회원 활성화 · 신규 회원 이행률(오더 성과 화면과 같은 값) */
-const pr=(l,a,b)=>`<div class="pr">${l} <i><s style="width:${b?Math.min(a/b*100,100):0}%"></s></i><b>${pc(a,b)}</b></div>`;
-function lanes(R){mine(R);const KT=(K&&K.tm)||{},M=K&&K.mem;
+const pr=(l,a,b)=>`<div class="pr">${l} <i><s style="background:#14808A;width:${b?Math.min(a/b*100,100):0}%"></s></i><b>${pc(a,b)}</b></div>`;
+/* 첫 줄 요청 상태(취소 · 거절 제외) */
+let RQOK=0;const rs=t=>{document.getElementById('rs').textContent=t};
+function lanes(R){mine(R);if(RQOK){const q=s=>R.filter(r=>r.s===s).length;rs(`요청 ${R.length-q(4)}건(수락 대기 ${q(0)} · 진행 ${q(1)} · 완료 ${q(2)}${q(5)?` · 미완료 ${q(5)}`:''}건)`)}const KT=(K&&K.tm)||{},M=K&&K.mem;
  /* 늘 보이는 7개 팀 + 요청을 받은 그 밖의 팀 */
  const TT=TL.concat([...new Set(R.map(r=>r.b).filter(b=>b&&!TL.includes(b)&&(!ORG.length||DV[b]!=null)))].slice(0,20));
  document.getElementById('tl').innerHTML=TT.map(t=>{const A=R.filter(r=>r.b===t),AL=A.filter(r=>r.s!==4),c=[0,0,0,0,0,0];A.forEach(r=>c[r.s]++);const x=KT[t];
- const res=x?`<div class="pr">리스트 차종 <i><s style="width:${x.kinds?x.kc/x.kinds*100:0}%"></s></i><b>${pc(x.kc,x.kinds)}</b></div><div class="e">${f(x.kc)} / ${f(x.kinds)}종 초회 출품</div><div class="pr">희망가 조정 <i><s style="width:${x.pn?x.dn/x.pn*100:0}%"></s></i><b>${x.pn?pc(x.dn,x.pn):'-'}</b></div><div class="e">${x.pn?`조정 대상 ${f(x.pn)}대 중 ${f(x.dn)}대 내림${x.ok!=null&&x.dn?`(요청 희망가 이하 ${f(x.ok)}대)`:''}${x.pn>x.re?' · 재출품 안 함 '+f(x.pn-x.re)+'대':''}`:'조정 대상 차량 없음'}</div>`:t==='회원운영'&&M?`${pr('기존 회원 활성화',M.back,M.old)}<div class="e">연락 대상 ${f(M.old)}개소 중 ${f(M.back)}개소 다시 낙찰</div>${pr('신규 회원',M.st,M.new)}<div class="e">최근 3개월 등록 ${f(M.new)}개소 중 ${f(M.st)}개소 낙찰 시작</div>`
+ const res=x?`<div class="pr">리스트 차종 <i><s style="background:#1B64DA;width:${x.kinds?x.kc/x.kinds*100:0}%"></s></i><b>${pc(x.kc,x.kinds)}</b></div><div class="e">${f(x.kinds)}종 중 이 팀이 낸 ${f(x.kc)}종</div><div class="pr">희망가 조정 <i><s style="background:#E07A00;width:${x.pn?x.dn/x.pn*100:0}%"></s></i><b>${x.pn?pc(x.dn,x.pn):'-'}</b></div><div class="e">${x.pn?`조정 대상 ${f(x.pn)}대 중 ${f(x.dn)}대 내림${x.ok!=null&&x.dn?`(요청 희망가 이하 ${f(x.ok)}대)`:''}${x.pn>x.re?' · 재출품 안 함 '+f(x.pn-x.re)+'대':''}`:'조정 대상 차량 없음'}</div>`:t==='회원운영'&&M?`${pr('기존 회원 활성화',M.back,M.old)}<div class="e">연락 대상 ${f(M.old)}개소 중 ${f(M.back)}개소 다시 낙찰</div>${pr('신규 회원',M.st,M.new)}<div class="e">최근 3개월 등록 ${f(M.new)}개소 중 ${f(M.st)}개소 낙찰 시작</div>`
  :`<div class="n">${c[2]}<small>건 완료</small></div><div class="e">${t==='경매운영'?'차량 상태 확인은 요청 처리로 봄(경매 결과 이행률은 영업 팀만)':'요청 처리 건수'}</div>`;
  return `<div class="tr${AL.length||x?'':' mt'}"><div class="tn">${esc(t)}<small>${esc(DV[t]!=null?DV[t]:TL.includes(t)?'경매영업사업부':'')}</small></div>
  <div class="sg g1" data-go="nav:req" data-tm="${esc(t)}"><div class="h">요청</div><div class="n">${AL.length}<small>건</small></div><div class="e">${AL.length?esc(AL.slice(0,2).map(r=>r.o).join(' · ').slice(0,46)):'받은 요청 없음'}</div></div><div class="ar">→</div>
- <div class="sg g2" data-go="nav:req" data-tm="${esc(t)}"><div class="h">진행</div><div class="n">${c[1]}<small>건 진행 중</small></div><div class="e">수락 대기 ${c[0]}건 · 완료 ${c[2]}건${c[5]?' · 미완료 '+c[5]+'건':''}${c[4]?' · 취소 · 거절 '+c[4]+'건':''}</div></div><div class="ar">→</div>
+ <div class="sg g2" data-go="nav:req" data-tm="${esc(t)}"><div class="h">진행</div><div class="n">${!c[1]&&c[0]?`${c[0]}<small>건 수락 대기</small>`:`${c[1]}<small>건 진행 중</small>`}</div><div class="e">${!c[1]&&c[0]?'진행 0건':`수락 대기 ${c[0]}건`} · 완료 ${c[2]}건${c[5]?' · 미완료 '+c[5]+'건':''}${c[4]?' · 취소 · 거절 '+c[4]+'건':''}</div></div><div class="ar">→</div>
  <div class="sg g3" data-go="nav:kpi"><div class="h">결과 · ${K?K.r:''} 경매${x||t==='회원운영'&&M?' 이행률':' 뒤 처리'}</div>${res}</div></div>`}).join('');post()}
 /* 요청 리스트(mt_req.html build)와 같은 규칙: 시각 순 · 기록 삭제(9) 제외 · 정해진 상태 순서만 */
 const okS=(x,e)=>(({0:[1,4],1:e.by==='전략기획'?[2,5,4,0]:[2,5,0],2:[1],5:[1],4:[0]})[x.s]||[]).includes(+e.s)&&!((x.s===1&&+e.s===0||x.s===2||x.s===5||x.s===4)&&![x.a,x.b,'전략기획'].includes(e.by));
 function fold(ev){const M={};ev.sort((a,b)=>(a.ts||0)-(b.ts||0)||(a.n<b.n?-1:a.n>b.n?1:0));for(const e of ev){if(e.t==='add'){if(!M[e.id])M[e.id]={a:e.by,b:e.b,o:e.o,s:0,ts:e.ts||0}}else if(e.t==='upd'&&M[e.id]&&e.s!=null){if(+e.s===9){if(e.by==='전략기획')delete M[e.id];continue}if(okS(M[e.id],e))M[e.id].s=+e.s}}return Object.values(M).sort((a,b)=>b.ts-a.ts)}
-const EVM={};let ARCD=0;const pull=()=>{if(document.hidden)return;const add=L=>{(L||[]).forEach(e=>{if(e&&e.n&&!EVM[e.n])EVM[e.n]=e});lanes(fold(Object.values(EVM)))};fetch('https://red-smoke-b900.cj323600.workers.dev/?ch=req&since=0').then(r=>r.json()).then(j=>add(j.ev)).catch(()=>{});if(!ARCD)fetch('https://cj323600-maker.github.io/the-other-dashboard/track/req.json').then(r=>r.json()).then(j=>{ARCD=1;add(j.ev)}).catch(()=>{})};
+const EVM={};let ARCD=0;const pull=()=>{if(document.hidden)return;const add=L=>{(L||[]).forEach(e=>{if(e&&e.n&&!EVM[e.n])EVM[e.n]=e});RQOK=1;lanes(fold(Object.values(EVM)))};fetch('https://red-smoke-b900.cj323600.workers.dev/?ch=req&since=0').then(r=>r.json()).then(j=>add(j.ev)).catch(()=>{if(!RQOK)rs('요청 기록 연결 안 됨')});if(!ARCD)fetch('https://cj323600-maker.github.io/the-other-dashboard/track/req.json').then(r=>r.json()).then(j=>{ARCD=1;add(j.ev)}).catch(()=>{})};
 function post(){if(EMB)try{parent.postMessage({kaaH:Math.ceil(document.documentElement.scrollHeight),id:'ofc'},'*')}catch(e){}}
 document.addEventListener('click',e=>{const n=e.target.closest('[data-go]');if(!n)return;const [m,x]=n.dataset.go.split(':');go(m==='nav'?'nav':m,x,n.dataset.tm)});
 addEventListener('resize',draw);document.fonts&&document.fonts.ready.then(draw);setTimeout(draw,300);
