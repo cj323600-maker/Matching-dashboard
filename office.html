@@ -48,7 +48,7 @@ svg#ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;over
 const D={"last": "12/16", "nxt": "12/23", "n": 2338, "w": 1058, "uns": 1280, "exc": 8, "car": 1272, "tot": {"p": 16, "m": 227, "o": 382, "c": 83, "n": 564}, "teams": [["출품영업", 5, 88], ["법인영업", 1, 32], ["플랫폼매입", 0, 8], ["코오롱인증중고차(시너지)", 3, 32], ["FC", 7, 67]], "top": 30, "ina": 256, "old": [21, 48], "kpi": {"r": "12/16", "base": "10/21~12/9", "kinds": 30, "came": 27, "pn": 19, "dn": 17, "re": 17, "tm": {"출품영업": {"kc": 17, "kinds": 30, "pn": 10, "dn": 8, "re": 8}, "FC": {"kc": 15, "kinds": 30, "pn": 6, "dn": 6, "re": 6}, "법인영업": {"kc": 8, "kinds": 30, "pn": 0, "dn": 0, "re": 0}, "코오롱인증중고차(시너지)": {"kc": 3, "kinds": 30, "pn": 0, "dn": 0, "re": 0}, "플랫폼매입": {"kc": 5, "kinds": 30, "pn": 3, "dn": 3, "re": 3}}}},T=D.tot,f=n=>Number(n||0).toLocaleString('ko-KR'),pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'-';
 const EMB=parent!==window,go=(m,x)=>{if(EMB){parent.postMessage(m==='nav'?{kaaNav:x}:{kaaList:m,tm:x},'*')}};
 const VN={p:'가격 조정',m:'회원 부족',o:'관찰',c:'차량 상태 확인',n:'가격 가이드 없음'};
-const VD={p:'유찰 2회 이상 · 희망가가 기준 낙찰가보다 15~20% 높음',m:'유찰 2회 이상 · 희망가가 기준 낙찰가 ±15% 안',o:'유찰 1회 · 다음 회차에 다시 판정',c:'유찰 2회 이상 · 희망가가 기준 낙찰가보다 15% 넘게 낮음',n:'비교할 낙찰 차 없음 · 희망가가 20% 넘게 높음 · 최근 낙찰가가 희망가보다 높음'};
+const VD={p:'유찰 2회 이상 · 희망가가 기준 낙찰가보다 15~20% 높음',m:'유찰 2회 이상 · 희망가가 기준 낙찰가 ±15% 안',o:'유찰 1회 · 다음 회차에 다시 판정',c:'유찰 2회 이상 · 희망가가 기준 낙찰가보다 15% 넘게 낮음',n:'비교할 낙찰 차량 없음 · 희망가가 20% 넘게 높음 · 최근 낙찰가가 희망가보다 높음'};
 document.getElementById('sub').textContent=`${D.last} 경매 뒤 남은 차가 어디로 가고 어느 팀이 무엇을 하는지 · 기준 낙찰가 = 같은 트림 · 연식 · 유종 · 선루프 중 주행거리가 가장 가까운 최근 낙찰 차 1대 · 상자를 누르면 목록`;
 document.getElementById('c1').innerHTML=`<h2><b>1</b>${D.last} 경매 결과</h2>
 <div class="nd"><div class="t">출품</div><div class="v">${f(D.n)}<small>대</small></div></div>
@@ -61,7 +61,7 @@ document.getElementById('c3').innerHTML=`<h2><b>3</b>누가 무엇을 · ${D.nxt
  <div class="job" data-go="nav:adj"><div class="n">${f(T.p)}<small>대</small></div><div class="w">출품처 희망가 조정 요청<div class="chips">${S.map(t=>`<span>${t[0]} ${t[1]}</span>`).join('')}</div></div></div>
  <div class="job" data-go="nav:top"><div class="n">${f(D.top)}<small>종</small></div><div class="w">공급 부족 차량 더 확보<em>2회차 이상 연속 낙찰 · 초회 차량 낙찰률 높은 차</em></div></div></div>
 <div class="own op" id="o_op"><h3>경매운영사업부</h3>
- <div class="job" data-go="nav:oldm"><div class="n">${f(T.m)}<small>대</small></div><div class="w">회원운영 · 살 회원 찾기<em>비활성 회원사 ${f(D.old[0])}개소에 연락(${f(D.old[1])}대) · 나머지 ${f(T.m-D.old[1])}대는 최근 낙찰 회원사 안내 · 신규 모집</em></div></div>
+ <div class="job" data-go="nav:oldm"><div class="n">${f(T.m)}<small>대</small></div><div class="w">회원운영 · 구매 회원 찾기<em>비활성 회원사 ${f(D.old[0])}개소에 연락(${f(D.old[1])}대) · 나머지 ${f(T.m-D.old[1])}대는 최근 낙찰 회원사 안내 · 신규 모집</em></div></div>
  <div class="job" data-go="avl:차량 상태 확인"><div class="n">${f(T.c)}<small>대</small></div><div class="w">경매운영 · 차량 상태 확인</div></div></div>
 <div class="own wt" id="o_wt"><h3>지켜보기</h3>
  <div class="job" data-go="avl:관찰"><div class="n">${f(T.o)}<small>대</small></div><div class="w">유찰 1회 · 다음 회차에 다시 판정</div></div>
