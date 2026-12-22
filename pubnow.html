@@ -91,7 +91,7 @@ const PQC='.ypop .pq table.pn{width:100%;border-collapse:collapse}.ypop .pq .pn 
 function pop(h){if(parent!==window){try{parent.postMessage({kaaPop:'<div class="pq">'+h+'</div>',css:PQC,id:'pnow'},'*');return}catch(e){}}const p=document.getElementById('pp');p.querySelector('.in').innerHTML=h;p.classList.add('on');p.scrollTop=0}
 function shut(){document.getElementById('pp').classList.remove('on')}
 function carPop(c){const r=c.ref,cl=c.cl||[];
- let h=`<div class="hd"><div><h3>${esc(c.c)} · ${esc(c.t)}</h3><p>이번 공매 출품번호 ${esc(c.no)} · ${esc(c.fu)} · 선루프 ${c.sun?'있음':'없음'} · 주행거리 ${c.km==null?'-':c.km}만 km · 희망가 ${f(c.hope)}만원 · 연결 기준 ${esc(c.lv)}</p></div><button class="x" data-x aria-label="닫기">×</button></div>`;
+ let h=`<div class="hd"><div><h3>${esc(c.c)} · ${esc(c.t)}</h3><p>이번 공매 출품번호 ${esc(c.no)} · ${esc(c.fu)} · 선루프 ${c.sun?'있음':'없음'} · 주행거리 ${c.km==null?'-':c.km}만 km · 희망가 ${c.hope?f(c.hope)+"만원":"없음"} · 연결 기준 ${esc(c.lv)}</p></div><button class="x" data-x aria-label="닫기">×</button></div>`;
  if(!cl.length)return h+'<h4>비슷한 경매 낙찰 차 없음</h4><p class="note">같은 차종 · 연식 · 유종으로 낙찰된 경매 차가 없어 연락할 회원사를 찾지 못한 차량</p>';
  const by={};cl.forEach(x=>{by[x[4]]=by[x[4]]||{n:0,mk:x[5]};by[x[4]].n++});
  h+=`<h4>이 차와 비슷한 차를 낙찰받은 회원사 ${Object.keys(by).length}개소</h4><div class="bys">${Object.entries(by).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<span class="by">${esc(k)} ${mkc(v.mk)}<b>${v.n}대</b></span>`).join('')}</div>`;
