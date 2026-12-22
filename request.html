@@ -271,7 +271,7 @@ function pollW(){getW('req').then(function(L){var k=0;L.forEach(function(e){k+=t
 pullArc();setInterval(pullArc,3e5);sub();pollW();setInterval(function(){if(!document.hidden)pollW()},15e3);
 rq().forEach(function(e){take(e,e.ts)});draw(); flush(); setTimeout(rqFlush,3000);
 
-(function(){if(parent===window)return;var id='req',l=0;function s(){var h=Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height)+8;if(h!=l){l=h;parent.postMessage({kaaH:h,id:id},'*')}}new ResizeObserver(s).observe(document.querySelector('.wrap'));addEventListener('load',s);s()})();
+(function(){if(parent===window)return;var id='req',l=0;function s(){var h=Math.ceil((document.querySelector('.wrap')||document.body).getBoundingClientRect().height)+8;if(h!=l){l=h;parent.postMessage({kaaH:h,id:id},'*')}}new ResizeObserver(s).observe(document.querySelector('.wrap')||document.body);addEventListener('load',s);s()})();
 </script><div id="dn" hidden></div><!--EMPTY--><style id="empty1214">.mtempty{text-align:center;padding:22px 12px;margin:8px 0;border:1px dashed #9AA0AA;border-radius:14px}
 .mtempty i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 8px;border-radius:50%;background:#E8F0FD;color:#1B64DA;font-style:normal;font-size:18px;font-weight:800}
 .mtempty b{display:block;font-size:15.5px;margin-bottom:4px}.mtempty span{font-size:13.5px;opacity:.85}</style>

@@ -173,7 +173,7 @@ function render(){if(!DT){document.getElementById('app').innerHTML=`<div class="
  h+=`<details><summary>희망가가 범위 상단보다 높은 채 다시 유찰된 차량 ${f(D.rows.length)}대</summary><div class="tw" style="margin-top:8px"><table class="cd"><thead><tr><th>팀</th><th>출품처</th><th>차량</th><th>연식</th><th>이전 희망가 (만원)</th><th>${md(D.day)} 희망가 (만원)</th><th>기준 낙찰가 (만원)</th><th>유찰 (회)</th></tr></thead><tbody>${D.rows.map(r=>`<tr><td data-l="팀">${r[0]}</td><td data-l="출품처">${r[1]}</td><td class="l">${r[2]} ${r[3]}</td><td data-l="연식">${r[4]}</td><td data-l="이전 희망가 (만원)">${f(r[5])}</td><td data-l="${md(D.day)} 희망가 (만원)">${f(r[6])}</td><td data-l="기준 낙찰가 (만원)">${f(r[7])}</td><td data-l="유찰 (회)">${f(r[8]+1)}</td></tr>`).join('')}</tbody></table></div></details>`;
  document.getElementById('app').innerHTML=h;}
 render();
-(function(){if(parent===window)return;var l=0;function s(){var h=Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height)+8;if(h!=l){l=h;parent.postMessage({kaaH:h,id:(new URLSearchParams(location.search).get('fr')||'sim')},'*')}}new ResizeObserver(s).observe(document.querySelector('.wrap'));addEventListener('load',s);s()})();
+(function(){if(parent===window)return;var l=0;function s(){var h=Math.ceil((document.querySelector('.wrap')||document.body).getBoundingClientRect().height)+8;if(h!=l){l=h;parent.postMessage({kaaH:h,id:(new URLSearchParams(location.search).get('fr')||'sim')},'*')}}new ResizeObserver(s).observe(document.querySelector('.wrap')||document.body);addEventListener('load',s);s()})();
 </script><script>
 /* 2026-12-21 사용자 지시: 카드 · 항목을 누르면 어떤 차였는지 목록 팝업(오더 · 내림 · 높은 채 재출품 · 재출품 안 함 · 오더대로 했다면) */
 (function(){const C=(DT.cars||[]),fm=n=>n==null?'-':Number(n).toLocaleString('ko-KR');
