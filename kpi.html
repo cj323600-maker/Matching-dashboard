@@ -283,11 +283,12 @@ render();
 .ypl:before{content:"";position:sticky;display:block;top:-18px;margin:-16px auto 10px;width:44px;height:5px;border-radius:3px;background:#9AA0AA;z-index:3}
 @keyframes ypUp{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.ypl{animation:none}}</style>
-<script id="sheetjs">(function(){var y0=null,el=null;
-document.addEventListener("touchstart",function(e){var p=e.target.closest&&e.target.closest(".ypl");if(!p||innerWidth>760||p.scrollTop>0){y0=null;return}y0=e.touches[0].clientY;el=p},{passive:true});
-document.addEventListener("touchmove",function(e){if(y0===null)return;var d=e.touches[0].clientY-y0;if(d>0)el.style.transform="translateY("+d+"px)"},{passive:true});
+<script id="sheetjs">(function(){var y0=null,el=null,mid=0;
+function inner(n,p){for(;n&&n!==p;n=n.parentElement){if(n.scrollTop>0&&/auto|scroll/.test(getComputedStyle(n).overflowY))return 1}return 0}
+document.addEventListener("touchstart",function(e){var p=e.target.closest&&e.target.closest(".ypl,#ypw .tp");if(!p||innerWidth>760||e.touches.length>1||p.scrollTop>0||inner(e.target,p)){y0=null;return}y0=e.touches[0].clientY;el=p;mid=p.classList.contains("ypl")?0:1},{passive:true});
+document.addEventListener("touchmove",function(e){if(y0===null)return;var d=e.touches[0].clientY-y0;el.style.transform=d>0&&el.scrollTop<=0?(mid?"translate(-50%,calc(-50% + "+d+"px))":"translateY("+d+"px)"):""},{passive:true});
 document.addEventListener("touchend",function(e){if(y0===null)return;var d=e.changedTouches[0].clientY-y0;el.style.transform="";y0=null;
-if(d>90){var b=document.querySelector(".ypd[data-yc]");if(b)b.click()}},{passive:true});})();</script><!--/SHEET--><!--EMPTY--><style id="empty1214">.mtempty{text-align:center;padding:22px 12px;margin:8px 0;border:1px dashed #9AA0AA;border-radius:14px}
+if(d>90&&el.scrollTop<=0){var b=document.querySelector(mid?"#ypw [data-yclose]":".ypd[data-yc]");if(b)b.click()}},{passive:true});})();</script><!--/SHEET--><!--EMPTY--><style id="empty1214">.mtempty{text-align:center;padding:22px 12px;margin:8px 0;border:1px dashed #9AA0AA;border-radius:14px}
 .mtempty i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 8px;border-radius:50%;background:#E8F0FD;color:#1B64DA;font-style:normal;font-size:18px;font-weight:800}
 .mtempty b{display:block;font-size:15.5px;margin-bottom:4px}.mtempty span{font-size:13.5px;opacity:.85}</style>
 <script id="emptyjs">(function(){var q=0;function run(){q=0;document.querySelectorAll("table").forEach(function(t){var b=t.tBodies[0];if(!b||!t.tHead)return;
