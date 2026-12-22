@@ -102,7 +102,8 @@ function mine(R){let t='';try{t=localStorage.getItem('kaa_req_team')||''}catch(e
 const pr=(l,a,b)=>`<div class="pr">${l} <i><s style="background:#14808A;width:${b?Math.min(a/b*100,100):0}%"></s></i><b>${pc(a,b)}</b></div>`;
 /* 첫 줄 요청 상태(취소 · 거절 제외) */
 let RQOK=0;const rs=t=>{document.getElementById('rs').textContent=t};
-function lanes(R){mine(R);if(RQOK){const q=s=>R.filter(r=>r.s===s).length;rs(`요청 ${R.length-q(4)}건(수락 대기 ${q(0)} · 진행 ${q(1)} · 완료 ${q(2)}${q(5)?` · 미완료 ${q(5)}`:''}건)`)}const KT=(K&&K.tm)||{},M=K&&K.mem;
+const rLate=r=>{if(r.s>1)return 0;const m=/^(\d+)\/(\d+)/.exec(r.d||'');if(!m)return 0;const n=new Date(Date.now()+216e5)/* 경매 당일 18시부터 */,t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),d=new Date(n.getFullYear(),m[1]-1,+m[2]);if(t-d<-200*864e5)d.setFullYear(d.getFullYear()-1);if(t-d>200*864e5)d.setFullYear(d.getFullYear()+1);return d<t?1:0};
+function lanes(R){mine(R);if(RQOK){const q=s=>R.filter(r=>r.s===s).length;rs(`요청 ${R.length-q(4)}건(수락 대기 ${q(0)} · 진행 ${q(1)} · 완료 ${q(2)}${q(5)?` · 미완료 ${q(5)}`:''}건)${(z=>z?` · 기한 지남 ${z}건`:'')(R.filter(rLate).length)}`)}const KT=(K&&K.tm)||{},M=K&&K.mem;
  /* 늘 보이는 7개 팀 + 요청을 받은 그 밖의 팀 */
  const TT=TL.concat([...new Set(R.map(r=>r.b).filter(b=>b&&!TL.includes(b)&&(!ORG.length||DV[b]!=null)))].slice(0,20));
  document.getElementById('tl').innerHTML=TT.map(t=>{const A=R.filter(r=>r.b===t),AL=A.filter(r=>r.s!==4),c=[0,0,0,0,0,0];A.forEach(r=>c[r.s]++);const x=KT[t];
@@ -114,7 +115,7 @@ function lanes(R){mine(R);if(RQOK){const q=s=>R.filter(r=>r.s===s).length;rs(`�
  <div class="sg g3" data-go="nav:kpi"><div class="h">결과 · ${K?K.r:''} 경매${x||t==='회원운영'&&M?' 이행률':' 뒤 처리'}</div>${res}</div></div>`}).join('');post()}
 /* 요청 리스트(mt_req.html build)와 같은 규칙: 시각 순 · 기록 삭제(9) 제외 · 정해진 상태 순서만 */
 const okS=(x,e)=>(({0:[1,4],1:e.by==='전략기획'?[2,5,4,0]:[2,5,0],2:[1],5:[1],4:[0]})[x.s]||[]).includes(+e.s)&&!((x.s===1&&+e.s===0||x.s===2||x.s===5||x.s===4)&&![x.a,x.b,'전략기획'].includes(e.by));
-function fold(ev){const M={};ev.sort((a,b)=>(a.ts||0)-(b.ts||0)||(a.n<b.n?-1:a.n>b.n?1:0));for(const e of ev){if(e.t==='add'){if(!M[e.id])M[e.id]={a:e.by,b:e.b,o:e.o,s:0,ts:e.ts||0}}else if(e.t==='upd'&&M[e.id]&&e.s!=null){if(+e.s===9){if(e.by==='전략기획')delete M[e.id];continue}if(okS(M[e.id],e))M[e.id].s=+e.s}}return Object.values(M).sort((a,b)=>b.ts-a.ts)}
+function fold(ev){const M={};ev.sort((a,b)=>(a.ts||0)-(b.ts||0)||(a.n<b.n?-1:a.n>b.n?1:0));for(const e of ev){if(e.t==='add'){if(!M[e.id])M[e.id]={a:e.by,b:e.b,o:e.o,d:e.d,s:0,ts:e.ts||0}}else if(e.t==='upd'&&M[e.id]&&e.s!=null){if(+e.s===9){if(e.by==='전략기획')delete M[e.id];continue}if(okS(M[e.id],e))M[e.id].s=+e.s}}return Object.values(M).sort((a,b)=>b.ts-a.ts)}
 const EVM={};let ARCD=0;const pull=()=>{if(document.hidden)return;const add=L=>{(L||[]).forEach(e=>{if(e&&e.n&&!EVM[e.n])EVM[e.n]=e});RQOK=1;lanes(fold(Object.values(EVM)))};fetch('https://red-smoke-b900.cj323600.workers.dev/?ch=req&since=0').then(r=>r.json()).then(j=>add(j.ev)).catch(()=>{if(!RQOK)rs('요청 기록 연결 안 됨')});if(!ARCD)fetch('https://cj323600-maker.github.io/the-other-dashboard/track/req.json').then(r=>r.json()).then(j=>{ARCD=1;add(j.ev)}).catch(()=>{})};
 function post(){if(EMB)try{parent.postMessage({kaaH:Math.ceil(document.documentElement.scrollHeight),id:'ofc'},'*')}catch(e){}}
 document.addEventListener('click',e=>{const n=e.target.closest('[data-go]');if(!n)return;const [m,x]=n.dataset.go.split(':');go(m==='nav'?'nav':m,x,n.dataset.tm)});
