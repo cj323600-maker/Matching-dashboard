@@ -83,7 +83,7 @@ function popHtml(i,c){const r=D.rows[i],P=r.sp,A=r.sa;
  const rq={b:'회원운영',o:`공매 · 경매 같은 사양 ${r.m} ${r.y}년 ${r.t}`,m:`경매만 낙찰 회원사 ${f(r.c_a)}개소에 같은 사양 공매 차량 소개 · 응찰 유도${top?' · 상위 '+top:''}`,q:`${f(r.c_a)}개소`,d:S.amax.slice(5).replace('-','/')};
  const bt=(k,t)=>`<button data-pk="${i}|${k}" class="${(c||'')===k?'on':''}">${t}</button>`;
  return `<h2>${r.m} ${r.y}년 ${r.t} · ${r.fu} · ${f(r.cc)} cc · ${r.tm}</h2>${r.c_a?`<button class="rqb1" data-rq="${encodeURIComponent(JSON.stringify(rq))}">경매만 낙찰 회원사 연동 요청 리스트에 올리기 · 받는 팀 회원운영</button>`:''}
- <table class="spec noxls"><thead><tr><th class="k">항목</th><th class="p">공매 (${f(r.pn)}건)</th><th class="a">경매 낙찰 (${f(r.aw)}대)</th><th class="s">공매 · 경매</th></tr></thead><tbody>
+ <table class="spec noxls"><thead><tr><th class="k">항목</th><th class="p">공매 (${f(r.pn)}건)</th><th class="a">경매 낙찰 (${f(r.aw)}대)</th><th class="s">일치 여부</th></tr></thead><tbody>
  ${sr('차종',r.m)}${sr('연식',r.y+'년')}${sr('트림',r.t)}${sr('유종',r.fu)}${sr('배기량',f(r.cc)+' cc')}${sr('변속기',r.tm)}
  ${dr('평가등급',ds(P.gr),ds(A.gr))}${dr('사고 구분',ds(P.acc),ds(A.acc))}${dr('주행거리 중앙값',P.km==null?'-':P.km+'만 km',A.km==null?'-':A.km+'만 km')}${dr('선루프 있는 차',P.sun==null?'-':P.sun+'%',A.sun==null?'-':A.sun+'%')}
  ${dr('낙찰률',p1(r.pr)+'%',p1(r.ar)+'%','비교')}${dr('낙찰가 중앙값',r.pmed==null?'-':f(r.pmed)+'만원',r.amed==null?'-':rg(r.amed)+'만원','비교')}</tbody></table>
