@@ -116,7 +116,7 @@ function run(){
     if(o.stroke&&o.stroke.a>0)put('stroke',bd(o.stroke));
     if(o.ts&&o.ts!=='none')put('text-shadow','none');
     if(o.sh&&o.sh!=='none'&&/rgba?\(0, 0, 0/.test(o.sh))put('box-shadow','0 1px 3px rgba(20,25,35,.10)');
-    if((e.tagName==='TH'&&o.bgc&&o.bgc.a>0)||(e.classList&&e.classList.contains('rw')&&e.classList.contains('h'))){if(e.closest('thead')){put('background-color','rgb(38,52,82)');put('color','rgb(255,255,255)');put('border-bottom','2px solid rgb(20,30,52)');if(parseFloat(getComputedStyle(e).fontSize)<13.5)put('font-size','13.5px');put('font-weight','800')}else{put('background-color','rgb(214,219,228)');put('color','rgb(24,28,36)');put('border-bottom','2px solid rgb(160,168,182)')}}   /* 표 머리글: 위 머리글(thead)은 진한 남색 띠 · 흰 굵은 글자(2026-12-09 사용자 지시 "표 머리글 잘 보이게"), 그 밖 머리글 칸은 회색 */
+    if((e.tagName==='TH'&&o.bgc&&o.bgc.a>0)||(e.classList&&e.classList.contains('rw')&&e.classList.contains('h'))){if(e.closest('thead')){put('background-color','rgb(38,52,82)');put('color','rgb(255,255,255)');put('border-bottom','2px solid rgb(20,30,52)');if(parseFloat(getComputedStyle(e).fontSize)<13.5)put('font-size','13.5px');put('font-weight','800')}else{put('background-color','rgb(214,219,228)');put('color','rgb(24,28,36)');put('border-bottom','1px solid rgb(164,172,183)')}}   /* 표 머리글: 위 머리글(thead)은 진한 남색 띠 · 흰 굵은 글자(2026-12-09 사용자 지시 "표 머리글 잘 보이게"), 그 밖 머리글 칸은 회색 */
     else if(o.bgc&&o.bgc.a>.5&&isN(hsl(o.bgc))&&hsl(o.bgc).l>=.11&&hsl(o.bgc).l<.155&&parseFloat(getComputedStyle(e).borderTopLeftRadius)>0){put('box-shadow','0 1px 3px rgba(20,25,35,.12),0 3px 10px rgba(20,25,35,.08)');if(o.bw>0){const bx=hsl(o.bc||{r:0,g:0,b:0});if(isN(bx))put('border-color','rgb(158,166,180)')}else put('outline','1.5px solid rgb(158,166,180)')}   /* 2026-12-08 카드 테두리 진하게 */   /* 카드: 테두리선 · 그림자 */
     if(set.length)e[SET]=set}
 
@@ -182,7 +182,7 @@ function take(e,ts){if(!e||typeof e!=='object'||!e.n||SEEN[e.n])return 0;if(e.t!
 var SN=['요청','수락','완료','보류','요청 취소','미완료'];   /* 2026-12-08 사용자 지시: 보류 폐지(3은 예전 기록, 무시), 미완료(5) 추가, 전략기획팀 기록 삭제(9) */
 function build(){EV.sort(function(a,b){return a.ts-b.ts});M={};
  EV.forEach(function(e){if(e.t==='add'){if(M[e.id])return;M[e.id]={id:e.id,a:e.by,b:e.b,o:e.o,m:e.m,k:e.k,x:e.x,q:e.q||'-',d:e.d||NEXT,s:0,r:'',h:[{ts:e.ts,by:e.by,k:'요청'}],u:e.ts};return}
-  var x=M[e.id];if(!x)return;if(e.s==9){if(e.by==='전략기획')delete M[e.id];return}var fin=0;var ok={0:[1,4],1:[2,5]}[x.s]||[];if(e.s!=null&&ok.indexOf(+e.s)>=0){x.s=+e.s;if(+e.s===4)x.rj=e.by===x.b&&x.a!==x.b?1:0;fin=e.r?1:0;if(fin)x.z=e.r;x.h.push({ts:e.ts,by:e.by,k:+e.s===4&&x.rj?'거절':SN[e.s],r:fin?e.r:''});if(+e.s===2&&e.k){x.res={w:e.w,k:e.k,c:e.c,u:e.u}}}if(!fin&&e.s==null&&e.r!=null&&e.r!==''){x.r=e.r;x.rb=e.by;x.h.push({ts:e.ts,by:e.by,k:'회신',r:e.r})}x.u=e.ts});
+  var x=M[e.id];if(!x)return;if(e.s==9){if(e.by==='전략기획')delete M[e.id];return}var fin=0;var ok={0:[1,4],1:e.by==='전략기획'?[2,5,4]:[2,5]}[x.s]||[];if(e.s!=null&&ok.indexOf(+e.s)>=0){x.s=+e.s;if(+e.s===4)x.rj=e.by===x.b&&x.a!==x.b?1:0;fin=e.r?1:0;if(fin)x.z=e.r;x.h.push({ts:e.ts,by:e.by,k:+e.s===4&&x.rj?'거절':SN[e.s],r:fin?e.r:''});if(+e.s===2&&e.k){x.res={w:e.w,k:e.k,c:e.c,u:e.u}}}if(!fin&&e.s==null&&e.r!=null&&e.r!==''){x.r=e.r;x.rb=e.by;x.h.push({ts:e.ts,by:e.by,k:'회신',r:e.r})}x.u=e.ts});
  L=Object.keys(M).map(function(k){return M[k]}).sort(function(a,b){return b.u-a.u})}
 var dt=0;function draw(){clearTimeout(dt);dt=setTimeout(function(){build();led();note()},80)}
 function note(){var n=new Date(),pq=rq().length;if(pq){stl('공용 목록에 아직 못 올린 요청 '+pq+'건 · 20초마다 자동으로 다시 보내는 중');return}stl((live?'팀 공유 저장 연결됨':'팀 공유 저장 연결 중')+' · 요청 '+L.length+'건 · '+n.getHours()+':'+('0'+n.getMinutes()).slice(-2)+' 기준'+(me?' · 내 팀 '+me:(inbox().length?' · 올릴 요청 '+inbox().length+'건은 내 팀을 골라야 올라갑니다':'')+' · 내 팀을 먼저 고르기'),live)}
@@ -238,7 +238,7 @@ function late(x){if(x.s>1)return 0;var d=dOf(x.d,x.h[0].ts*1000);if(!d)return 0;
 function item(x,op){var lt=late(x),st=(x.s>=2?'<s>'+(x.rj?'받는 팀 거절':SN[x.s])+'</s>':'')+(lt?'<s class="lt">기한 지남 · '+lt+'일</s>':''),rc=me===x.b||me==='전략기획',sd=me===x.a,b='';
  /* 2026-12-08 사용자 지시: 새 요청 = 수락 · 요청 취소(사유 필수), 진행 중 = 완료 · 미완료(사유 필수), 전략기획팀은 어느 칸이든 기록 삭제 */
  if(x.s==0){if(rc)b+='<button class="p" data-a="1" data-id="'+x.id+'">수락</button>';if(rc||sd)b+='<button data-a="4" data-id="'+x.id+'">'+(me===x.b&&!sd?'거절':'요청 취소')+'</button>';if(sd||me==='전략기획')b+='<button data-a="e" data-id="'+x.id+'">고쳐서 다시 보내기</button>'}
- if(x.s==1&&rc)b+='<button class="p" data-a="2" data-id="'+x.id+'">완료</button><button data-a="5" data-id="'+x.id+'">미완료</button>';
+ if(x.s==1&&rc)b+='<button class="p" data-a="2" data-id="'+x.id+'">완료</button><button data-a="5" data-id="'+x.id+'">미완료</button>';if(x.s==1&&me==='전략기획')b+='<button data-a="4" data-id="'+x.id+'">요청 취소</button>';
  if(me==='전략기획')b+='<button class="dl" data-a="9" data-id="'+x.id+'">기록 삭제</button>';
 
  return '<div class="it"><div class="tm"><i>'+esc(x.a)+'</i><u>→</u><i class="to">'+esc(x.b)+'</i>'+st+'</div><h3>'+esc(x.o)+'</h3>'+(x.k&&x.x?det(x):mItems(x.m))+(x.r?'<div class="rp">'+esc(x.rb)+' 회신: '+esc(x.r)+'</div>':'')+(x.z?'<div class="rp z'+x.s+'">'+(x.s==2?'완료 결과':(x.rj?'거절':SN[x.s])+' 사유')+': '+esc(x.z)+'</div>':'')+
