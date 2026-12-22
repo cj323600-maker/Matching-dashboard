@@ -107,7 +107,7 @@ function run(){
   for(const e of all){const o=cache.get(e),set=[],put=(p,v)=>{if(v){e.style.setProperty(p,v,'important');set.push(p)}};
     if(o.bgc)put('background-color',bg(o.bgc));
     if(o.bi&&o.bi!=='none'&&/gradient/.test(o.bi)&&!/url\(/.test(o.bi)){const cs=[...o.bi.matchAll(/rgba?\([^)]+\)/g)].map(m=>P(m[0]));if(cs.length&&cs.every(c=>{const x=hsl(c);return x.l<.35||c.a<.2}))put('background-image','none')}
-    if(o.bw>0&&o.bc&&!(e.matches&&e.matches('table.adjt td,table.adjt th'))){const v=bd(o.bc);if(v)put('border-color',v)}   // 2026-12-19: 가격 조정 표 칸 선은 화면 CSS 그대로(한 칸만 진한 선이 생기던 것)
+    if(o.bw>0&&o.bc&&!(e.matches&&e.matches('table.adjt td,table.adjt th'))){const v=bd((e.tagName==='TD'||e.tagName==='TH')?P('rgb(25,31,40)'):o.bc);if(v)put('border-color',v)}   /* 2026-12-22 사용자 지시("표 줄이 없거나 틀에 안 맞는 것"): 표 칸 선 색을 글자색(빨강 · 파랑)과 관계없이 같게 */   // 2026-12-19: 가격 조정 표 칸 선은 화면 CSS 그대로(한 칸만 진한 선이 생기던 것)
     // 글자 바로 뒤 바탕이 중간 밝기 유채색(파란 단추 등)이면 흰 글자 유지
     const b=effBg(e,cache);let onColor=false;if(b){const x=hsl(b);onColor=!isN(x)&&x.l>=.32&&x.l<=.72}
     if(o.col)put('color',tx(o.col,onColor));
