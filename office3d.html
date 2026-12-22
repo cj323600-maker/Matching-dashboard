@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko"><head><!--GATE--><script src="https://cj323600-maker.github.io/the-other-dashboard/track/gate.js"></script><!--/GATE--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>팀 관제 사무실 · 수요-공급 매칭테이블</title>
+<title>팀 관제 사무실 · MATCH-UP 프로젝트</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 *{box-sizing:border-box}html,body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;background:#E9E6E1;color:#1B2433;word-break:keep-all}
@@ -102,7 +102,7 @@ body.wv #msp{display:none}
 <script>if(/[?&]e=1/.test(location.search))document.documentElement.classList.add('emb')</script>
 <div class="app">
 <div class="pn l1"><h1>팀 관제 사무실</h1><div class="sub">팀마다 받은 요청 · 진행 · 종료 · 미완료</div><div id="rl"></div></div>
-<div id="scp" role="dialog" aria-modal="true" aria-label="매칭테이블 개요"><div class="bx"><button class="x" aria-label="닫기">×</button><div id="scpb"></div></div></div><div id="cv"><div id="brand"><img id="brimg" alt=""><b>KOLON AUTO AUCTION</b></div><div id="lbs"></div><div id="bub"></div><button class="hm" id="hm">전체 보기</button><button class="hm hm2" id="hm2">벽 화면 보기</button></div>
+<div id="scp" role="dialog" aria-modal="true" aria-label="MATCH-UP 프로젝트 개요"><div class="bx"><button class="x" aria-label="닫기">×</button><div id="scpb"></div></div></div><div id="cv"><div id="brand"><img id="brimg" alt=""><b>KOLON AUTO AUCTION</b></div><div id="lbs"></div><div id="bub"></div><button class="hm" id="hm">전체 보기</button><button class="hm hm2" id="hm2">벽 화면 보기</button></div>
 <div class="pn r1"><h1 id="ih">팀을 고르세요</h1><div class="sub" id="is">방 · 이름표 · 왼쪽 목록을 누르면 그 팀 요청</div><div id="steps"></div></div>
 </div>
 <div id="msw" role="dialog" aria-modal="true" aria-label="업무 게시판"><div class="mswb"><button class="x" id="mswx" aria-label="닫기">×</button><div id="msp"></div></div></div><div id="cvp" role="dialog" aria-modal="true" aria-labelledby="cvt"><div class="cvbx"><div class="ph"><b id="cvt"></b><button class="x" id="cvx" aria-label="닫기">×</button></div><div id="cvb"></div></div></div><div id="pop" role="dialog" aria-modal="true"><div class="bx"><div class="ph"><i id="pc" style="width:12px;height:12px;border-radius:50%"></i><b id="pt"></b><button class="x" id="px" aria-label="닫기">×</button></div><div id="pb"></div></div></div>
@@ -340,7 +340,7 @@ bx(4, 2.4, .1, mat('#FF6B9A', {emissive: '#FF6B9A', emissiveIntensity: .15}), 0,
 function cvTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return [t, c, g]; }
 const FN = '"Pretendard Variable",Pretendard,sans-serif', fmt = n => (n == null ? '-' : Number(n).toLocaleString('ko-KR'));
 function drawScreen(g, O) { const W2 = 2048, H3 = 1000; g.fillStyle = '#0E1526'; g.fillRect(0, 0, W2, H3);
-  if (!O) { g.fillStyle = '#FFFFFF'; g.font = `800 80px ${FN}`; g.fillText('매칭테이블 개요', 70, 140); return; }
+  if (!O) { g.fillStyle = '#FFFFFF'; g.font = `800 80px ${FN}`; g.fillText('MATCH-UP 프로젝트 개요', 70, 140); return; }
   g.fillStyle = '#C9D2E3'; g.font = `700 44px ${FN}`; g.fillText(`최근 ${O.N}개 회차(${O.rng}) · ${O.last} 경매 기준 · 다음 경매 ${O.nxt}`, 70, 88);
   const rr = (x, y, w, h, r, c, top) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); g.fillStyle = top; g.beginPath(); g.roundRect(x, y, w, 14, [r, r, 0, 0]); g.fill(); };
   rr(70, 120, 1908, 250, 26, '#FFF1E2', '#C2560A');
@@ -499,7 +499,7 @@ document.getElementById('brimg').src=window.OFC_SYM;
 (function(){var P=document.getElementById('scp'),f=function(n){return Number(n).toLocaleString('ko-KR')};
 window.__teamPop=function(){var P=document.getElementById('scp');var rows=TEAMS.filter(function(t){return t!=='전략기획'}).map(function(t){var n=cnt(t),tot=n[0]+n[1]+n[2]+n[5],r=tot?Math.round(n[2]/tot*100):null;return '<tr><td><b>'+t+'</b></td><td>'+n[0]+'</td><td>'+n[1]+'</td><td>'+n[2]+'</td><td>'+n[5]+'</td><td>'+tot+'</td><td class="tpr">'+(r==null?'-':r+'%')+'</td></tr>'}).join('');document.getElementById('scpb').innerHTML='<h2>팀별 요청 달성률</h2><div class="sb">달성률 = 종료 ÷ 받은 요청 · 요청 리스트 기준</div><table class="tpt"><thead><tr><th>팀</th><th>요청 (건)</th><th>진행 (건)</th><th>종료 (건)</th><th>미완료 (건)</th><th>받은 요청 (건)</th><th>달성률 (%)</th></tr></thead><tbody>'+rows+'</tbody></table>';P.classList.add('on')};
 window.__scrPop=function(){var O=window.OVW;if(!O)return;var pc=function(v){return (v/O.car*100).toFixed(1)},T=O.tot,c=function(k,n,v,d,go){return '<div class="c '+k+(go?' go" data-go="'+go+'" role="button" tabindex="0':'')+'"><span>'+n+'</span><b>'+f(v)+'<small>대 · '+pc(v)+'%</small></b><i>'+d+(go?' ›':'')+'</i></div>'};
-document.getElementById('scpb').innerHTML='<h2>수요-공급 매칭테이블 개요</h2><div class="sb">공급과 수요가 어긋나는 차량을 사업부 · 팀별 할 일로 연결 · 기준 최근 '+O.N+'개 회차('+O.rng+')</div>'+
+document.getElementById('scpb').innerHTML='<h2>MATCH-UP 프로젝트 개요</h2><div class="sb">공급과 수요가 어긋나는 차량을 사업부 · 팀별 할 일로 연결 · 기준 최근 '+O.N+'개 회차('+O.rng+')</div>'+
 '<div class="big go" data-go="agrd" role="button" tabindex="0"><span>현재 유찰 재고</span><b>'+f(O.car)+'<small>대</small></b><i>'+O.last+' 경매 기준 · 다음 경매 '+O.nxt+' · 유찰 재고 전체 보기 ›</i></div><div class="g">'+
 c('p','가격 조정',T.p,'경매영업사업부 · 가격 조정 필요 재고','adj')+c('m','회원 부족',T.m,'경매운영사업부 · 기존 회원 활성화','oldm')+c('','관찰',T.o,'유찰 1회 · 다음 회차 확인')+c('','차량 상태 확인',T.c,'주행거리 · 사고 이력 확인')+c('','가격 가이드 없음',T.n,'기준 낙찰가 없음 · 희망가 없음')+'</div>';
 P.classList.add('on');try{parent!==window&&parent.postMessage({kaaH:window.__ofcH||850,id:'ofc'},'*')}catch(e){}};
