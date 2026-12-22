@@ -101,7 +101,7 @@ function draw(){document.getElementById('tb').innerHTML=V==='car'?car():mem();
  try{if(parent!==window)parent.postMessage({kaaH:document.documentElement.scrollHeight,id:'pnow'},'*')}catch(e){}}
 document.querySelector('.bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='uo'){UO=!UO;b.setAttribute('aria-pressed',UO)}else V=b.dataset.v;draw()});
 function mkc(v){return v==='수출'?'<span class="chip">수출</span>':'<span class="chip dm">내수</span>'}
-const PQC='.ypop .pq .hd{background:transparent!important;box-shadow:none!important;border-radius:0;padding:0}.ypop .pq .rqb1{appearance:none;border:0;background:#1B64DA;color:#fff;font:800 14px Pretendard Variable,Pretendard,sans-serif;border-radius:10px;padding:9px 15px;margin:10px 0 0;cursor:pointer}.ypop .pq table.pn{width:100%;border-collapse:collapse}.ypop .pq .pn th,.ypop .pq .pn td{padding:9px 8px;border-bottom:1px solid #EEF0F3;text-align:center;font-size:13.5px;color:#191F28}.ypop .pq .pn thead th{background:#F7F8FA;color:#333D4B;font-weight:800}.ypop .pq .pn td.l{text-align:left}.ypop .pq .pn td.nm{text-align:left;font-weight:800}.ypop .pq .chip{display:inline-block;border-radius:999px;padding:2px 9px;font-weight:800;font-size:12.5px;background:#EEF4FF;color:#1B3FB5}.ypop .pq .chip.dm{background:#ECFDF5;color:#047857}.ypop .pq h3{margin:0 40px 0 0;font-size:19px}.ypop .pq .hd p{margin:4px 0 0;color:#4E5968;font-size:13.5px}.ypop .pq h4{margin:16px 0 8px;font-size:15px}.ypop .pq .x{display:none}.ypop .pq .card{border:1px solid #E5E8EB;border-radius:12px;overflow:auto}.ypop .pq .note{color:#4E5968;font-size:13px}.ypop .pq .bys{display:flex;flex-wrap:wrap;gap:8px}.ypop .pq .by{border:1px solid #D6E2F5;background:#F5F9FF;border-radius:10px;padding:7px 11px;font-weight:700;font-size:13.5px}.ypop .pq .by b{color:#1B64DA;margin-left:4px}@media(max-width:760px){.ypop .pq table.pn,.ypop .pq .pn tbody{display:block}.ypop .pq .pn thead{display:none}.ypop .pq .pn tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;border:1px solid #E5E8EB;border-radius:12px;padding:10px 12px;margin-bottom:8px}.ypop .pq .pn td{border:0;padding:2px 0;text-align:left}.ypop .pq .pn td::before{content:attr(data-l);display:block;color:#6B7684;font-size:12.5px;font-weight:700}}';
+const PQC='.ypop .pq .hd{background:transparent!important;box-shadow:none!important;border-radius:0;padding:0}.ypop .pq .rqb1{appearance:none;border:0;background:#1B64DA;color:#fff;font:800 14px Pretendard Variable,Pretendard,sans-serif;border-radius:10px;padding:9px 15px;margin:10px 0 0;cursor:pointer}.ypop .pq table.pn{width:100%;border-collapse:collapse}.ypop .pq .pn th,.ypop .pq .pn td{padding:9px 8px;border-bottom:1px solid #EEF0F3;text-align:center;font-size:13.5px;color:#191F28}.ypop .pq .pn thead th{background:#F7F8FA;color:#333D4B;font-weight:800}.ypop .pq .pn td.l{text-align:left}.ypop .pq .pn td.nm{text-align:left;font-weight:800}.ypop .pq .chip{display:inline-block;border-radius:999px;padding:2px 9px;font-weight:800;font-size:12.5px;background:#EEF4FF;color:#1B3FB5}.ypop .pq .chip.dm{background:#ECFDF5;color:#047857}.ypop .pq .stu{color:#C5221F;font-weight:800}.ypop .pq .lv1{color:#047857;font-weight:800}.ypop .pq .lv0{color:#4E5968}.ypop .pq h3{margin:0 40px 0 0;font-size:19px}.ypop .pq .hd p{margin:4px 0 0;color:#4E5968;font-size:13.5px}.ypop .pq h4{margin:16px 0 8px;font-size:15px}.ypop .pq .x{display:none}.ypop .pq .card{border:1px solid #E5E8EB;border-radius:12px;overflow:auto}.ypop .pq .note{color:#4E5968;font-size:13px}.ypop .pq .bys{display:flex;flex-wrap:wrap;gap:8px}.ypop .pq .by{border:1px solid #D6E2F5;background:#F5F9FF;border-radius:10px;padding:7px 11px;font-weight:700;font-size:13.5px}.ypop .pq .by b{color:#1B64DA;margin-left:4px}@media(max-width:760px){.ypop .pq table.pn,.ypop .pq .pn tbody{display:block}.ypop .pq .pn thead{display:none}.ypop .pq .pn tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;border:1px solid #E5E8EB;border-radius:12px;padding:10px 12px;margin-bottom:8px}.ypop .pq .pn td{border:0;padding:2px 0;text-align:left}.ypop .pq .pn td::before{content:attr(data-l);display:block;color:#6B7684;font-size:12.5px;font-weight:700}}';
 function pop(h){if(parent!==window){try{parent.postMessage({kaaPop:'<div class="pq">'+h+'</div>',css:PQC,id:'pnow'},'*');return}catch(e){}}const p=document.getElementById('pp');p.querySelector('.in').innerHTML=h;p.classList.add('on');p.scrollTop=0}
 function shut(){document.getElementById('pp').classList.remove('on')}
 function carPop(c){const r=c.ref,cl=c.cl||[];
@@ -111,9 +111,9 @@ function carPop(c){const r=c.ref,cl=c.cl||[];
  h+=`<h4>이 차와 비슷한 차를 낙찰받은 회원사 ${Object.keys(by).length}개소</h4><div class="bys">${Object.entries(by).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<span class="by">${esc(k)} ${mkc(v.mk)}<b>${v.n}대</b></span>`).join('')}</div>`;
  h+=`<h4>비슷한 경매 낙찰 차 ${cl.length}대 · 주행거리 가까운 순${r&&r.n>cl.length?' · 같은 조건 낙찰 '+f(r.n)+'대 중 상위 '+cl.length+'대':''}</h4><div class="card"><table class="pn"><thead><tr><th>순위</th><th>경매일</th><th>연식</th><th>트림</th><th>주행거리<wbr>(만 km)</th><th>낙찰가<wbr>(만원)</th><th>희망가 대비<wbr>(%)</th><th>낙찰 회원사</th></tr></thead><tbody>${cl.map((x,i)=>`<tr><td data-l="순위">${i+1}</td><td data-l="경매일">${x[0]}</td><td data-l="연식">${x[6]}년식</td><td class="l" data-l="트림">${esc(x[1])}</td><td data-l="주행거리(만 km)">${x[2]==null?'-':x[2]}</td><td data-l="낙찰가(만원)">${f(x[3])}</td><td data-l="희망가 대비(%)">${c.hope&&x[3]?((c.hope/x[3]-1)*100>=0?'+':'▼')+Math.abs(Math.round((c.hope/x[3]-1)*1000)/10).toFixed(1)+'%':'-'}</td><td class="l" data-l="낙찰 회원사">${esc(x[4])} ${mkc(x[5])}</td></tr>`).join('')}</tbody></table></div>`;
  return h}
-function memPop(m){const cl=m.cl||[];
+function memPop(m){const cl=(m.cl||[]).filter(x=>!UO||ST[x[3]]==='유찰'),F=FIN();   /* 회원사 줄과 같은 조건(유찰 차량만 보기) */
  return `<div class="hd"><div><h3>${esc(m.nm)} ${mkc(m.mk)}</h3><p>이번 공매에서 안내할 차량 ${cl.length}대 · 이 회원사가 낙찰받은 비슷한 경매 차와 연결</p></div><button class="x" data-x aria-label="닫기">×</button></div>${rqBt(memRq(m))}
- <h4>안내할 공매 차량 ${cl.length}대</h4><div class="card"><table class="pn"><thead><tr><th>공매 차량</th><th>트림</th><th>주행거리<wbr>(만 km)</th><th>출품번호</th><th>이 회원사가 낙찰한 차 경매일</th><th>낙찰 차 트림</th><th>낙찰가<wbr>(만원)</th></tr></thead><tbody>${cl.map(x=>`<tr><td class="nm" data-l="공매 차량">${esc(x[0])}</td><td class="l" data-l="트림">${esc(x[1])}</td><td data-l="주행거리(만 km)">${x[2]==null?'-':x[2]}</td><td data-l="출품번호">${esc(x[3])}</td><td data-l="낙찰한 차 경매일">${x[4]}</td><td class="l" data-l="낙찰 차 트림">${esc(x[5])}</td><td data-l="낙찰가(만원)">${f(x[6])}</td></tr>`).join('')}</tbody></table></div>`}
+ <h4>안내할 공매 차량 ${cl.length}대</h4><div class="card"><table class="pn"><thead><tr><th>공매 차량</th>${F?'<th>공매 결과</th>':''}<th>트림</th><th>주행거리<wbr>(만 km)</th><th>출품번호</th><th>이 회원사가 낙찰한 차 경매일</th><th>낙찰 차 트림</th><th>낙찰가<wbr>(만원)</th></tr></thead><tbody>${cl.map(x=>`<tr><td class="nm" data-l="공매 차량">${esc(x[0])}</td>${F?`<td data-l="공매 결과">${stH(ST[x[3]])}</td>`:''}<td class="l" data-l="트림">${esc(x[1])}</td><td data-l="주행거리(만 km)">${x[2]==null?'-':x[2]}</td><td data-l="출품번호">${esc(x[3])}</td><td data-l="낙찰한 차 경매일">${x[4]}</td><td class="l" data-l="낙찰 차 트림">${esc(x[5])}</td><td data-l="낙찰가(만원)">${f(x[6])}</td></tr>`).join('')}</tbody></table></div>`}
 document.getElementById('tb').addEventListener('click',e=>{if(e.target.closest('button,a,input,select'))return;const tr=e.target.closest('tr.ck');if(!tr)return;
  if(tr.dataset.ci!=null)pop(carPop(D.cars[+tr.dataset.ci]));else if(tr.dataset.mi!=null)pop(memPop(D.mem[+tr.dataset.mi]))});
 document.getElementById('pp').addEventListener('click',e=>{if(e.target.id==='pp'||e.target.closest('[data-x]'))shut()});
@@ -181,10 +181,11 @@ function groups(){var G=[];
   var rs=function(){return [].filter.call(w.children,function(x){return x.classList.contains('orw')})};
   if(!rs().length)return;G.push({at:h?(pv.classList.contains('olh')?h:pv):w,head:h,rows:rs})});
  G.sort(function(a,b){return a.at.compareDocumentPosition(b.at)&2?1:-1});return G}
-/* 목록 이름 = 가까운 제목 */
+/* 목록 이름 = 가까운 제목(제목 안 요약 글 .rgs · small은 뺌) */
+function ttx(e){if(!e.querySelector||!e.querySelector('.rgs'))return txt(e);var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll('.rgs,small'),function(y){y.remove()});return (c.textContent||'').replace(/\s+/g,' ').trim()}
 function title(g){var av=g.at.closest&&g.at.closest('.avz');if(av){var as=av.previousElementSibling;while(as&&!/(^| )avs( |$)/.test(as.className||''))as=as.previousElementSibling;if(as&&/(^| )avs( |$)/.test(as.className||''))return txt(as).split(' · ')[0]}var sc=g.at.closest&&g.at.closest('section.gc1');if(sc){var hb=sc.querySelector('header b'),tb=document.querySelector('.tsl b');return '공급 부족 차량 리스트 · '+(hb?txt(hb):'')+(tb?' · '+txt(tb):'')}var e=g.at;for(var k=0;k<8&&e;k++){var p=e.previousElementSibling;
-  while(p){if(/^H[1-4]$/.test(p.tagName)||/(^| )(ttl|hd|sth|cth|pt|tt)( |$)/.test(p.className||'')){var t=txt(p);if(t)return t}
-   var q=p.querySelector&&p.querySelector('h1,h2,h3,h4');if(q&&txt(q))return txt(q);p=p.previousElementSibling}
+  while(p){if(/^H[1-4]$/.test(p.tagName)||/(^| )(ttl|hd|sth|cth|pt|tt)( |$)/.test(p.className||'')){var t=ttx(p);if(t)return t}
+   var q=p.querySelector&&p.querySelector('h1,h2,h3,h4');if(q&&ttx(q))return ttx(q);p=p.previousElementSibling}
   e=e.parentElement;if(e&&/^H[1-4]$/.test(e.tagName))return txt(e)}
  return (document.title||'목록').replace(/\s+[|·].*$/,'')}
 function csv(a){return a.map(function(r){return r.map(function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\r\n')}
@@ -195,13 +196,13 @@ function save(i){var G=groups(),g=G[i];if(!g)return;var m=more(g);
  if(m){m.click();setTimeout(function(){var H=groups(),g2=H[i]||g;out(g2);
    var e=g2.at,c=null;for(var k=0;k<5&&e&&!c;k++){e=e.parentElement;if(e)c=[].filter.call(e.querySelectorAll('button'),function(x){return vis(x)&&/^\s*접기\s*$|상위 .*만 보기/.test(x.textContent)})[0]}
    if(c)c.click()},120)}else out(g)}
-/* 2026-12-16 사용자 지시("회원사 이름 옆에 글자가 붙어 엑셀 필터를 못 한다"): 칸 안 꼬리표(.ch · .nt · .tg · .chip)는 따로 열로 나눔 */
-var CHS='.ch,.nt,.tg,.chip';
+/* 2026-12-16 사용자 지시("회원사 이름 옆에 글자가 붙어 엑셀 필터를 못 한다"): 칸 안 꼬리표(.ch · .nt · .tg · .chip · 이미 내림 · 출품취소 .stc · 낙찰취소 횟수 .cxn)는 따로 열로 나눔 */
+var CHS='.ch,.nt,.tg,.chip,.stc,.cxn';
 function cellsX(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children);c=c.filter(function(x){return !NOC.test(x.className||'')&&use(x)});
  return c.map(function(x){var ch=[].filter.call(x.querySelectorAll(CHS),function(y){return shown(y)&&y.textContent.trim()});if(!ch.length)return {t:txt(x),ch:[]};
   var cl=x.cloneNode(true);[].forEach.call(cl.querySelectorAll(CHS),function(y){y.remove()});
   var t=(cl.textContent||'').replace(/ /g,' ').replace(/\s+/g,' ').trim();
-  return {t:t,ch:ch.map(function(y){return {k:(y.className||'').trim(),v:y.textContent.replace(/\s+/g,' ').trim()}})}})}
+  return {t:t,ch:ch.map(function(y){return {k:(y.className||'').trim().replace(/^stc .*/,'stc'),v:y.textContent.replace(/\s+/g,' ').trim()}})}})}
 function out(g){ALLC=g.head&&!vis(g.head)?1:0;var rows=g.rows(),hd0=g.head?cellsOf(g.head):[],X=rows.map(cellsX);
  var nc=X.reduce(function(a,r){return Math.max(a,r.length)},hd0.length),K=[];for(var c=0;c<nc;c++){var ks=[];X.forEach(function(r){(r[c]?r[c].ch:[]).forEach(function(h){if(ks.indexOf(h.k)<0)ks.push(h.k)})});K.push(ks)}
  /* 폰 카드형은 칸 안에 칸 이름을 함께 적어 두어 값에서 뗌 */
@@ -338,8 +339,8 @@ html body .mfb input.mfq{font:inherit;font-size:13.5px;color:#0F172A;background:
 html body .mfb input.mfq.on{border-color:#1B64DA;box-shadow:0 0 0 1px #1B64DA inset}
 html body .mfb>button.mfc{appearance:none;font:700 13px "Pretendard Variable",sans-serif;color:#334155;background:#fff;border:1px solid #CBD5E1;border-radius:9px;padding:7px 12px;cursor:pointer}
 html body .mfb em{font-style:normal;font-size:13px;font-weight:700;color:#1B64DA;margin-left:auto}
-html body tr.mfx,html body .rw.mfx{display:none!important}
-@media(max-width:760px){html body .mfd{flex:1 1 44%}html body .mfd>button{width:100%;max-width:none}html body .mfb input.mfq{flex:1 1 100%}html body .mfb em{margin-left:0;width:100%}html body .mfp{max-width:80vw}}
+html body tr.mfx:not(#z):not(#y),html body .rw.mfx:not(#z):not(#y){display:none!important}
+@media(max-width:760px){html body .mfd{flex:1 1 44%}html body .mfd>button{width:100%;max-width:none}html body .mfb input.mfq{flex:1 1 100%}html body .mfb em{margin-left:0;width:100%}html body .mfp{max-width:80vw}html body .mfd>button,html body .mfb input.mfq,html body .mfb>button.mfc{min-height:42px}}
 </style><script id="mtfilterjs">(function(){
 var SKIP=/(^|\s)(sgt|cmt|gd|sg|grd|ygrid|tdm|vt|act|cvtb|nofl|tpt)(\s|$)/;
 var CAT=/팀|출품처|유종|사고|평가|연식|선루프|색상|권역|국가|지역|판정|차종|구분|상태|결과|회원사|상사|모델/;
@@ -380,6 +381,8 @@ document.addEventListener('click',function(e){var bar=e.target.closest('.mfb');i
 document.addEventListener('change',function(e){var cb=e.target;if(!cb.matches||!cb.matches('.mfp input[type=checkbox]'))return;var L=lOf(cb);if(!L)return;var M=L.M,j=+cb.closest('.mfd').dataset.j,ks=M.C[j].ks,s=M.st[j];
  if(!s){s={};ks.forEach(function(v){s[v]=1})}if(cb.checked)s[cb.dataset.v]=1;else delete s[cb.dataset.v];M.st[j]=Object.keys(s).length===ks.length?null:s;if(!M.st[j])delete M.st[j];act(L)});
 document.addEventListener('input',function(e){if(!e.target.classList||!e.target.classList.contains('mfq'))return;var L=lOf(e.target);if(!L)return;L.M.q=e.target.value;act(L)});
+/* 폰: 찾기 칸을 누르면 칸을 화면 위로 올려 찾은 줄의 단추가 키보드 위에 보임 */
+document.addEventListener('focusin',function(e){var q=e.target;if(innerWidth<=760&&q.matches&&q.matches('.mfq'))setTimeout(function(){if(document.activeElement===q)q.scrollIntoView({block:'start'})},250)});
 document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;LS.forEach(function(L){if(L.M.op>=0){L.M.op=-1;draw(L)}})});
 function scan(){LS=LS.filter(function(L){return document.contains(L.M.bar)&&document.contains(L.el)});
  [].forEach.call(document.querySelectorAll('.mfb'),function(b){if(!LS.some(function(L){return L.M.bar===b}))b.remove()});
