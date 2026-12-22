@@ -57,6 +57,7 @@ const D={"last": "12/16", "nxt": "12/23", "n": 2338, "w": 1058, "uns": 1280, "ex
 /* 요청 기록 · 저장값에서 온 글은 모두 esc를 거쳐 화면에 넣음(태그 실행 막음) */
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const EMB=parent!==window,go=(m,x,tm)=>{if(EMB){parent.postMessage(m==='nav'?{kaaNav:x,rtm:tm||''}:{kaaList:m,tm:x},'*')}};
+try{EMB&&parent.kaaLast&&parent.kaaLast(D.last)}catch(e){}   /* 새 회차 자료가 올라왔으면 바깥 화면도 새로 받음 */
 const VN={p:'가격 조정',m:'회원 부족',c:'차량 상태 확인',n:'가격 가이드 없음'};
 const NW=D.nwhy,VD={p:'희망가가 기준 낙찰가보다 15~20% 높음',m:'희망가가 기준 낙찰가 ±15% 안',c:'희망가가 기준 낙찰가보다 15% 넘게 낮음',n:NW?`비교할 낙찰 차 없음 ${f(NW[0])}대 · 희망가 20% 초과 ${f(NW[1])}대 · 최근 낙찰가가 더 높음 ${f(NW[2])}대`:'비교할 낙찰 차량 없음 · 희망가가 20% 넘게 높음 · 최근 낙찰가가 희망가보다 높음'};
 /* 2026-12-23 3차 시험: 첫 줄은 결론(유찰 대수 · 할 일이 가장 많은 구분), 기준 낙찰가 설명은 2번 제목에 마우스를 올리면 나옴 */
