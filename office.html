@@ -50,10 +50,12 @@ svg#ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;over
 <div class="hdr"><h1>팀 관제 · 매칭 흐름도</h1><button type="button" id="my" data-go="nav:req" hidden></button></div>
 <div class="sub" id="sub"></div>
 <div class="board" id="bd"><svg id="ln"></svg><div class="col" id="c1"></div><div class="col" id="c2"></div><div class="col" id="c3"></div><div class="col" id="c4"></div></div>
-<div class="tl"><h2>팀별 요청 → 진행 → 결과</h2><div class="hint">요청 · 진행 = 요청 리스트(실시간) · 결과 = 직전 경매 이행률(공급 부족 리스트 차종 초회 출품 · 가격 조정 대상 차 희망가 내림, 지금 기준으로 다시 계산) · 칸을 누르면 해당 화면</div><div id="tl"></div></div>
+<div class="tl"><h2>팀별 요청 → 진행 → 결과</h2><div class="hint">요청 · 진행 = 요청 리스트(실시간) · 결과 = 직전 경매 이행률(공급 부족 리스트 차종 초회 출품 · 가격 조정 대상 차 희망가 내림 · 회원운영은 회원 이행률, 지금 기준으로 다시 계산) · 칸을 누르면 해당 화면</div><div id="tl"></div></div>
 </div>
 <script>
-const D={"last": "12/16", "nxt": "12/23", "n": 2338, "w": 1058, "uns": 1280, "exc": 8, "car": 1272, "tot": {"p": 42, "m": 434, "o": 0, "c": 136, "n": 660}, "teams": [["출품영업", 13, 160], ["법인영업", 12, 99], ["플랫폼매입", 3, 28], ["코오롱인증중고차(시너지)", 3, 37], ["FC", 11, 110]], "top": 30, "ina": 256, "old": [37, 73], "kpi": {"r": "12/16", "base": "10/21~12/9", "kinds": 30, "came": 27, "pn": 36, "dn": 33, "re": 33, "tm": {"출품영업": {"kc": 17, "kinds": 30, "pn": 19, "dn": 16, "re": 16}, "FC": {"kc": 15, "kinds": 30, "pn": 9, "dn": 9, "re": 9}, "법인영업": {"kc": 8, "kinds": 30, "pn": 4, "dn": 4, "re": 4}, "코오롱인증중고차(시너지)": {"kc": 3, "kinds": 30, "pn": 0, "dn": 0, "re": 0}, "플랫폼매입": {"kc": 5, "kinds": 30, "pn": 4, "dn": 4, "re": 4}}}},T=D.tot,f=n=>Number(n||0).toLocaleString('ko-KR'),pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'-';
+const D={"last": "12/16", "nxt": "12/23", "n": 2338, "w": 1058, "uns": 1280, "exc": 8, "car": 1272, "tot": {"p": 42, "m": 434, "o": 0, "c": 136, "n": 660}, "teams": [["출품영업", 13, 160], ["법인영업", 12, 99], ["플랫폼매입", 3, 28], ["코오롱인증중고차(시너지)", 3, 37], ["FC", 11, 110]], "top": 30, "ina": 256, "old": [37, 73], "kpi": {"r": "12/16", "base": "10/21~12/9", "kinds": 30, "came": 27, "pn": 36, "dn": 33, "re": 33, "ok": 32, "mem": {"old": 72, "back": 7, "new": 81, "st": 45}, "tm": {"출품영업": {"kc": 17, "kinds": 30, "pn": 19, "dn": 16, "re": 16, "ok": 16}, "FC": {"kc": 15, "kinds": 30, "pn": 9, "dn": 9, "re": 9, "ok": 8}, "법인영업": {"kc": 8, "kinds": 30, "pn": 4, "dn": 4, "re": 4, "ok": 4}, "코오롱인증중고차(시너지)": {"kc": 3, "kinds": 30, "pn": 0, "dn": 0, "re": 0}, "플랫폼매입": {"kc": 5, "kinds": 30, "pn": 4, "dn": 4, "re": 4, "ok": 4}}}},T=D.tot,f=n=>Number(n||0).toLocaleString('ko-KR'),pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'-';
+/* 요청 기록 · 저장값에서 온 글은 모두 esc를 거쳐 화면에 넣음(태그 실행 막음) */
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const EMB=parent!==window,go=(m,x,tm)=>{if(EMB){parent.postMessage(m==='nav'?{kaaNav:x,rtm:tm||''}:{kaaList:m,tm:x},'*')}};
 const VN={p:'가격 조정',m:'회원 부족',c:'차량 상태 확인',n:'가격 가이드 없음'};
 const VD={p:'희망가가 기준 낙찰가보다 15~20% 높음',m:'희망가가 기준 낙찰가 ±15% 안',c:'희망가가 기준 낙찰가보다 15% 넘게 낮음',n:'비교할 낙찰 차량 없음 · 희망가가 20% 넘게 높음 · 최근 낙찰가가 희망가보다 높음'};
@@ -76,7 +78,7 @@ document.getElementById('c3').innerHTML=`<h2><b>3</b>누가 무엇을 · ${D.nxt
 const K=D.kpi;
 document.getElementById('c4').innerHTML=`<h2><b>4</b>${K?K.r:''} 경매 결과 · 이행률</h2>
 <div class="nd res" id="r1" data-go="nav:kpi"><div class="t">공급 부족 리스트 · 차종 이행</div><div class="big">${K?pc(K.came,K.kinds):'-'}</div><div class="d">${K?`${K.base} 리스트 ${f(K.kinds)}종 중 ${f(K.came)}종을 초회로 출품`:'집계 전'}</div></div>
-<div class="nd res" id="r2" data-go="nav:kpi"><div class="t">가격 조정 · 희망가 조정 이행</div><div class="big">${K?pc(K.dn,K.pn):'-'}</div><div class="d">${K?`직전 조정 대상 ${f(K.pn)}대 = 내림 ${f(K.dn)} · 그대로 재출품 ${f(K.re-K.dn)} · 재출품 안 함 ${f(K.pn-K.re)}대`:'집계 전'}</div></div>
+<div class="nd res" id="r2" data-go="nav:kpi"><div class="t">가격 조정 · 희망가 조정 이행</div><div class="big">${K?pc(K.dn,K.pn):'-'}</div><div class="d">${K?`직전 조정 대상 ${f(K.pn)}대 = 내림 ${f(K.dn)}${K.ok!=null?`(요청 희망가 이하 ${f(K.ok)})`:''} · 내리지 않고 재출품 ${f(K.re-K.dn)} · 재출품 안 함 ${f(K.pn-K.re)}대`:'집계 전'}</div></div>
 <div class="loop">매주 경매 뒤 1번부터 다시</div>`;
 function line(a,b,col,w){const B=document.getElementById('bd').getBoundingClientRect(),A=document.getElementById(a).getBoundingClientRect(),C=document.getElementById(b).getBoundingClientRect();
  const x1=A.right-B.left,y1=A.top+A.height/2-B.top,x2=C.left-B.left,y2=C.top+Math.min(C.height/2,40)-B.top,m=(x1+x2)/2;
@@ -86,15 +88,22 @@ function draw(){const s=document.getElementById('ln');if(innerWidth<=900){s.inne
  s.innerHTML=line('n_u','v_p','#E07A00',wd(T.p))+line('n_u','v_m','#1B64DA',wd(T.m))+line('n_u','v_c','#7B61FF',wd(T.c))+line('n_u','v_n','#C9D3E0',wd(T.n))
  +line('v_p','o_sa','#E07A00',wd(T.p))+line('v_m','o_op','#1B64DA',wd(T.m))+line('v_c','o_op','#7B61FF',wd(T.c))+line('v_n','o_wt','#C9D3E0',wd(T.n))
  +line('o_sa','r1','#E07A00',8)+line('o_sa','r2','#E07A00',8);post()}
-const TL=['출품영업','FC','법인영업','플랫폼매입','코오롱인증중고차(시너지)','회원운영','경매운영'],DV={'회원운영':'경매운영사업부','경매운영':'경매운영사업부'};
+const TL=['출품영업','FC','법인영업','플랫폼매입','코오롱인증중고차(시너지)','회원운영','경매운영'],ORG=[["대표이사",[["대표이사","대표이사"]]],["경매영업사업부",[["출품영업","출품영업팀"],["FC","FC"],["법인영업","법인영업팀"],["플랫폼매입","플랫폼매입팀"],["코오롱인증중고차(시너지)","코오롱인증중고차(시너지)팀"],["소매판매","소매판매팀"]]],["경매운영사업부",[["경매운영","경매운영팀"],["경매지원","경매지원팀"],["회원운영","회원운영팀"],["공매사업TF","공매사업TF"]]],["전략기획실",[["전략기획","전략기획팀"],["수출사업","수출사업팀"]]],["디지털혁신실",[["차세대개발","차세대개발팀"]]],["경영관리실",[["경영지원","경영지원팀"],["재무회계","재무회계팀"]]]],DV={'회원운영':'경매운영사업부','경매운영':'경매운영사업부'};ORG.forEach(d=>(d[1]||[]).forEach(t=>{DV[t[0]]=t[0]===d[0]?'':d[0]}));   /* 사업부 이름 = 조직표(mt_org.py) */
 /* 이 기기에 저장된 내 팀의 새 요청 · 진행 중 건수(누르면 그 팀 요청 리스트) */
-function mine(R){let t='';try{t=localStorage.getItem('kaa_req_team')||''}catch(e){}const b=document.getElementById('my'),ok=TL.includes(t)||t==='전략기획';b.hidden=!ok;if(!ok)return;const A=R.filter(r=>r.b===t),n=A.filter(r=>r.s===0).length,g=A.filter(r=>r.s===1).length;b.dataset.tm=t;b.className=n?'':'z';b.textContent=`내 팀 ${t} · 새 요청 ${n}건 · 진행 중 ${g}건 ›`}
-function lanes(R){mine(R);const KT=(K&&K.tm)||{};document.getElementById('tl').innerHTML=TL.map(t=>{const A=R.filter(r=>r.b===t),AL=A.filter(r=>r.s!==4),c=[0,0,0,0,0,0];A.forEach(r=>c[r.s]++);const x=KT[t];
- const res=x?`<div class="pr">리스트 차종 <i><s style="width:${x.kinds?x.kc/x.kinds*100:0}%"></s></i><b>${pc(x.kc,x.kinds)}</b></div><div class="e">${f(x.kc)} / ${f(x.kinds)}종 초회 출품</div><div class="pr">희망가 조정 <i><s style="width:${x.pn?x.dn/x.pn*100:0}%"></s></i><b>${x.pn?pc(x.dn,x.pn):'-'}</b></div><div class="e">${x.pn?`조정 대상 ${f(x.pn)}대 중 ${f(x.dn)}대 내림${x.pn>x.re?' · 재출품 안 함 '+f(x.pn-x.re)+'대':''}`:'조정 대상 차량 없음'}</div>`:`<div class="n">${c[2]}<small>건 완료</small></div><div class="e">경매 결과 이행률은 영업 팀만(회원 연결 · 차량 확인은 요청 처리로 봄)</div>`;
- return `<div class="tr${AL.length||x?'':' mt'}"><div class="tn">${t}<small>${DV[t]||'경매영업사업부'}</small></div>
- <div class="sg g1" data-go="nav:req" data-tm="${t}"><div class="h">요청</div><div class="n">${AL.length}<small>건</small></div><div class="e">${AL.length?AL.slice(0,2).map(r=>r.o).join(' · ').slice(0,46):'받은 요청 없음'}</div></div><div class="ar">→</div>
- <div class="sg g2" data-go="nav:req" data-tm="${t}"><div class="h">진행</div><div class="n">${c[1]}<small>건 진행 중</small></div><div class="e">수락 대기 ${c[0]}건 · 완료 ${c[2]}건${c[5]?' · 미완료 '+c[5]+'건':''}${c[4]?' · 취소 · 거절 '+c[4]+'건':''}</div></div><div class="ar">→</div>
- <div class="sg g3" data-go="nav:kpi"><div class="h">결과 · ${K?K.r:''} 경매 이행률</div>${res}</div></div>`}).join('');post()}
+function mine(R){let t='';try{t=localStorage.getItem('kaa_req_team')||''}catch(e){}const b=document.getElementById('my'),ok=!!t.trim();b.hidden=!ok;if(!ok)return;   /* 어느 팀이든 보임 */
+ const A=R.filter(r=>r.b===t),n=A.filter(r=>r.s===0).length,g=A.filter(r=>r.s===1).length;b.dataset.tm=t;b.className=n?'':'z';b.textContent=`내 팀 ${t} · 새 요청 ${n}건 · 진행 중 ${g}건 ›`}
+/* 회원운영 결과 = 기존 회원 활성화 · 신규 회원 이행률(오더 성과 화면과 같은 값) */
+const pr=(l,a,b)=>`<div class="pr">${l} <i><s style="width:${b?Math.min(a/b*100,100):0}%"></s></i><b>${pc(a,b)}</b></div>`;
+function lanes(R){mine(R);const KT=(K&&K.tm)||{},M=K&&K.mem;
+ /* 늘 보이는 7개 팀 + 요청을 받은 그 밖의 팀 */
+ const TT=TL.concat([...new Set(R.map(r=>r.b).filter(b=>b&&!TL.includes(b)&&(!ORG.length||DV[b]!=null)))].slice(0,20));
+ document.getElementById('tl').innerHTML=TT.map(t=>{const A=R.filter(r=>r.b===t),AL=A.filter(r=>r.s!==4),c=[0,0,0,0,0,0];A.forEach(r=>c[r.s]++);const x=KT[t];
+ const res=x?`<div class="pr">리스트 차종 <i><s style="width:${x.kinds?x.kc/x.kinds*100:0}%"></s></i><b>${pc(x.kc,x.kinds)}</b></div><div class="e">${f(x.kc)} / ${f(x.kinds)}종 초회 출품</div><div class="pr">희망가 조정 <i><s style="width:${x.pn?x.dn/x.pn*100:0}%"></s></i><b>${x.pn?pc(x.dn,x.pn):'-'}</b></div><div class="e">${x.pn?`조정 대상 ${f(x.pn)}대 중 ${f(x.dn)}대 내림${x.ok!=null&&x.dn?`(요청 희망가 이하 ${f(x.ok)}대)`:''}${x.pn>x.re?' · 재출품 안 함 '+f(x.pn-x.re)+'대':''}`:'조정 대상 차량 없음'}</div>`:t==='회원운영'&&M?`${pr('기존 회원 활성화',M.back,M.old)}<div class="e">연락 대상 ${f(M.old)}개소 중 ${f(M.back)}개소 다시 낙찰</div>${pr('신규 회원',M.st,M.new)}<div class="e">최근 3개월 등록 ${f(M.new)}개소 중 ${f(M.st)}개소 낙찰 시작</div>`
+ :`<div class="n">${c[2]}<small>건 완료</small></div><div class="e">${t==='경매운영'?'차량 상태 확인은 요청 처리로 봄(경매 결과 이행률은 영업 팀만)':'요청 처리 건수'}</div>`;
+ return `<div class="tr${AL.length||x?'':' mt'}"><div class="tn">${esc(t)}<small>${esc(DV[t]!=null?DV[t]:TL.includes(t)?'경매영업사업부':'')}</small></div>
+ <div class="sg g1" data-go="nav:req" data-tm="${esc(t)}"><div class="h">요청</div><div class="n">${AL.length}<small>건</small></div><div class="e">${AL.length?esc(AL.slice(0,2).map(r=>r.o).join(' · ').slice(0,46)):'받은 요청 없음'}</div></div><div class="ar">→</div>
+ <div class="sg g2" data-go="nav:req" data-tm="${esc(t)}"><div class="h">진행</div><div class="n">${c[1]}<small>건 진행 중</small></div><div class="e">수락 대기 ${c[0]}건 · 완료 ${c[2]}건${c[5]?' · 미완료 '+c[5]+'건':''}${c[4]?' · 취소 · 거절 '+c[4]+'건':''}</div></div><div class="ar">→</div>
+ <div class="sg g3" data-go="nav:kpi"><div class="h">결과 · ${K?K.r:''} 경매${x||t==='회원운영'&&M?' 이행률':' 뒤 처리'}</div>${res}</div></div>`}).join('');post()}
 /* 요청 리스트(mt_req.html build)와 같은 규칙: 시각 순 · 기록 삭제(9) 제외 · 정해진 상태 순서만 */
 const okS=(x,e)=>(({0:[1,4],1:e.by==='전략기획'?[2,5,4,0]:[2,5,0],2:[1],5:[1],4:[0]})[x.s]||[]).includes(+e.s)&&!((x.s===1&&+e.s===0||x.s===2||x.s===5||x.s===4)&&![x.a,x.b,'전략기획'].includes(e.by));
 function fold(ev){const M={};ev.sort((a,b)=>(a.ts||0)-(b.ts||0)||(a.n<b.n?-1:a.n>b.n?1:0));for(const e of ev){if(e.t==='add'){if(!M[e.id])M[e.id]={a:e.by,b:e.b,o:e.o,s:0,ts:e.ts||0}}else if(e.t==='upd'&&M[e.id]&&e.s!=null){if(+e.s===9){if(e.by==='전략기획')delete M[e.id];continue}if(okS(M[e.id],e))M[e.id].s=+e.s}}return Object.values(M).sort((a,b)=>b.ts-a.ts)}
@@ -136,17 +145,19 @@ function txt(e){var ks=[].filter.call(e.children||[],function(x){return !/^(BR|S
  var own=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.nodeValue.trim()});
  if(ks.length>1&&!own){var J=ks.map(txt).filter(function(x){return x});if(J.length)return J.join(' · ')}
  return txt0(e)}
-function txt0(e){var t=(e.innerText!=null&&vis(e)?e.innerText:e.textContent)||'';
+function txt0(e){var t=(e.innerText!=null&&vis(e)?e.innerText:e.textContent)||e.textContent||'';
  t=t.replace(/ /g,' ').replace(/세부\s*›/g,'').replace(/›/g,'').replace(/\s*\n+\s*/g,' · ').replace(/\s{2,}/g,' ').trim();
  return t.replace(/^· | ·$/g,'')}
 var NOC=/(^| )(xlsw|rrc|rrb|k-o)( |$)/;
+/* 2026-12-22 팀 시험: 폰 카드형은 머리글 줄이 통째로 숨고 순위 같은 칸도 숨어 칸 이름과 값이 어긋남 → 머리글이 안 보이면 숨긴 칸까지 모두 담음 */
+var ALLC=0;function use(x){return ALLC||shown(x)}
 function cellsOf(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children);
  /* 2026-12-22 팀 검토: 머리글이 두 줄이면 칸마다 '위 · 아래'로 펼침(열이 어긋나지 않게) */
- if(r.parentElement&&r.parentElement.tagName==='THEAD'&&r.parentElement.rows.length>1){var g=[];[].forEach.call(r.parentElement.rows,function(tr,i){g[i]=g[i]||[];var k=0;[].forEach.call(tr.cells,function(x){if(!shown(x))return;while(g[i][k]!==undefined)k++;for(var a=0;a<(x.rowSpan||1);a++){g[i+a]=g[i+a]||[];for(var b=0;b<(x.colSpan||1);b++)g[i+a][k+b]=x}k+=x.colSpan||1})});
-  var n=g.reduce(function(a,x){return Math.max(a,x.length)},0),o=[];for(var k=0;k<n;k++){var z=g[g.length-1][k];if(!z||NOC.test(z.className||'')||/^상세/.test(txt(z)))continue;var u=[];g.forEach(function(x){if(x[k]&&u.indexOf(x[k])<0)u.push(x[k])});o.push(u.length>1&&/^[①②]|이번 공매|경매|공매/.test(txt(u[0]))?txt(u[0]).replace(/ · .*$/,'')+' '+txt(z):txt(z))}return o}
- return c.filter(function(x){return !NOC.test(x.className||'')&&!/^상세$/.test(txt(x))&&shown(x)}).map(txt)}
+ if(r.parentElement&&r.parentElement.tagName==='THEAD'&&r.parentElement.rows.length>1){var g=[];[].forEach.call(r.parentElement.rows,function(tr,i){g[i]=g[i]||[];var k=0;[].forEach.call(tr.cells,function(x){if(!use(x))return;while(g[i][k]!==undefined)k++;for(var a=0;a<(x.rowSpan||1);a++){g[i+a]=g[i+a]||[];for(var b=0;b<(x.colSpan||1);b++)g[i+a][k+b]=x}k+=x.colSpan||1})});
+  var n=g.reduce(function(a,x){return Math.max(a,x.length)},0),o=[];for(var k=0;k<n;k++){var z=g[g.length-1][k];if(!z||NOC.test(z.className||'')||/^상세/.test(txt(z)))continue;var u=[];g.forEach(function(x){if(x[k]&&u.indexOf(x[k])<0)u.push(x[k])});o.push(u.length>1&&/^[①②]|이번 공매|경매|공매/.test(txt(u[0]))?txt(u[0]).replace(/ · .*$/,'')+' '+txt(z):txt(z))}return o.map(function(h){return h.replace(/^(공매 이력|경매|공매) (?=(경매|공매) )/,'')})}
+ return c.filter(function(x){return !NOC.test(x.className||'')&&!/^상세$/.test(txt(x))&&use(x)}).map(txt)}
 function groups(){var G=[];
- [].forEach.call(document.querySelectorAll('table'),function(t){if(!vis(t)||t.closest('.xlsw')||t.closest('.noxls'))return;/* 2026-12-16: 사양 비교표처럼 목록이 아닌 표는 내려받기 없음 */
+ [].forEach.call(document.querySelectorAll('table'),function(t){if(!vis(t)||t.closest('.xlsw')||t.closest('.noxls')||(t.classList.contains('now')&&t.closest('.gc1')))return;/* 공급 부족 차량 리스트는 위쪽 '30종 엑셀' 하나로 *//* 2026-12-16: 사양 비교표처럼 목록이 아닌 표는 내려받기 없음 */
   var hr=t.tHead&&t.tHead.rows.length?t.tHead.rows[t.tHead.rows.length-1]:(t.rows[0]&&t.rows[0].querySelector('th')?t.rows[0]:null);
   if(!hr)return;var body=[].filter.call(t.rows,function(r){return r!==hr&&!(t.tHead&&t.tHead.contains(r))&&r.style.display!=='none'&&!r.closest('.xlsw')});
   if(body.length<2)return;G.push({at:t,head:hr,rows:function(){return [].filter.call(t.rows,function(r){return r!==hr&&!(t.tHead&&t.tHead.contains(r))&&r.style.display!=='none'})}})});
@@ -175,13 +186,15 @@ function save(i){var G=groups(),g=G[i];if(!g)return;var m=more(g);
    if(c)c.click()},120)}else out(g)}
 /* 2026-12-16 사용자 지시("회원사 이름 옆에 글자가 붙어 엑셀 필터를 못 한다"): 칸 안 꼬리표(.ch · .nt · .tg · .chip)는 따로 열로 나눔 */
 var CHS='.ch,.nt,.tg,.chip';
-function cellsX(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children);c=c.filter(function(x){return !NOC.test(x.className||'')&&shown(x)});
+function cellsX(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children);c=c.filter(function(x){return !NOC.test(x.className||'')&&use(x)});
  return c.map(function(x){var ch=[].filter.call(x.querySelectorAll(CHS),function(y){return shown(y)&&y.textContent.trim()});if(!ch.length)return {t:txt(x),ch:[]};
   var cl=x.cloneNode(true);[].forEach.call(cl.querySelectorAll(CHS),function(y){y.remove()});
   var t=(cl.textContent||'').replace(/ /g,' ').replace(/\s+/g,' ').trim();
   return {t:t,ch:ch.map(function(y){return {k:(y.className||'').trim(),v:y.textContent.replace(/\s+/g,' ').trim()}})}})}
-function out(g){var rows=g.rows(),hd0=g.head?cellsOf(g.head):[],X=rows.map(cellsX);
+function out(g){ALLC=g.head&&!vis(g.head)?1:0;var rows=g.rows(),hd0=g.head?cellsOf(g.head):[],X=rows.map(cellsX);
  var nc=X.reduce(function(a,r){return Math.max(a,r.length)},hd0.length),K=[];for(var c=0;c<nc;c++){var ks=[];X.forEach(function(r){(r[c]?r[c].ch:[]).forEach(function(h){if(ks.indexOf(h.k)<0)ks.push(h.k)})});K.push(ks)}
+ /* 폰 카드형은 칸 안에 칸 이름을 함께 적어 두어 값에서 뗌 */
+ if(ALLC)X.forEach(function(r){r.forEach(function(e,c){var h=hd0[c]||'';if(h&&e.t.indexOf(h+' · ')===0)e.t=e.t.slice(h.length+3);e.t=e.t.replace(/^([-+▼]?[\d,.]+) · (대|종|개소|만원|회|건|%)$/,'$1 $2')})});
  /* 머리글에 단위가 있으면 값 끝 단위를 떼어 엑셀에서 바로 합계 · 정렬 */
  X.forEach(function(r){r.forEach(function(e,c){var m=/\((대|종|개소|곳|만원|회|건|%|만 km)\)/.exec(hd0[c]||'');if(m){var u=e.t.replace(/,/g,'').match(/^([-+▼]?\d+(?:\.\d+)?)\s*(대|종|개소|곳|만원|회|건|%|만 km)?$/);if(u)e.t=u[1].replace('▼','-').replace('+','')}e.t=e.t.replace(/\s*·?\s*(회원 |가격 )?상세$/,'')})});
  var hd=[];for(c=0;c<nc;c++){hd.push(hd0[c]||'');K[c].forEach(function(k,j){hd.push((hd0[c]||'')+' 구분'+(K[c].length>1?' '+(j+1):''))})}

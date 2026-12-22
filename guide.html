@@ -39,17 +39,19 @@ function txt(e){var ks=[].filter.call(e.children||[],function(x){return !/^(BR|S
  var own=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.nodeValue.trim()});
  if(ks.length>1&&!own){var J=ks.map(txt).filter(function(x){return x});if(J.length)return J.join(' · ')}
  return txt0(e)}
-function txt0(e){var t=(e.innerText!=null&&vis(e)?e.innerText:e.textContent)||'';
+function txt0(e){var t=(e.innerText!=null&&vis(e)?e.innerText:e.textContent)||e.textContent||'';
  t=t.replace(/ /g,' ').replace(/세부\s*›/g,'').replace(/›/g,'').replace(/\s*\n+\s*/g,' · ').replace(/\s{2,}/g,' ').trim();
  return t.replace(/^· | ·$/g,'')}
 var NOC=/(^| )(xlsw|rrc|rrb|k-o)( |$)/;
+/* 2026-12-22 팀 시험: 폰 카드형은 머리글 줄이 통째로 숨고 순위 같은 칸도 숨어 칸 이름과 값이 어긋남 → 머리글이 안 보이면 숨긴 칸까지 모두 담음 */
+var ALLC=0;function use(x){return ALLC||shown(x)}
 function cellsOf(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children);
  /* 2026-12-22 팀 검토: 머리글이 두 줄이면 칸마다 '위 · 아래'로 펼침(열이 어긋나지 않게) */
- if(r.parentElement&&r.parentElement.tagName==='THEAD'&&r.parentElement.rows.length>1){var g=[];[].forEach.call(r.parentElement.rows,function(tr,i){g[i]=g[i]||[];var k=0;[].forEach.call(tr.cells,function(x){if(!shown(x))return;while(g[i][k]!==undefined)k++;for(var a=0;a<(x.rowSpan||1);a++){g[i+a]=g[i+a]||[];for(var b=0;b<(x.colSpan||1);b++)g[i+a][k+b]=x}k+=x.colSpan||1})});
-  var n=g.reduce(function(a,x){return Math.max(a,x.length)},0),o=[];for(var k=0;k<n;k++){var z=g[g.length-1][k];if(!z||NOC.test(z.className||'')||/^상세/.test(txt(z)))continue;var u=[];g.forEach(function(x){if(x[k]&&u.indexOf(x[k])<0)u.push(x[k])});o.push(u.length>1&&/^[①②]|이번 공매|경매|공매/.test(txt(u[0]))?txt(u[0]).replace(/ · .*$/,'')+' '+txt(z):txt(z))}return o}
- return c.filter(function(x){return !NOC.test(x.className||'')&&!/^상세$/.test(txt(x))&&shown(x)}).map(txt)}
+ if(r.parentElement&&r.parentElement.tagName==='THEAD'&&r.parentElement.rows.length>1){var g=[];[].forEach.call(r.parentElement.rows,function(tr,i){g[i]=g[i]||[];var k=0;[].forEach.call(tr.cells,function(x){if(!use(x))return;while(g[i][k]!==undefined)k++;for(var a=0;a<(x.rowSpan||1);a++){g[i+a]=g[i+a]||[];for(var b=0;b<(x.colSpan||1);b++)g[i+a][k+b]=x}k+=x.colSpan||1})});
+  var n=g.reduce(function(a,x){return Math.max(a,x.length)},0),o=[];for(var k=0;k<n;k++){var z=g[g.length-1][k];if(!z||NOC.test(z.className||'')||/^상세/.test(txt(z)))continue;var u=[];g.forEach(function(x){if(x[k]&&u.indexOf(x[k])<0)u.push(x[k])});o.push(u.length>1&&/^[①②]|이번 공매|경매|공매/.test(txt(u[0]))?txt(u[0]).replace(/ · .*$/,'')+' '+txt(z):txt(z))}return o.map(function(h){return h.replace(/^(공매 이력|경매|공매) (?=(경매|공매) )/,'')})}
+ return c.filter(function(x){return !NOC.test(x.className||'')&&!/^상세$/.test(txt(x))&&use(x)}).map(txt)}
 function groups(){var G=[];
- [].forEach.call(document.querySelectorAll('table'),function(t){if(!vis(t)||t.closest('.xlsw')||t.closest('.noxls'))return;/* 2026-12-16: 사양 비교표처럼 목록이 아닌 표는 내려받기 없음 */
+ [].forEach.call(document.querySelectorAll('table'),function(t){if(!vis(t)||t.closest('.xlsw')||t.closest('.noxls')||(t.classList.contains('now')&&t.closest('.gc1')))return;/* 공급 부족 차량 리스트는 위쪽 '30종 엑셀' 하나로 *//* 2026-12-16: 사양 비교표처럼 목록이 아닌 표는 내려받기 없음 */
   var hr=t.tHead&&t.tHead.rows.length?t.tHead.rows[t.tHead.rows.length-1]:(t.rows[0]&&t.rows[0].querySelector('th')?t.rows[0]:null);
   if(!hr)return;var body=[].filter.call(t.rows,function(r){return r!==hr&&!(t.tHead&&t.tHead.contains(r))&&r.style.display!=='none'&&!r.closest('.xlsw')});
   if(body.length<2)return;G.push({at:t,head:hr,rows:function(){return [].filter.call(t.rows,function(r){return r!==hr&&!(t.tHead&&t.tHead.contains(r))&&r.style.display!=='none'})}})});
@@ -78,13 +80,15 @@ function save(i){var G=groups(),g=G[i];if(!g)return;var m=more(g);
    if(c)c.click()},120)}else out(g)}
 /* 2026-12-16 사용자 지시("회원사 이름 옆에 글자가 붙어 엑셀 필터를 못 한다"): 칸 안 꼬리표(.ch · .nt · .tg · .chip)는 따로 열로 나눔 */
 var CHS='.ch,.nt,.tg,.chip';
-function cellsX(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children);c=c.filter(function(x){return !NOC.test(x.className||'')&&shown(x)});
+function cellsX(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children);c=c.filter(function(x){return !NOC.test(x.className||'')&&use(x)});
  return c.map(function(x){var ch=[].filter.call(x.querySelectorAll(CHS),function(y){return shown(y)&&y.textContent.trim()});if(!ch.length)return {t:txt(x),ch:[]};
   var cl=x.cloneNode(true);[].forEach.call(cl.querySelectorAll(CHS),function(y){y.remove()});
   var t=(cl.textContent||'').replace(/ /g,' ').replace(/\s+/g,' ').trim();
   return {t:t,ch:ch.map(function(y){return {k:(y.className||'').trim(),v:y.textContent.replace(/\s+/g,' ').trim()}})}})}
-function out(g){var rows=g.rows(),hd0=g.head?cellsOf(g.head):[],X=rows.map(cellsX);
+function out(g){ALLC=g.head&&!vis(g.head)?1:0;var rows=g.rows(),hd0=g.head?cellsOf(g.head):[],X=rows.map(cellsX);
  var nc=X.reduce(function(a,r){return Math.max(a,r.length)},hd0.length),K=[];for(var c=0;c<nc;c++){var ks=[];X.forEach(function(r){(r[c]?r[c].ch:[]).forEach(function(h){if(ks.indexOf(h.k)<0)ks.push(h.k)})});K.push(ks)}
+ /* 폰 카드형은 칸 안에 칸 이름을 함께 적어 두어 값에서 뗌 */
+ if(ALLC)X.forEach(function(r){r.forEach(function(e,c){var h=hd0[c]||'';if(h&&e.t.indexOf(h+' · ')===0)e.t=e.t.slice(h.length+3);e.t=e.t.replace(/^([-+▼]?[\d,.]+) · (대|종|개소|만원|회|건|%)$/,'$1 $2')})});
  /* 머리글에 단위가 있으면 값 끝 단위를 떼어 엑셀에서 바로 합계 · 정렬 */
  X.forEach(function(r){r.forEach(function(e,c){var m=/\((대|종|개소|곳|만원|회|건|%|만 km)\)/.exec(hd0[c]||'');if(m){var u=e.t.replace(/,/g,'').match(/^([-+▼]?\d+(?:\.\d+)?)\s*(대|종|개소|곳|만원|회|건|%|만 km)?$/);if(u)e.t=u[1].replace('▼','-').replace('+','')}e.t=e.t.replace(/\s*·?\s*(회원 |가격 )?상세$/,'')})});
  var hd=[];for(c=0;c<nc;c++){hd.push(hd0[c]||'');K[c].forEach(function(k,j){hd.push((hd0[c]||'')+' 구분'+(K[c].length>1?' '+(j+1):''))})}
