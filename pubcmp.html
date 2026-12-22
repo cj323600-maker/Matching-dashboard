@@ -354,7 +354,7 @@ function restN(b){if(!b||b.matches('[data-lmore]'))return 0;if(b.classList.conta
 function setup(L){var R=L.rows();if(R.length<9)return;var an=L.anchor();if(an.closest('.mfp,#rqd,.rqc,form,#cvp,#pop'))return;var at=an;if(at.previousElementSibling&&at.previousElementSibling.classList.contains('rrall'))at=at.previousElementSibling;
  var bar=document.createElement('div');bar.className='mfb';at.parentNode.insertBefore(bar,at);var k=keyOf(L),m=MEM[k]||(MEM[k]={st:{},q:''});
  if(!m.C)m.C=cols(L);L.M={bar:bar,C:m.C,st:m.st,q:m.q,op:-1,k:k};L.el._mfL=L;LS.push(L);draw(L)}
-function pass(L,r,skip){var M=L.M;for(var j=0;j<M.C.length;j++){if(j===skip)continue;var s=M.st[j];if(s&&!s[cv(L,r,M.C[j][0])])return false}if(M.q){var x=(r.innerText||r.textContent||'').replace(/\s+/g,'').toLowerCase();if(x.indexOf(M.q.replace(/\s+/g,'').toLowerCase())<0)return false}return true}
+function pass(L,r,skip){var M=L.M;for(var j=0;j<M.C.length;j++){if(j===skip)continue;var s=M.st[j];if(s&&!s[cv(L,r,M.C[j][0])])return false}if(M.q){var x=(r.textContent||'').replace(/\s+/g,'').toLowerCase();if(x.indexOf(M.q.replace(/\s+/g,'').toLowerCase())<0)return false}return true}
 function draw(L){var M=L.M,R=L.rows(),n=0;R.forEach(function(r){var ok=pass(L,r,-1);r.classList.toggle('mfx',!ok);if(ok&&!r.classList.contains('ckx'))n++});   /* ckx = 확인 전만 보기로 숨긴 줄 */M.n=R.length;M.f=R[0]||null;MEM[M.k]={st:M.st,q:M.q,C:M.C};
  var h='<b>필터</b>';M.C.forEach(function(c,j){var cnt={},all={};R.forEach(function(r){var v=cv(L,r,c[0]);all[v]=1;if(!r.classList.contains('ckx')&&pass(L,r,j))cnt[v]=(cnt[v]||0)+1});
   var ks=Object.keys(all).sort(function(a,b){if(a===NV)return 1;if(b===NV)return -1;return /연식/.test(c[1])?(b>a?1:-1):((cnt[b]||0)-(cnt[a]||0)||(a>b?1:-1))});c.ks=ks;
@@ -363,7 +363,7 @@ function draw(L){var M=L.M,R=L.rows(),n=0;R.forEach(function(r){var ok=pass(L,r,
    ks.map(function(v){return '<label class="'+(cnt[v]?'':'z')+'"><input type="checkbox" data-v="'+esc(v)+'"'+(!s||s[v]?' checked':'')+'>'+esc(v)+'<i>'+(cnt[v]||0).toLocaleString('ko-KR')+'</i></label>'}).join('')+'</div></div></span>'});
  var mb=moreBtn(L),mr0=restN(mb);
  h+='<input class="mfq'+(M.q?' on':'')+'" type="search" placeholder="이 목록에서 찾기" aria-label="이 목록에서 찾기" value="'+esc(M.q)+'"><button type="button" class="mfc">필터 지우기</button><em>'+n.toLocaleString('ko-KR')+' / '+(R.length+mr0).toLocaleString('ko-KR')+'줄'+(mr0?' · 나머지 '+mr0.toLocaleString('ko-KR')+'줄은 아래 더 보기':'')+'</em>';
- var a=document.activeElement,qf=a&&a.classList&&a.classList.contains('mfq')&&M.bar.contains(a),pos=qf?a.selectionStart:0;M.bar.innerHTML=h;if(qf){var q=M.bar.querySelector('.mfq');q.focus();try{q.setSelectionRange(pos,pos)}catch(e){}}document.dispatchEvent(new Event('mfdrawn'))}
+ var a=document.activeElement,qf=a&&a.classList&&a.classList.contains('mfq')&&M.bar.contains(a),pos=qf?a.selectionStart:0;M.bar.innerHTML=h;if(qf){var q=M.bar.querySelector('.mfq');q.focus();try{q.setSelectionRange(pos,pos)}catch(e){}}var OP=M.bar.querySelector('.mfd.op .mfp');if(OP&&OP.getBoundingClientRect().right>document.documentElement.clientWidth-4){OP.style.left='auto';OP.style.right='0'}/* 폰에서 오른쪽 칸 목록이 화면 밖으로 나가지 않게 */document.dispatchEvent(new Event('mfdrawn'))}
 document.addEventListener('mfredraw',function(){LS.forEach(draw)});   /* 다른 단추가 줄을 숨기면 줄 수 다시 셈 */
 function lOf(el){var b=el.closest('.mfb');if(!b)return null;for(var i=0;i<LS.length;i++)if(LS[i].M.bar===b)return LS[i];return null}
 function act(L){var mb=moreBtn(L);if(mb&&(Object.keys(L.M.st).length||L.M.q)){mb.click()}draw(L)}

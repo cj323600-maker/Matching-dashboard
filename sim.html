@@ -67,7 +67,7 @@ function run(){
   const all=[document.documentElement,...document.querySelectorAll('body, body *')];
   for(const e of all){const s=e[SET];if(s){for(const p of s)e.style.removeProperty(p);e[SET]=null}if(e.__lmc){e.classList.remove(...e.__lmc);e.__lmc=null}}
   const cache=new Map();
-  for(const e of all){const cs=getComputedStyle(e);cache.set(e,{bgc:P(cs.backgroundColor),col:P(cs.color),bc:P(cs.borderTopColor),bw:parseFloat(cs.borderTopWidth)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderBottomWidth)+parseFloat(cs.borderRightWidth),bi:cs.backgroundImage,fill:e instanceof SVGElement?P(cs.fill):null,stroke:e instanceof SVGElement?P(cs.stroke):null,ts:cs.textShadow,sh:cs.boxShadow})}
+  for(const e of all){const cs=getComputedStyle(e);cache.set(e,{bgc:P(cs.backgroundColor),col:P(cs.color),bc:P(cs.borderTopColor),bw:parseFloat(cs.borderTopWidth)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderBottomWidth)+parseFloat(cs.borderRightWidth),bi:cs.backgroundImage,fill:e instanceof SVGElement?P(cs.fill):null,stroke:e instanceof SVGElement?P(cs.stroke):null,ts:cs.textShadow,sh:cs.boxShadow,fs:parseFloat(cs.fontSize),br:parseFloat(cs.borderTopLeftRadius)})}   /* 2026-12-23: 읽기를 앞에 모아 긴 목록에서 멈추지 않게 */
   for(const e of all){const o=cache.get(e),set=[],put=(p,v)=>{if(v){e.style.setProperty(p,v,'important');set.push(p)}};
     if(o.bgc)put('background-color',bg(o.bgc));
     if(o.bi&&o.bi!=='none'&&/gradient/.test(o.bi)&&!/url\(/.test(o.bi)){const cs=[...o.bi.matchAll(/rgba?\([^)]+\)/g)].map(m=>P(m[0]));if(cs.length&&cs.every(c=>{const x=hsl(c);return x.l<.35||c.a<.2}))put('background-image','none')}
@@ -79,25 +79,28 @@ function run(){
     if(o.stroke&&o.stroke.a>0)put('stroke',bd(o.stroke));
     if(o.ts&&o.ts!=='none')put('text-shadow','none');
     if(o.sh&&o.sh!=='none'&&/rgba?\(0, 0, 0/.test(o.sh))put('box-shadow','0 1px 3px rgba(20,25,35,.10)');
-    if((e.tagName==='TH'&&o.bgc&&o.bgc.a>0)||(e.classList&&e.classList.contains('rw')&&e.classList.contains('h'))){if(e.closest('thead')){put('background-color','rgb(38,52,82)');put('color','rgb(255,255,255)');put('border-bottom','2px solid rgb(20,30,52)');if(parseFloat(getComputedStyle(e).fontSize)<13.5)put('font-size','13.5px');put('font-weight','800')}else{put('background-color','rgb(214,219,228)');put('color','rgb(24,28,36)');put('border-bottom','1px solid rgb(164,172,183)')}}   /* 표 머리글: 위 머리글(thead)은 진한 남색 띠 · 흰 굵은 글자(2026-12-09 사용자 지시 "표 머리글 잘 보이게"), 그 밖 머리글 칸은 회색 */
-    else if(o.bgc&&o.bgc.a>.5&&isN(hsl(o.bgc))&&hsl(o.bgc).l>=.11&&hsl(o.bgc).l<.155&&parseFloat(getComputedStyle(e).borderTopLeftRadius)>0){put('box-shadow','0 1px 3px rgba(20,25,35,.12),0 3px 10px rgba(20,25,35,.08)');if(o.bw>0){const bx=hsl(o.bc||{r:0,g:0,b:0});if(isN(bx))put('border-color','rgb(158,166,180)')}else put('outline','1.5px solid rgb(158,166,180)')}   /* 2026-12-08 카드 테두리 진하게 */   /* 카드: 테두리선 · 그림자 */
+    if((e.tagName==='TH'&&o.bgc&&o.bgc.a>0)||(e.classList&&e.classList.contains('rw')&&e.classList.contains('h'))){if(e.closest('thead')){put('background-color','rgb(38,52,82)');put('color','rgb(255,255,255)');put('border-bottom','2px solid rgb(20,30,52)');if(o.fs<13.5)put('font-size','13.5px');put('font-weight','800')}else{put('background-color','rgb(214,219,228)');put('color','rgb(24,28,36)');put('border-bottom','1px solid rgb(164,172,183)')}}   /* 표 머리글: 위 머리글(thead)은 진한 남색 띠 · 흰 굵은 글자(2026-12-09 사용자 지시 "표 머리글 잘 보이게"), 그 밖 머리글 칸은 회색 */
+    else if(o.bgc&&o.bgc.a>.5&&isN(hsl(o.bgc))&&hsl(o.bgc).l>=.11&&hsl(o.bgc).l<.155&&o.br>0){put('box-shadow','0 1px 3px rgba(20,25,35,.12),0 3px 10px rgba(20,25,35,.08)');if(o.bw>0){const bx=hsl(o.bc||{r:0,g:0,b:0});if(isN(bx))put('border-color','rgb(158,166,180)')}else put('outline','1.5px solid rgb(158,166,180)')}   /* 2026-12-08 카드 테두리 진하게 */   /* 카드: 테두리선 · 그림자 */
     if(set.length)e[SET]=set}
 
   /* 마무리: 바꾼 뒤 글자와 실제 바탕의 대비가 4.5 미만이면 흰색 또는 진한 글자 중 대비가 큰 쪽으로 */
   const LU=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)};
   const ebg=el=>{for(let e=el;e&&e.nodeType===1;e=e.parentElement){const c=P(getComputedStyle(e).backgroundColor);if(c&&c.a>.5)return c}return{r:255,g:255,b:255,a:1}};
+  const FX=[],PX=[];   /* 고칠 것을 모았다가 한 번에 씀 */
   for(const e of all){if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const fg=P(getComputedStyle(e).color);if(!fg)continue;const b=ebg(e),lb=LU(b)+.05,lf=LU(fg)+.05;
     if(Math.max(lf,lb)/Math.min(lf,lb)>=4.5)continue;const dark=(lb)/(LU({r:27,g:29,b:34})+.05),white=1.05/lb;const v=white>dark?'rgb(255,255,255)':'rgb(27,29,34)';
-    e.style.setProperty('color',v,'important');(e[SET]=e[SET]||[]).push('color')}
+    FX.push([e,v])}
+  for(const [e,v] of FX){e.style.setProperty('color',v,'important');(e[SET]=e[SET]||[]).push('color')}
 
   /* 덧붙인 글자(::before · ::after)도 대비 4.5 미만이면 진한 글자 또는 흰 글자로 */
   for(const e of all){for(const ps of ['::before','::after']){const cs=getComputedStyle(e,ps);const ct=cs.content;if(!ct||ct==='none'||ct==='normal'||!/[^"' ]/.test(ct.replace(/^["']|["']$/g,'')))continue;
     if(cs.display==='none'||cs.visibility==='hidden')continue;const fg=P(cs.color);if(!fg)continue;const b=ebg(e),lb=LU(b)+.05,lf=LU(fg)+.05;if(Math.max(lf,lb)/Math.min(lf,lb)>=4.5)continue;
-    const white=1.05/lb>lb/(LU({r:27,g:29,b:34})+.05);e.classList.add(white?'lmPw':'lmPd');(e.__lmc=e.__lmc||[]).push(white?'lmPw':'lmPd')}}
+    const white=1.05/lb>lb/(LU({r:27,g:29,b:34})+.05);PX.push([e,white?'lmPw':'lmPd'])}}
+  for(const [e,c] of PX){e.classList.add(c);(e.__lmc=e.__lmc||[]).push(c)}
   document.documentElement.style.setProperty('color-scheme','light','important');document.documentElement.classList.add('lmok');
 }
 let q=0,busy=false;const go=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;busy=true;mo.disconnect();try{run()}catch(e){console.error("lm",e.message)}mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','open','hidden','style']});busy=false})};
-const mo=new MutationObserver(L=>{if(!busy&&L.some(m=>{const t=m.target.nodeType===1?m.target:m.target.parentElement;return!(t&&t.closest&&t.closest('.tsl,.rsl,table.ckt tbody,.ckh'))}))go()});   /* 2026-12-22 사용자 지시(기간 슬라이더 버벅거림): 끄는 동안 바뀌는 손잡이 · 글자는 화면 전체를 다시 칠하지 않음 · 차량 상태 확인 목록(table.ckt · .ckh)은 이미 밝은 색이라 단추를 누를 때 다시 칠하지 않음 */window.__lmRun=()=>{if(q){cancelAnimationFrame(q);q=0}busy=true;mo.disconnect();try{run()}catch(e){console.error('lm',e.message)}mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','open','hidden','style']});busy=false;document.documentElement.classList.add('lmok')};   /* 2026-12-10: 화면이 내용을 바꾼 직후 바로 다시 칠할 때 씀(출품 구조 분석) */
+const mo=new MutationObserver(L=>{if(!busy&&L.some(m=>{const t=m.target.nodeType===1?m.target:m.target.parentElement;return!(t&&(m.type==='attributes'&&t.tagName==='TR'||t.closest&&t.closest('.tsl,.rsl,.mfb,table.ckt tbody,.ckh')))}))go()});   /* 2026-12-22 사용자 지시(기간 슬라이더 버벅거림): 끄는 동안 바뀌는 손잡이 · 글자는 화면 전체를 다시 칠하지 않음 · 차량 상태 확인 목록(table.ckt · .ckh)은 이미 밝은 색이라 단추를 누를 때 다시 칠하지 않음 */window.__lmRun=()=>{if(q){cancelAnimationFrame(q);q=0}busy=true;mo.disconnect();try{run()}catch(e){console.error('lm',e.message)}mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','open','hidden','style']});busy=false;document.documentElement.classList.add('lmok')};   /* 2026-12-10: 화면이 내용을 바꾼 직후 바로 다시 칠할 때 씀(출품 구조 분석) */
 const st=document.createElement('style');st.textContent='*,*::before,*::after{transition:none!important}.lmPd::before,.lmPd::after{color:#1B1D22!important}.lmPw::before,.lmPw::after{color:#fff!important}::-webkit-scrollbar{background:#E1E4E9}::-webkit-scrollbar-thumb{background:#C5CAD3;border-radius:8px}';
 const start=()=>{document.head.appendChild(st);go()};document.head?document.head.appendChild(st):0;
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',()=>setTimeout(start,50)):setTimeout(start,50);
@@ -322,7 +325,7 @@ function restN(b){if(!b||b.matches('[data-lmore]'))return 0;if(b.classList.conta
 function setup(L){var R=L.rows();if(R.length<9)return;var an=L.anchor();if(an.closest('.mfp,#rqd,.rqc,form,#cvp,#pop'))return;var at=an;if(at.previousElementSibling&&at.previousElementSibling.classList.contains('rrall'))at=at.previousElementSibling;
  var bar=document.createElement('div');bar.className='mfb';at.parentNode.insertBefore(bar,at);var k=keyOf(L),m=MEM[k]||(MEM[k]={st:{},q:''});
  if(!m.C)m.C=cols(L);L.M={bar:bar,C:m.C,st:m.st,q:m.q,op:-1,k:k};L.el._mfL=L;LS.push(L);draw(L)}
-function pass(L,r,skip){var M=L.M;for(var j=0;j<M.C.length;j++){if(j===skip)continue;var s=M.st[j];if(s&&!s[cv(L,r,M.C[j][0])])return false}if(M.q){var x=(r.innerText||r.textContent||'').replace(/\s+/g,'').toLowerCase();if(x.indexOf(M.q.replace(/\s+/g,'').toLowerCase())<0)return false}return true}
+function pass(L,r,skip){var M=L.M;for(var j=0;j<M.C.length;j++){if(j===skip)continue;var s=M.st[j];if(s&&!s[cv(L,r,M.C[j][0])])return false}if(M.q){var x=(r.textContent||'').replace(/\s+/g,'').toLowerCase();if(x.indexOf(M.q.replace(/\s+/g,'').toLowerCase())<0)return false}return true}
 function draw(L){var M=L.M,R=L.rows(),n=0;R.forEach(function(r){var ok=pass(L,r,-1);r.classList.toggle('mfx',!ok);if(ok&&!r.classList.contains('ckx'))n++});   /* ckx = 확인 전만 보기로 숨긴 줄 */M.n=R.length;M.f=R[0]||null;MEM[M.k]={st:M.st,q:M.q,C:M.C};
  var h='<b>필터</b>';M.C.forEach(function(c,j){var cnt={},all={};R.forEach(function(r){var v=cv(L,r,c[0]);all[v]=1;if(!r.classList.contains('ckx')&&pass(L,r,j))cnt[v]=(cnt[v]||0)+1});
   var ks=Object.keys(all).sort(function(a,b){if(a===NV)return 1;if(b===NV)return -1;return /연식/.test(c[1])?(b>a?1:-1):((cnt[b]||0)-(cnt[a]||0)||(a>b?1:-1))});c.ks=ks;
@@ -331,7 +334,7 @@ function draw(L){var M=L.M,R=L.rows(),n=0;R.forEach(function(r){var ok=pass(L,r,
    ks.map(function(v){return '<label class="'+(cnt[v]?'':'z')+'"><input type="checkbox" data-v="'+esc(v)+'"'+(!s||s[v]?' checked':'')+'>'+esc(v)+'<i>'+(cnt[v]||0).toLocaleString('ko-KR')+'</i></label>'}).join('')+'</div></div></span>'});
  var mb=moreBtn(L),mr0=restN(mb);
  h+='<input class="mfq'+(M.q?' on':'')+'" type="search" placeholder="이 목록에서 찾기" aria-label="이 목록에서 찾기" value="'+esc(M.q)+'"><button type="button" class="mfc">필터 지우기</button><em>'+n.toLocaleString('ko-KR')+' / '+(R.length+mr0).toLocaleString('ko-KR')+'줄'+(mr0?' · 나머지 '+mr0.toLocaleString('ko-KR')+'줄은 아래 더 보기':'')+'</em>';
- var a=document.activeElement,qf=a&&a.classList&&a.classList.contains('mfq')&&M.bar.contains(a),pos=qf?a.selectionStart:0;M.bar.innerHTML=h;if(qf){var q=M.bar.querySelector('.mfq');q.focus();try{q.setSelectionRange(pos,pos)}catch(e){}}document.dispatchEvent(new Event('mfdrawn'))}
+ var a=document.activeElement,qf=a&&a.classList&&a.classList.contains('mfq')&&M.bar.contains(a),pos=qf?a.selectionStart:0;M.bar.innerHTML=h;if(qf){var q=M.bar.querySelector('.mfq');q.focus();try{q.setSelectionRange(pos,pos)}catch(e){}}var OP=M.bar.querySelector('.mfd.op .mfp');if(OP&&OP.getBoundingClientRect().right>document.documentElement.clientWidth-4){OP.style.left='auto';OP.style.right='0'}/* 폰에서 오른쪽 칸 목록이 화면 밖으로 나가지 않게 */document.dispatchEvent(new Event('mfdrawn'))}
 document.addEventListener('mfredraw',function(){LS.forEach(draw)});   /* 다른 단추가 줄을 숨기면 줄 수 다시 셈 */
 function lOf(el){var b=el.closest('.mfb');if(!b)return null;for(var i=0;i<LS.length;i++)if(LS[i].M.bar===b)return LS[i];return null}
 function act(L){var mb=moreBtn(L);if(mb&&(Object.keys(L.M.st).length||L.M.q)){mb.click()}draw(L)}
