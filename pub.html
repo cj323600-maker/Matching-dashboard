@@ -510,7 +510,7 @@ function stat(bt){shutP();var x=bt._rq,n=String(x[3]||'').split(',').filter(Bool
  if(t+p.offsetHeight>document.body.getBoundingClientRect().bottom+scrollY&&r.top+scrollY-p.offsetHeight-6>0)t=r.top+scrollY-p.offsetHeight-6;p.style.left=(l+scrollX)+'px';p.style.top=t+'px';
  p.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();shutP();if(!b.classList.contains('go')){bt.focus();return}if(parent!==window)parent.postMessage({kaaNav:'req',rtm:x[0]},'*');else location.href='request.html'});p.querySelector('.go').focus({preventScroll:true})}
 document.addEventListener('click',function(e){if(!e.target.closest('#rrp,.rrb'))shutP()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('rrp')){e.stopImmediatePropagation();shutP()}},true);
-function myTeam(){var t='';try{t=localStorage.getItem('kaa_req_team')||''}catch(e){}return TEAMS.indexOf(t)>=0?t:'전략기획'}
+function myTeam(){var t='';try{t=localStorage.getItem('kaa_req_team')||''}catch(e){}return ['대표이사','소매판매','경매지원','공매사업TF','수출사업','차세대개발','경영지원','재무회계'].concat(TEAMS).indexOf(t)>=0?t:'전략기획'}
 function vis(tr){return tr.offsetParent!==null&&getComputedStyle(tr).display!=='none'}
 function bulkUp(){if(mode()!=='pcmp')return;[].forEach.call(document.querySelectorAll('table[data-rr]'),function(tb){var w=tb.closest('.tw,.tbw,.cw')||tb;var b=tb._rrb&&tb._rrb.isConnected?tb._rrb:null;   /* 2026-12-21: 엑셀 단추가 사이에 끼면 다시 만드는 무한 반복이 생겨 표에 단추를 직접 기억 */
  var rows=[].filter.call(tb.querySelectorAll('tbody tr'),function(tr){return tr.querySelector('.rrb')&&vis(tr)});
