@@ -69,7 +69,7 @@ document.getElementById('c3').innerHTML=`<h2><b>3</b>누가 무엇을 · ${D.nxt
 const K=D.kpi;
 document.getElementById('c4').innerHTML=`<h2><b>4</b>${K?K.r:''} 경매 결과 · 이행률</h2>
 <div class="nd res" id="r1" data-go="nav:kpi"><div class="t">공급 부족 리스트 · 차종 이행</div><div class="big">${K?pc(K.came,K.kinds):'-'}</div><div class="d">${K?`${K.base} 리스트 ${f(K.kinds)}종 중 ${f(K.came)}종을 초회로 출품`:'집계 전'}</div></div>
-<div class="nd res" id="r2" data-go="nav:kpi"><div class="t">가격 조정 · 희망가 조정 이행</div><div class="big">${K?pc(K.dn,K.pn):'-'}</div><div class="d">${K?`조정 대상 ${f(K.pn)}대 = 내림 ${f(K.dn)} · 그대로 재출품 ${f(K.re-K.dn)} · 재출품 안 함 ${f(K.pn-K.re)}대`:'집계 전'}</div></div>
+<div class="nd res" id="r2" data-go="nav:kpi"><div class="t">가격 조정 · 희망가 조정 이행</div><div class="big">${K?pc(K.dn,K.pn):'-'}</div><div class="d">${K?`직전 조정 대상 ${f(K.pn)}대 = 내림 ${f(K.dn)} · 그대로 재출품 ${f(K.re-K.dn)} · 재출품 안 함 ${f(K.pn-K.re)}대`:'집계 전'}</div></div>
 <div class="loop">매주 경매 뒤 1번부터 다시</div>`;
 function line(a,b,col,w){const B=document.getElementById('bd').getBoundingClientRect(),A=document.getElementById(a).getBoundingClientRect(),C=document.getElementById(b).getBoundingClientRect();
  const x1=A.right-B.left,y1=A.top+A.height/2-B.top,x2=C.left-B.left,y2=C.top+Math.min(C.height/2,40)-B.top,m=(x1+x2)/2;
