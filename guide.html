@@ -50,14 +50,17 @@ function cellsOf(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.childre
  if(r.parentElement&&r.parentElement.tagName==='THEAD'&&r.parentElement.rows.length>1){var g=[];[].forEach.call(r.parentElement.rows,function(tr,i){g[i]=g[i]||[];var k=0;[].forEach.call(tr.cells,function(x){if(!use(x))return;while(g[i][k]!==undefined)k++;for(var a=0;a<(x.rowSpan||1);a++){g[i+a]=g[i+a]||[];for(var b=0;b<(x.colSpan||1);b++)g[i+a][k+b]=x}k+=x.colSpan||1})});
   var n=g.reduce(function(a,x){return Math.max(a,x.length)},0),o=[];for(var k=0;k<n;k++){var z=g[g.length-1][k];if(!z||NOC.test(z.className||'')||/^상세/.test(txt(z)))continue;var u=[];g.forEach(function(x){if(x[k]&&u.indexOf(x[k])<0)u.push(x[k])});o.push(u.length>1&&/^[①②]|이번 공매|경매|공매/.test(txt(u[0]))?txt(u[0]).replace(/ · .*$/,'')+' '+txt(z):txt(z))}return o.map(function(h){return h.replace(/^(공매 이력|경매|공매) (?=(경매|공매) )/,'')})}
  return c.filter(function(x){return !NOC.test(x.className||'')&&!/^상세$/.test(txt(x))&&use(x)}).map(txt)}
+/* 찾기 · 필터(mfx) · 확인 전만 보기(ckx)로 숨긴 줄은 담지 않음(접힌 줄은 담음) */
+function off(r){return r.classList.contains('mfx')||r.classList.contains('ckx')}
 function groups(){var G=[];
  [].forEach.call(document.querySelectorAll('table'),function(t){if(!vis(t)||t.closest('.xlsw')||t.closest('.noxls')||(t.classList.contains('now')&&t.closest('.gc1')))return;/* 공급 부족 차량 리스트는 위쪽 '30종 엑셀' 하나로 *//* 2026-12-16: 사양 비교표처럼 목록이 아닌 표는 내려받기 없음 */
   var hr=t.tHead&&t.tHead.rows.length?t.tHead.rows[t.tHead.rows.length-1]:(t.rows[0]&&t.rows[0].querySelector('th')?t.rows[0]:null);
   if(!hr)return;var body=[].filter.call(t.rows,function(r){return r!==hr&&!(t.tHead&&t.tHead.contains(r))&&r.style.display!=='none'&&!r.closest('.xlsw')});
-  if(body.length<2)return;G.push({at:t,head:hr,rows:function(){return [].filter.call(t.rows,function(r){return r!==hr&&!(t.tHead&&t.tHead.contains(r))&&r.style.display!=='none'})}})});
+  if(body.length<2)return;G.push({at:t,head:hr,rows:function(){return [].filter.call(t.rows,function(r){return r!==hr&&!(t.tHead&&t.tHead.contains(r))&&r.style.display!=='none'&&!off(r)})}})});
  [].forEach.call(document.querySelectorAll('.rw.h'),function(h){var P=h.parentElement;
   var rs=function(){return [].filter.call(P.children,function(x){return x!==h&&x.classList.contains('rw')&&!x.classList.contains('h')})};
-  var r=rs();if(!r.length||!(vis(h)||vis(r[0])))return;G.push({at:vis(h)?h:r[0],head:h,rows:rs})});
+  var ro=function(){return rs().filter(function(x){return !off(x)})};
+  var r=rs();if(!r.length||!(vis(h)||vis(r[0])))return;G.push({at:vis(h)?h:r[0],head:h,rows:ro})});
  [].forEach.call(document.querySelectorAll('.olw'),function(w){if(!vis(w)||w.closest('.gc1'))return;/* 2026-12-16 사용자 지시: 공급 부족 차량 리스트 등급 카드(스테디셀러 등)는 내려받기 버튼 없음 */var pv=w.previousElementSibling;
   if(pv&&pv.classList.contains('xlsw'))pv=pv.previousElementSibling;
   var h=pv&&(pv.classList.contains('olh')?pv:pv.querySelector&&pv.querySelector('.olh'));
@@ -65,7 +68,7 @@ function groups(){var G=[];
   if(!rs().length)return;G.push({at:h?(pv.classList.contains('olh')?h:pv):w,head:h,rows:rs})});
  G.sort(function(a,b){return a.at.compareDocumentPosition(b.at)&2?1:-1});return G}
 /* 목록 이름 = 가까운 제목 */
-function title(g){var av=g.at.closest&&g.at.closest('.avz');if(av){var as=av.previousElementSibling;if(as&&/(^| )avs( |$)/.test(as.className||''))return txt(as).split(' · ')[0]}var sc=g.at.closest&&g.at.closest('section.gc1');if(sc){var hb=sc.querySelector('header b'),tb=document.querySelector('.tsl b');return '공급 부족 차량 리스트 · '+(hb?txt(hb):'')+(tb?' · '+txt(tb):'')}var e=g.at;for(var k=0;k<8&&e;k++){var p=e.previousElementSibling;
+function title(g){var av=g.at.closest&&g.at.closest('.avz');if(av){var as=av.previousElementSibling;while(as&&!/(^| )avs( |$)/.test(as.className||''))as=as.previousElementSibling;if(as&&/(^| )avs( |$)/.test(as.className||''))return txt(as).split(' · ')[0]}var sc=g.at.closest&&g.at.closest('section.gc1');if(sc){var hb=sc.querySelector('header b'),tb=document.querySelector('.tsl b');return '공급 부족 차량 리스트 · '+(hb?txt(hb):'')+(tb?' · '+txt(tb):'')}var e=g.at;for(var k=0;k<8&&e;k++){var p=e.previousElementSibling;
   while(p){if(/^H[1-4]$/.test(p.tagName)||/(^| )(ttl|hd|sth|cth|pt|tt)( |$)/.test(p.className||'')){var t=txt(p);if(t)return t}
    var q=p.querySelector&&p.querySelector('h1,h2,h3,h4');if(q&&txt(q))return txt(q);p=p.previousElementSibling}
   e=e.parentElement;if(e&&/^H[1-4]$/.test(e.tagName))return txt(e)}
