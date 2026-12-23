@@ -401,10 +401,10 @@ addEventListener('message',function(e){if(e.source===parent&&e.data&&e.data.kaaL
 /* 이 기기에 남아 아직 서버에 못 올린 확인 결과 대수(2026-12-23 2차 시험) */
 function ckW(){try{var h={};JSON.parse(localStorage.getItem('kaa_chk_q')||'[]').forEach(function(e){if(e&&e.n&&e.k)h[e.k]=1});return Object.keys(h).length}catch(e){return 0}}
 addEventListener('storage',function(e){if(e.key==='kaa_chk_q'&&DV)dvDraw()});
-function chkBox(x){var D=SD();if(!D)return '';xt('ops');var c={ok:0,st:0,pr:0},n=0,A=(D.ac||[]).filter(function(r){return r[0]==='c'});A.forEach(function(r){var k=cur(CK[hx('V:'+r[17])],x);if(k){c[k.r]++;n++}});var q=qn(x),w=ckW();
- return '<div class="now">차량 상태 확인 현황 <b>확인 '+n+' / '+A.length+'대</b>'+(n?' · 이상 없음 '+c.ok+' · 상태 문제 '+c.st+' · 가격 문제 '+c.pr+'대':' · 대상 차량 목록에서 차마다 결과를 고르면 여기에 집계')+(w?' · <b>저장 대기 '+w+'대 · 이 기기</b>':'')+(q&&q!==A.length?'<br>요청 때 '+q+'대 · 현재 '+A.length+'대('+esc(D.last)+' 경매까지 자료)':'')+'</div>'}
+function chkBox(x){var D=SD();if(!D)return '';xt('ops');var c={ok:0,st:0,pr:0},n=0,A=(D.ac||[]).filter(function(r){return r[0]==='c'&&!(D.reg&&r[19])});A.forEach(function(r){var k=cur(CK[hx('V:'+r[17])],x);if(k){c[k.r]++;n++}});var q=qn(x),w=ckW();
+ return '<div class="now">차량 상태 확인 현황 <b>확인 '+n+' / '+A.length+'대</b>'+(n?' · 이상 없음 '+c.ok+' · 상태 문제 '+c.st+' · 가격 문제 '+c.pr+'대':' · 대상 차량 목록에서 차마다 결과를 고르면 여기에 집계')+(w?' · <b>저장 대기 '+w+'대 · 이 기기</b>':'')+(q&&q!==A.length?'<br>요청 때 '+q+'대 · 현재 '+A.length+'대('+esc(D.last)+' 경매까지 자료 · 반출 · 출품취소 제외)':'')+'</div>'}
 function clT(nm,x){var c=cur(CL[hx('M:'+nm)],x);return c&&c.s?CLV[c.s]+' · '+hm(c.ts)+(c.by?' · '+esc(c.by):''):''}
-/* 2026-12-23 4차: 안내할 차량이 이미 반출 · 출품취소면 표시(대수에서는 빼지 않음) */
+/* 2026-12-23 4차: 안내할 차량이 이미 반출 · 출품취소면 표시(2026-12-23부터 안내 대상 자료에서 빠짐) */
 var STM=null,STD=null;function stM(v){var D=SD();if(!D||!D.reg)return '';if(STD!==D){STD=D;STM={};(D.ac||[]).forEach(function(r){if(r[19])STM[r[17]]=r[19]})}var s=STM[v];return s?' <em class="stc '+(s==='반출'?'go':'cx')+'">'+(s==='반출'?'반출':esc(D.reg.next)+' 출품취소')+'</em>':''}
 function memDet(x,one){var D=SD();if(!D)return '<div class="dtw">회원사 목록을 불러오는 중</div>';if(!D.mem||!D.mem.length)return '';xt('mem');var MM=one?D.mem.filter(function(m){return m.nm===one}):D.mem;if(one&&!MM.length)return '<div class="now">현재 기존 회원 활성화 리스트에 없는 회원사 · 안내할 차량 0대(요청 때 '+esc(x.q)+')</div>';
  var C={},U={},n=0;D.keys.forEach(function(k){(k.ls||[]).forEach(function(r){(r[5]||[]).forEach(function(i){var c=k.cars[i],o=r[9]&&r[9][i];if(!c)return;if(!U[c[16]]){U[c[16]]=1;n++}(C[r[0]]=C[r[0]]||[]).push([c,(o&&o[1])||r[7]])})})});
@@ -419,7 +419,7 @@ function memDet(x,one){var D=SD();if(!D)return '<div class="dtw">회원사 목�
 /* 2026-12-23 3차: 지난 회차에 남긴 연락 · 확인 기록은 이번 요청 수에 넣지 않음(기한 경매 7일 전 18시부터) */
 function cur(c,x){if(!c)return c;var d=x&&dOf(x.d,x.h&&x.h[0]?x.h[0].ts*1000:Date.now());return d&&c.ts&&(c.ts*1000<+d-6048e5+648e5||c.ts*1000>=+d+648e5)?null:c}/* 그 회차 기간의 기록만: 기한 7일 전 18시 ~ 기한 당일 18시 */
 function recN(x,mx){var D=SD(),n=0;if(!D)return 0;if(isMem(x)&&(/^회원 부족 차량/.test(x.o)||isOne(x)))(D.mem||[]).forEach(function(m){if(isOne(x)&&m.nm!==x.o)return;var c=cur(CL[hx('M:'+m.nm)],x);if(c&&c.s)n++});
- else if(/차량 상태 확인/.test(x.o))(D.ac||[]).forEach(function(r){if(r[0]==='c'&&cur(CK[hx('V:'+r[17])],x))n++});return mx?Math.min(n,mx):n}
+ else if(/차량 상태 확인/.test(x.o))(D.ac||[]).forEach(function(r){if(r[0]==='c'&&!(D.reg&&r[19])&&cur(CK[hx('V:'+r[17])],x))n++});return mx?Math.min(n,mx):n}
 /* 대상 표: 상세 창에서는 펼쳐 두고, 누른 대로 유지 */
 var DO={};function dOp(x){return x.id in DO?DO[x.id]:1}
 (function(){var sc=document.createElement('script');sc.src='stockw/8.js?_='+Math.floor(Date.now()/36e5);sc.onload=function(){draw()};document.head.appendChild(sc)})();
