@@ -305,7 +305,7 @@ function stat(bt){shutP();var x=bt._rq,n=String(x[3]||'').split(',').filter(Bool
  /* 아래가 모자라면 단추 위로, 위도 모자라면 보이는 범위 안으로 */if(t+h>V[1])t=r.top-h-6>=V[0]?r.top-h-6:Math.max(V[0]+6,V[1]-h-6);p.style.left=(l+scrollX)+'px';p.style.top=(t+scrollY)+'px';
  p.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();shutP();if(!b.classList.contains('go')){bt.focus();return}if(parent!==window)parent.postMessage({kaaNav:'req',rtm:x[0]},'*');else location.href='request.html'});p.querySelector('.go').focus({preventScroll:true})}
 document.addEventListener('click',function(e){if(!e.target.closest('#rrp,.rrb'))shutP()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('rrp')){e.stopImmediatePropagation();shutP()}},true);
-function myTeam(){var t='';try{t=localStorage.getItem('kaa_req_team')||''}catch(e){}return ['대표이사','소매판매','경매지원','공매사업TF','수출사업','차세대개발','경영지원','재무회계'].concat(TEAMS).indexOf(t)>=0?t:'전략기획'}
+function myTeam(){var t='';/* 2026-12-24: 내 팀이 없으면 빈 값(바깥 틀의 확인 창이 보내는 팀을 묻게) */try{t=localStorage.getItem('kaa_req_team')||''}catch(e){}return ['대표이사','소매판매','경매지원','공매사업TF','수출사업','차세대개발','경영지원','재무회계'].concat(TEAMS).indexOf(t)>=0?t:''}
 function vis(tr){return tr.offsetParent!==null&&getComputedStyle(tr).display!=='none'}
 /* 전체 요청 단추: 이미 요청 중이거나 이번 경매분을 완료한 줄은 뺀 남은 줄만(2026-12-23 복구). 남은 줄이 없으면 회색 '모두 요청 중 · 요청 리스트 보기 ›' */
 function goReq(b){if(parent!==window)parent.postMessage({kaaNav:'req',rtm:b},'*');else location.href='request.html'}
@@ -358,9 +358,11 @@ html body .mfp label.z{color:#94A3B8}
 html body .mfb input.mfq{font:inherit;font-size:13.5px;color:#0F172A;background:#fff;border:1px solid #CBD5E1;border-radius:9px;padding:7px 12px;min-width:180px}
 html body .mfb input.mfq.on{border-color:#1B64DA;box-shadow:0 0 0 1px #1B64DA inset}
 html body .mfb>button.mfc{appearance:none;font:700 13px "Pretendard Variable",sans-serif;color:#334155;background:#fff;border:1px solid #CBD5E1;border-radius:9px;padding:7px 12px;cursor:pointer}
+html body .mfb>.mfo{display:none}
 html body .mfb em{font-style:normal;font-size:13px;font-weight:700;color:#1B64DA;margin-left:auto}
 html body tr.mfx:not(#z):not(#y),html body .rw.mfx:not(#z):not(#y){display:none!important}
-@media(max-width:760px){html body .mfd{flex:1 1 44%}html body .mfd>button{width:100%;max-width:none}html body .mfb input.mfq{flex:1 1 100%}html body .mfb em{margin-left:0;width:100%}html body .mfp{max-width:80vw}html body .mfd>button,html body .mfb input.mfq,html body .mfb>button.mfc{min-height:42px}}
+@media(max-width:760px){html body .mfd{flex:1 1 44%}html body .mfd>button{width:100%;max-width:none}html body .mfb input.mfq{flex:1 1 100%}html body .mfb em{margin-left:0;width:100%}html body .mfp{max-width:80vw}html body .mfd>button,html body .mfb input.mfq,html body .mfb>button.mfc{min-height:42px}
+/* 2026-12-25 휴대폰: 찾기 칸과 '필터' 단추만 한 줄에 두고, 고르기 칸은 단추를 누르면 펼침(고르는 칸이 없는 목록은 이전 그대로) */html body .mfb:not(.nc){padding:8px}html body .mfb:not(.nc)>b{display:none}html body .mfb:not(.nc)>input.mfq{flex:1 1 0;min-width:0;order:0}html body .mfb:not(.nc)>.mfo{display:block;order:1;flex:none;appearance:none;min-height:42px;padding:7px 12px;border:1px solid #1B64DA;border-radius:9px;background:#fff!important;box-shadow:inset 0 0 0 99px #fff!important;font:800 13.5px "Pretendard Variable",sans-serif;color:#1B64DA!important;-webkit-text-fill-color:#1B64DA!important;cursor:pointer}html body .mfb:not(.nc)>:is(.mfc,em),html body .mfb:not(.nc) .mfd{order:2}html.mfon body .mfb:not(.nc)>input.mfq{flex-basis:calc(100% - 130px)}html:not(.mfon) body .mfb:not(.nc)>.mfs,html:not(.mfon) body .mfb:not(.nc):not(.act)>:is(.mfc,em){display:none!important}}
 </style><script id="mtfilterjs">(function(){
 /* 2026-12-23 복구: 분포 그리드 아래 표(sgt)에도 필터. 차종 · 연식이 한 칸이라 연식만 따로 뽑아 고름 */var SKIP=/(^|\s)(cmt|gd|sg|grd|ygrid|tdm|vt|act|cvtb|nofl|tpt|rst2)(\s|$)/;/* 2026-12-23: 회원사 목록(rst2)은 명부 전체를 세는 자체 고르기 칸이 있어 뺌(200개소씩 만들어 이 필터 대수가 전체와 달랐음) */
 var CAT=/팀|출품처|유종|사고|평가|연식|선루프|색상|권역|국가|지역|판정|차종|구분|상태|결과|회원사|상사|모델/;
@@ -396,7 +398,8 @@ function draw(L){var M=L.M,R=L.rows(),n=0;R.forEach(function(r){var ok=pass(L,r,
    ks.map(function(v){return '<label class="'+(cnt[v]?'':'z')+'"><input type="checkbox" data-v="'+esc(v)+'"'+(has(s,v)?' checked':'')+'>'+esc(v)+'<i>'+(cnt[v]||0).toLocaleString('ko-KR')+'</i></label>'}).join('')+'</div></div></span>'});
  var mb=moreBtn(L),mr0=restN(mb);
  /* 찾기 칸은 한 번만 만들고 그대로 둠(글자를 치는 중에 칸을 새로 만들면 한글 조합이 끊김). 열린 목록은 보던 자리 유지 */
- if(!M.bar.firstChild)M.bar.innerHTML='<b>필터</b><span class="mfs"></span><input class="mfq" type="search" placeholder="이 목록에서 찾기" aria-label="이 목록에서 찾기"><button type="button" class="mfc">필터 지우기</button><em></em>';
+ if(!M.bar.firstChild)M.bar.innerHTML='<b>필터</b><span class="mfs"></span><input class="mfq" type="search" placeholder="이 목록에서 찾기" aria-label="이 목록에서 찾기"><button type="button" class="mfo"></button><button type="button" class="mfc">필터 지우기</button><em></em>';
+ var fn=Object.keys(M.st).length,fo=M.bar.querySelector('.mfo'),ft=(document.querySelector('.aso')?'필터 · 정렬':'필터')+(fn?' '+fn+'개':'');M.bar.classList.toggle('nc',!M.C.length);M.bar.classList.toggle('act',!!(fn||M.q));if(fo.textContent!==ft)fo.textContent=ft;fo.setAttribute('aria-expanded',document.documentElement.classList.contains('mfon'));
  var OL=M.bar.querySelector('.mfd.op .mfl'),top0=OL?OL.scrollTop:0,oj=OL?OL.closest('.mfd').dataset.j:'',q=M.bar.querySelector('.mfq');M.bar.querySelector('.mfs').innerHTML=h;if(q.value!==M.q)q.value=M.q;q.classList.toggle('on',!!M.q);
  var al=L.el&&L.el.closest&&L.el.closest('.ckone')?R.filter(function(r){return !r.classList.contains('ckx')}).length:R.length;/* 2026-12-24 요청 하나로 연 목록은 그 요청의 차만 전체로 셈 */M.bar.querySelector('em').textContent=n.toLocaleString('ko-KR')+' / '+(al+mr0).toLocaleString('ko-KR')+'줄'+(mr0?' · 나머지 '+mr0.toLocaleString('ko-KR')+'줄은 아래 더 보기':'')+(R.length&&!n?' · 조건에 맞는 줄 없음':'');
  OL=M.bar.querySelector('.mfd.op .mfl');if(OL&&OL.closest('.mfd').dataset.j===oj)OL.scrollTop=top0;var OP=M.bar.querySelector('.mfd.op .mfp');if(OP&&OP.getBoundingClientRect().right>document.documentElement.clientWidth-4){OP.style.left='auto';OP.style.right='0'}/* 폰에서 오른쪽 칸 목록이 화면 밖으로 나가지 않게 */document.dispatchEvent(new Event('mfdrawn'))}
@@ -405,6 +408,7 @@ function lOf(el){var b=el.closest('.mfb');if(!b)return null;for(var i=0;i<LS.len
 function act(L){save(L);if(Object.keys(L.M.st).length||L.M.q)L=grow(L,1);draw(L)}
 document.addEventListener('click',function(e){if(BUSY)return;var bar=e.target.closest('.mfb');if(!bar){LS.forEach(function(L){if(L.M.op>=0){L.M.op=-1;draw(L)}});return}
  var L=lOf(bar);if(!L)return;var M=L.M,d=e.target.closest('.mfd');
+ if(e.target.closest('.mfo')){document.documentElement.classList.toggle('mfon');M.op=-1;LS.forEach(draw);return}
  if(e.target.closest('.mfc')){M.st={};M.q='';M.op=-1;draw(L);return}
  if(d&&e.target.closest('.mfd>button')){var j=+d.dataset.j;M.op=M.op===j?-1:j;if(M.op>=0)L=grow(L);draw(L);return}
  var ab=e.target.closest('.mfa button');if(ab&&d){var j2=+d.dataset.j;if(ab.dataset.a==='all')delete M.st[j2];else M.st[j2]={x:0,s:{}};act(L);return}});
