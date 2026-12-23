@@ -351,7 +351,7 @@ function txt(e){var ks=[].filter.call(e.children||[],function(x){return !/^(BR|S
 /* 2026-12-23 접힌 구역의 표는 innerText가 비어 값끼리 붙어 나옴('51대요청 희망가까지') → 줄바꿈 · 줄을 바꾸는 요소마다 직접 나눠 읽음 */
 function flat(e,sk){var o='';[].forEach.call(e.childNodes,function(n){if(n.nodeType===3){o+=n.nodeValue.replace(/\s+/g,' ');return}if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.tagName))return;if(sk&&n.matches(sk))return;if(n.tagName==='BR'||(/(^| )bk( |$)/.test(n.className)&&!n.textContent)){o+='\n';return}var c=getComputedStyle(n);if(c.display==='none'||c.visibility==='hidden')return;var b=!/^(inline|contents)/.test(c.display)||/flex|grid/.test(c.display)&&!/^inline/.test(c.display);o+=b?'\n'+flat(n,sk)+'\n':flat(n,sk)});return o}
 function txt0(e,sk){var t=flat(e,sk);if(!t.trim()&&!sk)t=e.textContent||'';
- t=t.replace(/\u00a0/g,' ').replace(/세부\s*›/g,'').replace(/›/g,'').replace(/\s*\n\s*/g,' · ').replace(/\s{2,}/g,' ').replace(/( · )+/g,' · ').trim();
+ t=t.replace(/\u00a0/g,' ').replace(/세부\s*›/g,'').replace(/(^|\s)차량\s*›/g,'$1').replace(/›/g,'').replace(/\s*\n\s*/g,' · ').replace(/\s{2,}/g,' ').replace(/( · )+/g,' · ').trim();
  return t.replace(/^(· ?)+|( ?·)+$/g,'').trim()}
 var NOC=/(^| )(xlsw|rrc|rrb|k-o)( |$)/;
 /* 2026-12-22 팀 시험: 폰 카드형은 머리글 줄이 통째로 숨고 순위 같은 칸도 숨어 칸 이름과 값이 어긋남 → 머리글이 안 보이면 숨긴 칸까지 모두 담음 */
@@ -378,11 +378,15 @@ function groups(){var G=[];
   var rs=function(){return [].filter.call(w.children,function(x){return x.classList.contains('orw')})};
   if(!rs().length)return;G.push({at:h?(pv.classList.contains('olh')?h:pv):w,head:h,rows:rs})});
  G.sort(function(a,b){return a.at.compareDocumentPosition(b.at)&2?1:-1});return G}
+/* 2026-12-24 창 안의 표: 창 제목(꼬리표 · 작은 글 뺌) + 그 표 바로 위 제목의 첫 마디. 한 창의 표 여러 개가 같은 파일 이름이 되고 꼬리표가 이름에 붙던 것 */
+function hx(e){var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll('small,em,.rgs,.ych,.chip,.mkb,button,select'),function(y){y.remove()});return (c.textContent||'').replace(/\s+/g,' ').trim()}
+function ptl(at){var P=at.closest&&at.closest('.tp,.ypop,#rqd,#pp'),h=P&&P.querySelector('h1,h2,h3');if(!h)return'';var a=hx(h),s=null;if(!a)return'';[].forEach.call(P.querySelectorAll('.yt,h3,h4,h5,summary'),function(x){if(x===h||!(x.compareDocumentPosition(at)&4))return;var d=x.closest('details');if(d&&!d.contains(at))return;s=x});
+ var b=s?hx(s).split(' · ')[0].replace(/\s*보기$/,''):'';return b&&b!==a?a+' · '+b:a}
 /* 목록 이름 = 가까운 제목(제목 안 요약 글 .rgs · small은 뺌) */
-function ttx(e){if(!e.querySelector||!e.querySelector('.rgs'))return txt(e);var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll('.rgs,small'),function(y){y.remove()});return (c.textContent||'').replace(/\s+/g,' ').trim()}
+function ttx(e){if(!e.querySelector||!e.querySelector('.rgs,.ych'))return txt(e);var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll('.rgs,.ych,small'),function(y){y.remove()});return (c.textContent||'').replace(/\s+/g,' ').trim()}
 /* 2026-12-23 ① 표 · 머리글 · 바깥 칸에 적어 둔 이름(data-xt) ② 접이식 안 표는 접이식 안 제목 · 접이식 이름, 없으면 화면 제목(바로 위 다른 구역 제목을 잘못 붙이지 않게) ③ 가까운 앞 제목 */
 function dtl(d){var s=d.querySelector('summary');if(!s)return'';var h=s.querySelector('h1,h2,h3,h4,b'),t=(h?ttx(h):txt(s)).replace(/표로 보기|엑셀(로)? ?내려받기|펼치기|접기/g,'').replace(/^[\s·]+|[\s·]+$/g,'');if(t)return t;var a=document.querySelector('h1')||document.querySelector('h2');if(!a)return'';var c=a.cloneNode(true);[].forEach.call(c.querySelectorAll('small,span,em,button'),function(y){y.remove()});return (c.textContent||'').replace(/\s+/g,' ').trim()||ttx(a)}
-function title(g){var xt=g.at.closest&&g.at.closest('[data-xt]')||g.head&&g.head.closest&&g.head.closest('[data-xt]');if(xt)return xt.getAttribute('data-xt');var av=g.at.closest&&g.at.closest('.avz');if(av){var as=av.previousElementSibling;while(as&&!/(^| )avs( |$)/.test(as.className||''))as=as.previousElementSibling;if(as&&/(^| )avs( |$)/.test(as.className||''))return txt(as).split(' · ')[0]}var sc=g.at.closest&&g.at.closest('section.gc1');if(sc){var hb=sc.querySelector('header b'),tb=document.querySelector('.tsl b');return '공급 부족 차량 리스트 · '+(hb?txt(hb):'')+(tb?' · '+txt(tb):'')}var e=g.at;for(var k=0;k<8&&e;k++){if(e.tagName==='DETAILS'){var dn=dtl(e);if(dn)return dn}var p=e.previousElementSibling;
+function title(g){var xt=g.at.closest&&g.at.closest('[data-xt]')||g.head&&g.head.closest&&g.head.closest('[data-xt]');if(xt)return xt.getAttribute('data-xt');var av=g.at.closest&&g.at.closest('.avz');if(av){var as=av.previousElementSibling;while(as&&!/(^| )avs( |$)/.test(as.className||''))as=as.previousElementSibling;if(as&&/(^| )avs( |$)/.test(as.className||''))return txt(as).split(' · ')[0]}var sc=g.at.closest&&g.at.closest('section.gc1');if(sc){var hb=sc.querySelector('header b'),tb=document.querySelector('.tsl b');return '공급 부족 차량 리스트 · '+(hb?txt(hb):'')+(tb?' · '+txt(tb):'')}var pn=ptl(g.at);if(pn)return pn;var e=g.at;for(var k=0;k<8&&e;k++){if(e.tagName==='DETAILS'){var dn=dtl(e);if(dn)return dn}var p=e.previousElementSibling;
   while(p){if(/^H[1-4]$/.test(p.tagName)||/(^| )(ttl|hd|sth|cth|pt|tt)( |$)/.test(p.className||'')){var t=ttx(p);if(t)return t}
    var q=p.querySelector&&p.querySelector('h1,h2,h3,h4');if(q&&ttx(q))return ttx(q);p=p.previousElementSibling}
   e=e.parentElement;if(e&&/^H[1-4]$/.test(e.tagName))return txt(e)}
@@ -398,26 +402,32 @@ function save(i){var G=groups(),g=G[i];if(!g)return;var m=more(g);
 /* 2026-12-16 사용자 지시("회원사 이름 옆에 글자가 붙어 엑셀 필터를 못 한다"): 칸 안 꼬리표(.ch · .nt · .tg · .chip · 이미 내림 · 출품취소 .stc · 낙찰취소 횟수 .cxn)는 따로 열로 나눔 */
 var CHS='.ch,.nt,.tg,.chip,.stc,.cxn';
 function cellsX(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children);c=c.filter(function(x){return !NOC.test(x.className||'')&&use(x)});
- return c.map(function(x){var ch=[].filter.call(x.querySelectorAll(CHS),function(y){return shown(y)&&y.textContent.trim()});if(!ch.length)return {t:txt(x),ch:[]};
+ /* 2026-12-24 여러 칸을 합친 칸은 빈 칸을 채워 뒤 값이 제 열에 오게 함. 합계 줄의 합친 칸 설명 글은 값이 아니라 뺌 */
+ var sm=c.some(function(x){return /^(합계|전체 합계|총계)/.test((x.textContent||'').trim())}),o=[];
+ c.forEach(function(x){var n=x.colSpan||1,v=one(x);if(n>1&&sm&&!/^(합계|전체|총계|[-+▼]?[\d,.]+)/.test(v.t))v={t:'',ch:[]};o.push(v);for(;n>1;n--)o.push({t:'',ch:[]})});return o;
+ function one(x){var ch=[].filter.call(x.querySelectorAll(CHS),function(y){return shown(y)&&y.textContent.trim()});if(!ch.length)return {t:txt(x),ch:[]};
   var t=txt0(x,CHS);
-  return {t:t,ch:ch.map(function(y){return {k:(y.className||'').trim().replace(/^stc .*/,'stc'),v:y.textContent.replace(/\s+/g,' ').trim()}})}})}
-function out(g){ALLC=g.head&&!vis(g.head)?1:0;var rows=g.rows(),hd0=g.head?cellsOf(g.head):[],X=rows.map(cellsX);
+  return {t:t,ch:ch.map(function(y){return {k:(y.className||'').trim().replace(/^stc .*/,'stc'),v:y.textContent.replace(/\s+/g,' ').trim()}})}}}
+function out(g){ALLC=g.head&&!vis(g.head)?1:0;var rows=g.rows(),hd0=g.head?cellsOf(g.head):[],X=rows.map(cellsX);if(hd0.length)X.forEach(function(r){while(r.length>hd0.length&&!r[r.length-1].t&&!r[r.length-1].ch.length)r.pop()});
  var nc=X.reduce(function(a,r){return Math.max(a,r.length)},hd0.length),K=[];for(var c=0;c<nc;c++){var ks=[];X.forEach(function(r){(r[c]?r[c].ch:[]).forEach(function(h){if(ks.indexOf(h.k)<0)ks.push(h.k)})});K.push(ks)}
  /* 폰 카드형은 칸 안에 칸 이름을 함께 적어 두어 값에서 뗌 */
  if(ALLC)X.forEach(function(r){r.forEach(function(e,c){var h=hd0[c]||'';if(h&&e.t.indexOf(h+' · ')===0)e.t=e.t.slice(h.length+3);e.t=e.t.replace(/^([-+▼]?[\d,.]+) · (대|종|개소|만원|회|건|%)$/,'$1 $2')})});
  /* 머리글에 단위가 있으면 값 끝 단위를 떼어 엑셀에서 바로 합계 · 정렬 */
- X.forEach(function(r){r.forEach(function(e,c){var m=/\((대|종|개소|곳|만원|회|건|%|만 km)\)/.exec(hd0[c]||'');if(m){var u=e.t.replace(/,/g,'').match(/^([-+▼]?\d+(?:\.\d+)?)\s*(대|종|개소|곳|만원|회|건|%|만 km)?$/);if(u)e.t=u[1].replace('▼','-').replace('+','')}e.t=e.t.replace(/(\s*·?\s*(회원 |가격 )?상세)+$/,'')})});
- var hd=[];for(c=0;c<nc;c++){hd.push(hd0[c]||'');K[c].forEach(function(k,j){hd.push((hd0[c]||'')+' 구분'+(K[c].length>1?' '+(j+1):''))})}
+ X.forEach(function(r){r.forEach(function(e,c){var m=/\((대|종|개소|곳|만원|회|건|%|만 km)\)/.exec(hd0[c]||'');if(m){var u=e.t.replace(/,/g,'').match(/^([-+▼]?\d+(?:\.\d+)?)\s*(대|종|개소|곳|만원|회|건|%|만 km)?$/);if(u)e.t=u[1].replace('▼','-').replace('+','')}/* '215 낮음'은 정렬되게 음수로 */if(/차이/.test(hd0[c]||'')){var w=/^([\d,]+) (낮음|높음)$/.exec(e.t);if(w)e.t=(w[2]==='낮음'?'-':'')+w[1].replace(/,/g,'')}e.t=e.t.replace(/(\s*·?\s*(회원 |가격 )?상세)+$/,'')})});
+ var hd=[];for(c=0;c<nc;c++){hd.push((hd0[c]||'').replace(/ · (?=\()/g,''));K[c].forEach(function(k,j){hd.push((hd0[c]||'')+' 구분'+(K[c].length>1?' '+(j+1):''))})}
  var D=X.map(function(r){var o=[];for(var c=0;c<nc;c++){var e=r[c];o.push(e?e.t:'');K[c].forEach(function(k){var h=e?e.ch.filter(function(z){return z.k===k})[0]:null;o.push(h?h.v:'')})}return o});
+ /* 막대 그림만 있어 늘 빈 열은 뺌(2026-12-24) */
+ for(c=hd.length-1;c>=0;c--)if(/막대$/.test(hd[c])&&D.every(function(r){return !r[c]})){hd.splice(c,1);D.forEach(function(r){r.splice(c,1)})}
  /* 2026-12-22: 화면에 없는 덧붙임 칸(머리 줄 data-xh · 줄 data-xx, 탭으로 나눔) */
  var xh=g.head&&g.head.getAttribute('data-xh');if(xh){hd=hd.concat(xh.split('\t'));D.forEach(function(r,i){r.push.apply(r,(rows[i].getAttribute('data-xx')||'').split('\t'))})}
  if(!g.head)hd=[];
  var n=Math.max(hd.length,D.reduce(function(a,r){return Math.max(a,r.length)},0));
  function pad(r){r=r.slice();while(r.length<n)r.push('');return r}
- var nm=title(g),d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+ /* 구간 단추가 있는 화면(공매 회원 연락)은 고른 구간을 이름에 붙임: 이번 공매와 지난 공매 파일이 같은 이름이던 것 */var nm=title(g),sb=g.at.closest('.tp,.ypop,#pp')?null:document.querySelector('.sec[aria-label="공매 구간"] [aria-pressed=true]'),d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+ if(sb&&nm.indexOf(sb.textContent.trim())<0)nm+=' · '+sb.textContent.trim();
  var A=[[nm+' · '+rows.length+'줄 · 내려받은 날 '+ds.slice(0,4)+'.'+ds.slice(4,6)+'.'+ds.slice(6)]].concat(hd.length?[pad(hd)]:[]).concat(D.map(pad));
  var blob=new Blob(['﻿'+csv(A)],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');
- a.href=URL.createObjectURL(blob);a.download=('MATCH-UP_'+nm).replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,'_').slice(0,80)+'_'+ds+'.csv';
+ a.href=URL.createObjectURL(blob);a.download=('MATCH-UP_'+nm).replace(/(\d)\/(?=\d)/g,'$1-').replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,'_').slice(0,80)+'_'+ds+'.csv';
  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 /* 버튼 붙이기 */
 /* 2026-12-23 팝업에서는 단추만 있는 빈 줄을 만들지 않고 바로 위 제목 · 단추 줄(.lb .cs) · 접이식 이름과 같은 줄 오른쪽에 둠(폰은 이전처럼 한 줄). 닫기 단추와 같은 높이면 그만큼 비켜 둠 */
