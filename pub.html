@@ -1,6 +1,88 @@
-<!doctype html><html lang="ko"><head><!--GATE--><script src="https://cj323600-maker.github.io/the-other-dashboard/track/gate.js"></script><!--/GATE--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MATCH-UP 프로젝트 · 공매 회원 매칭</title>
-<script id="pbulk">var BL=[];document.addEventListener('click',function(e){if(!e.target.closest('.rqall'))return;e.stopPropagation();var L=BL;if(!L.length)return;if(document.documentElement.classList.contains('emb')&&parent!==window){parent.postMessage({kaaReqs:L,id:'pub'},'*');return}
- if(!confirm('받는 팀 회원운영 · 줄마다 1건\n모두 '+L.length+'건을 요청 리스트에 올립니다'))return;try{var q=JSON.parse(localStorage.getItem('kaa_req_inbox')||'[]');L.forEach(function(o){q.push(Object.assign({a:'전략기획'},o))});localStorage.setItem('kaa_req_inbox',JSON.stringify(q))}catch(x){}location.href='request.html'},true);</script><script>if(/[?&]e=1/.test(location.search))document.documentElement.classList.add('emb')</script>
+<!doctype html><html lang="ko"><head><!--GATE--><script src="https://cj323600-maker.github.io/the-other-dashboard/track/gate.js"></script><!--/GATE--><meta charset="utf-8"><!--KD--><script id="kaakd">/* 화면 안 확인 창(2026-12-23 사용자 지시 "팝업 디자인을 이딴 식으로 만들지 마"): 브라우저 기본 알림창 대신 씀. tools/mt_dialog.py가 넣음.
+   kaaKD.ask(글) → true/false · kaaKD.input(글, 처음 값) → 글 또는 null · kaaKD.say(글). 창은 같은 주소의 가장 바깥 화면에 그림(안쪽 화면은 세로로 길어 창이 화면 밖에 생기므로).
+   점검: window.__kdTest = function({type, message, def}){return 답} 이 있으면 창을 그리지 않고 그 답을 씀 */
+(function(){'use strict';if(window.kaaKD)return;var W=window,D=document,Q=[],cur=null,RET=null,T0=0,SH=null,EL=null,CSSL=null,HIS=null,BUSY={},PH=[];
+function host(){var h=W;try{while(h.parent!==h&&h.parent.kaaKD)h=h.parent}catch(e){}return h}
+function hook(){try{if(typeof W.__kdTest==='function')return W.__kdTest;var h=host();if(typeof h.__kdTest==='function')return h.__kdTest}catch(e){}return null}
+function call(type,m,def){var o={type:type,message:String(m==null?'':m),def:def==null?'':String(def)},t=hook();
+ if(t)return Promise.resolve(t(o)).then(function(v){return type==='confirm'?!!v:type==='prompt'?(v==null||v===false?null:String(v)):undefined});
+ return new Promise(function(r){host().kaaKD._open(o,W,r)})}
+/* 글 → 제목 · 단추 이름 · 항목 줄 · 팀별 표 · 문장 */
+var RULE=[
+[/요청 보내기를 막아/,'전체 요청 보내기 잠금'],[/^이미 모두 요청 중/,'모두 요청 중'],[/요청 리스트에 올립니다/,'요청 보내기','요청 보내기'],
+[/완료한 .*(다시 보낼까요|다시 보냅니다)|이미 완료한 요청/,'완료한 요청 다시 보내기','다시 보내기'],[/한 번 더 올릴까요|한 번 더 올립니다/,'이미 보낸 요청','한 번 더 보내기'],
+[/닫으면 사라집니다/,'저장하지 않은 내용','닫기','계속 작성'],[/모두 수락합니다/,'모두 수락','모두 수락'],[/이 기록을 지웁니다/,'기록 삭제','기록 삭제','취소',1],
+[/^묶음 .*모두 취소|^요청 취소 사유/,'요청 취소 사유','저장','닫기'],[/^거절.*사유/,'거절 사유','저장'],[/^미완료.*사유/,'미완료 사유','저장'],[/사유/,'사유 입력','저장'],
+[/다시 요청합니다/,'다시 요청','다시 요청'],[/^기록된 수/,'기록된 수와 다른 결과 수','그대로 저장'],[/누적 수를 .*고칩니다/,'누적 수 고치기','고치기'],
+[/결과로 바꾸려면/,'기록된 결과 바꾸기','결과 바꾸기','그대로 두기'],[/확인 전으로 되돌리려면/,'확인 전으로 되돌리기','되돌리기'],
+[/목록을 삭제/,'저장 목록 삭제','목록 삭제','취소',1],[/체크를 모두 해제/,'체크 모두 해제','모두 해제'],[/모두 유찰로 기록/,'모두 유찰로 기록','유찰로 기록'],
+[/올리지 못했습니다/,'올리지 못한 요청'],[/다른 PC에서 기록이 추가됨/,'다른 PC에서 추가된 기록'],[/만 수정할 수 있습니다/,'수정 권한 안내'],[/이미 진행 중|이미 요청 중/,'이미 요청 중'],[/내 팀을 먼저/,'내 팀 선택'],
+[/(적어|골라|맞춘|확인해|바꿔) ?(뒤|주세요)|보다 많습니다|보다 낮지|적어 주세요/,'입력 내용 확인']];
+function decl(s){return s.replace(/할까요\??/g,'합니다').replace(/낼까요\??/g,'냅니다').replace(/릴까요\??/g,'립니다').replace(/울까요\??/g,'웁니다').replace(/볼까요\??/g,'봅니다').replace(/까요\?$/,'까요').replace(/\.$/,'')}
+function fmt(type,msg){var L=msg.replace(/\r/g,'').split('\n').map(function(s){return s.trim()}).filter(Boolean),o={t:type==='confirm'?'내용 확인':type==='prompt'?'내용 입력':'안내',ok:type==='prompt'?'저장':'확인',no:'취소',red:0,rows:[],tab:[],p:[],lab:'',req:0},i,m;
+ for(i=0;i<RULE.length;i++)if(RULE[i][0].test(msg)){o.t=RULE[i][1];if(type!=='alert'){o.ok=RULE[i][2]||o.ok;o.no=RULE[i][3]||o.no;o.red=RULE[i][4]||0}break}
+ var row=function(a,b){if(b)o.rows.push([a,b])},say=function(s,b){s=decl(s);if(s)o.p.push([s,b||0])},who=function(b){row('받는 팀',b[0]);if(b[1])row(b[3]||'요청',b[1]);if(b[2])row('기한',b[2])};
+ if(type==='prompt'){o.req=/꼭 적기/.test(msg);o.lab=/사유/.test(msg)?'사유':o.t;if((m=/^묶음 ([\d,]+건) 모두 취소/.exec(msg)))say('묶음 '+m[1]+'을 모두 취소합니다',1);else if(o.t==='내용 입력')L.forEach(function(s){say(s)});return o}
+ L.forEach(function(s,n){var g=s.split(' · ');
+  if((m=/^(이번 경매분을 이미 완료한 요청입니다)\((.+)\)$/.exec(s))){var d=/ · 기한 ([^·]+)$/.exec(m[2]),x=(d?m[2].slice(0,d.index):m[2]).split(' · ');who([x[0],x.slice(1).join(' · '),d&&d[1]]);say(m[1]);return}
+  if((m=/^(?:같은 요청이 이미 있습니다|이 차량은 이미 '(.+)' 요청에 들어 있습니다)\(([^·]+) · ([^·]+?)(?: · 기한 ([^·]+))?\)$/.exec(s))){if(m[1])row('들어 있는 요청',m[1]);who([m[2].trim(),m[3].trim(),m[4],'진행 상태']);say(m[1]?'이 차량은 이미 다른 요청에 들어 있습니다':'같은 요청이 이미 있습니다');return}
+  if((m=/^방금 (.+?) '(.+)' 기록됨$/.exec(s))){row('방금 기록된 결과',m[2]+'('+m[1]+')');return}
+  if((m=/^지금 고른 '(.+)' 결과로 바꾸려면/.exec(s))){row('지금 고른 결과',m[1]);say('지금 고른 결과로 바꿉니다',1);return}
+  if((m=/^'(.+)' 기록을 지우고 확인 전으로 되돌리려면/.exec(s))){row('지울 기록',m[1]);say('기록을 지우고 확인 전으로 되돌립니다',1);return}
+  if((m=/^기록된 수 (.+?) · 적은 수 (.+?)(?:가|이) 다릅니다/.exec(s))){row('기록된 수',m[1]);row('적은 수',m[2]);say('두 수가 다릅니다');say('적은 수로 저장합니다',1);return}
+  if((m=/^지금까지 적은 누적 수를 (.+?)에서 (.+?)로 고칩니다$/.exec(s))){row('지금까지 적은 누적 수',m[1]);row('고친 누적 수',m[2]);say('누적 수를 고쳐 저장합니다',1);return}
+  if(n===0&&L.length>1&&/^(기록된 결과 바꾸기|확인 전으로 되돌리기)$/.test(o.t)){row('대상',s);return}
+  if(/^(보내는 팀 |받는 팀 |기한 \d)/.test(g[0])){g.forEach(function(x){if((m=/^(보내는 팀|받는 팀|기한) +(.+)$/.exec(x)))row(m[1],m[2]);else if(/^줄마다/.test(x))row('올리는 단위',x);else if(o.rows.length)o.rows[o.rows.length-1][1]+=' · '+x});return}
+  if(o.t==='요청 보내기'&&g.every(function(x){return /^\S.* [\d,]+(종|대|개소|건|명)$/.test(x)})){g.forEach(function(x){m=/^(.*) ([\d,]+(?:종|대|개소|건|명))$/.exec(x);o.tab.push([m[1],m[2]])});return}
+  var q=/까요\??/.test(s);s=s==='다시 보낼까요'?'같은 요청을 다시 보낼까요':s.replace(/^그래도 /,'같은 요청을 ');s.replace(/([다요됨]\??)( · |\. |(?<=\?) )/g,'$1\n').split('\n').forEach(function(x){say(x,/요청 리스트에 올립니다/.test(x)||(q&&/까요/.test(x)&&o.t!=='요청 보내기')||(type==='alert'&&!o.p.length))})});
+ o.rows=o.rows.filter(function(r){return r[0]!=='기한'}).concat(o.rows.filter(function(r){return r[0]==='기한'}));
+ if(type==='confirm'&&o.p.length&&!o.p.some(function(x){return x[1]}))o.p[o.p.length-1][1]=1;return o}
+var CSS=":host{all:initial}*{box-sizing:border-box;margin:0}.o{position:fixed;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.46);cursor:default;font:500 15px/1.55 'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;color:#191F28;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;text-align:left;-webkit-text-size-adjust:100%}.o.on{display:flex}.c{display:flex;flex-direction:column;width:min(560px,100%);max-height:100%;background:#fff;border:1px solid #D3D9E3;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.3);overflow:hidden;outline:0}h2{padding:20px 22px 0;font-size:19px;line-height:1.35;font-weight:800;color:#191F28}.b{overflow:auto;overscroll-behavior:contain;padding:14px 22px 2px;display:grid;gap:12px}dl{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid #D3D9E3;border-radius:12px;overflow:hidden}dt,dd{padding:9px 14px;border-top:1px solid #E3E8F0}dt{background:#F4F6FA;color:#4A5568;font-weight:600;font-size:14px}dd{font-weight:700;border-left:1px solid #E3E8F0}dt:first-of-type,dd:first-of-type{border-top:0}table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #D3D9E3;border-radius:12px;overflow:hidden}th{background:#263452;color:#fff;font-size:13.5px;font-weight:700;padding:8px 14px;text-align:left}td{padding:8px 14px;border-top:1px solid #E3E8F0;font-weight:600}th+th,td+td{text-align:right;border-left:1px solid #E3E8F0;width:42%}td+td{font-weight:800}.p{display:grid;gap:4px}p{color:#3D4958;font-size:14.5px}p.s{font-size:15.5px;font-weight:800;color:#191F28}label{display:block;font-size:14px;font-weight:700;color:#3D4958;margin-bottom:6px}textarea{display:block;width:100%;min-height:92px;padding:11px 13px;border:1px solid #AEB8C6;border-radius:10px;background:#fff;color:#191F28;font:500 16px/1.5 'Pretendard Variable',Pretendard,sans-serif;resize:none;outline:0}textarea:focus{border-color:#1B64DA;box-shadow:0 0 0 3px rgba(27,100,218,.16)}.e{display:none;margin-top:6px;color:#C62828;font-weight:700;font-size:14px}.er .e{display:block}.er textarea{border-color:#C62828}.f{display:flex;justify-content:flex-end;gap:8px;padding:16px 22px 20px}button{min-height:44px;min-width:88px;padding:0 20px;border-radius:10px;border:1px solid #AEB8C6;background:#fff;color:#191F28;font:700 15px/1.2 'Pretendard Variable',Pretendard,sans-serif;cursor:pointer}button:hover{background:#F1F4F9}button.y{background:#1B64DA;border-color:#1B64DA;color:#fff}button.y:hover{background:#1553B8}button.y.r{background:#C62828;border-color:#C62828}button.y.r:hover{background:#A81F1F}button:focus-visible{outline:3px solid rgba(27,100,218,.4);outline-offset:2px}@media(max-width:760px){.o{align-items:flex-end;padding:24px 0 0}.c{width:100%;border-radius:18px 18px 0 0;border-width:1px 0 0}h2{padding:20px 18px 0}.b{padding:12px 18px 2px}.f{padding:14px 18px calc(16px + env(safe-area-inset-bottom))}.f button{flex:1;min-height:48px;padding:0 10px}}@media(max-height:560px){.b{gap:8px}dt,dd,td,th{padding-top:6px;padding-bottom:6px}.f{padding-top:10px;padding-bottom:14px}}";
+function mount(){if(!SH){EL=D.createElement('div');EL.id='kaakdh';EL.style.cssText='position:fixed;left:0;top:0;width:0;height:0;z-index:2147483000';SH=EL.attachShadow({mode:'open'});SH.innerHTML='<style>'+CSS+'</style><div class="o"></div>'}if(!EL.isConnected)D.body.appendChild(EL);return SH.lastChild}
+function mk(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function draw(){var O=mount(),f=fmt(cur.type,cur.message),c=mk('div','c'),h=mk('h2','',f.t),b=mk('div','b'),k=mk('div','f'),d,t;h.id='kdh';b.id='kdb';c.setAttribute('role',cur.type==='alert'?'alertdialog':'dialog');c.setAttribute('aria-modal','true');c.setAttribute('aria-labelledby','kdh');c.setAttribute('aria-describedby','kdb');c.tabIndex=-1;
+ if(f.rows.length){d=mk('dl');f.rows.forEach(function(r){d.appendChild(mk('dt','',r[0]));d.appendChild(mk('dd','',r[1]))});b.appendChild(d)}
+ if(f.tab.length){t=mk('table');var hr=t.createTHead().insertRow(),tb=t.createTBody();['받는 팀','요청 대상'].forEach(function(x){hr.appendChild(mk('th','',x))});f.tab.forEach(function(r){var w=tb.insertRow();w.appendChild(mk('td','',r[0]));w.appendChild(mk('td','',r[1]))});b.appendChild(t)}
+ if(f.p.length){d=mk('div','p');f.p.forEach(function(x){d.appendChild(mk('p',x[1]?'s':'',x[0]))});b.appendChild(d)}
+ cur.ta=null;if(cur.type==='prompt'){d=mk('div');var l=mk('label','',f.lab+(f.req?'(필수)':'')),a=mk('textarea');a.id='kdt';l.htmlFor='kdt';a.rows=3;a.maxLength=200;a.value=cur.def;a.placeholder='200자까지';d.appendChild(l);d.appendChild(a);d.appendChild(mk('div','e',f.lab+(f.lab==='사유'?'를':'을')+' 적어 주세요'));b.appendChild(d);cur.ta=a;cur.req=f.req}
+ if(cur.type!=='alert'){cur.no=mk('button','n',f.no);cur.no.type='button';k.appendChild(cur.no)}cur.ok=mk('button','y'+(f.red?' r':''),f.ok);cur.ok.type='button';k.appendChild(cur.ok);
+ c.appendChild(h);if(b.childNodes.length)c.appendChild(b);c.appendChild(k);O.textContent='';O.appendChild(c);O.classList.add('on');vv();T0=performance.now();lock(1);
+ try{HIS={s:W.history.state,u:W.location.href}}catch(e){HIS=null}
+ var me=cur;setTimeout(function(){if(cur!==me)return;if(!RET)RET=act(me.win);foc()},0)}
+function act(w){try{var a=w.document.activeElement;return a&&a!==w.document.body&&a!==EL?a:null}catch(e){return null}}
+function foc(){if(!cur)return;try{W.focus()}catch(e){}(cur.ta||cur.ok).focus({preventScroll:true})}
+/* 뒤 화면 스크롤 막음(요소를 건드리지 않아 밝은 화면 변환이 다시 돌지 않음) */
+function lock(v){try{if(!CSSL)CSSL=new CSSStyleSheet();var A=[].slice.call(D.adoptedStyleSheets).filter(function(x){return x!==CSSL});if(v){CSSL.replaceSync('html{overflow:hidden!important'+(D.adoptedStyleSheets.length>A.length||W.innerWidth>D.documentElement.clientWidth?';scrollbar-gutter:stable!important':'')+'}');A.push(CSSL)}D.adoptedStyleSheets=A}catch(e){}}
+function vv(){var v=W.visualViewport,O=SH&&SH.lastChild;if(!O||!v)return;var kb=v.height<W.innerHeight-80;O.style.height=kb?v.height+'px':'';O.style.top=kb?v.offsetTop+'px':''}
+function end(v){var c=cur;if(!c)return;cur=null;if(c.res)c.res(v);if(!cur&&Q.length){cur=Q.shift();draw()}
+ setTimeout(function(){if(cur)return;var O=SH.lastChild,mine=D.activeElement===EL||D.activeElement===D.body;O.classList.remove('on');O.textContent='';lock(0);var r=RET;RET=null;if(mine&&r&&r.isConnected&&!r.disabled)try{r.ownerDocument.defaultView.focus();r.focus({preventScroll:true})}catch(e){}},0)}
+function yes(){if(cur.type==='prompt'){var v=cur.ta.value.replace(/\s*\n\s*/g,' ');if(cur.req&&!v.trim()){cur.ta.parentNode.classList.add('er');cur.ta.focus();return}return end(v)}end(cur.type==='confirm'?true:undefined)}
+function no(){end(cur.type==='confirm'?false:cur.type==='prompt'?null:undefined)}
+function key(e){var k=e.key,n=SH.activeElement,B=[cur.ta,cur.no,cur.ok].filter(Boolean);e.stopImmediatePropagation();if(e.isComposing||e.keyCode===229||e.type!=='keydown')return;
+ if(k==='Escape'){e.preventDefault();if(!e.repeat)no();return}
+ if(k==='Enter'){if(n===cur.ta&&n&&!(e.ctrlKey||e.metaKey))return;e.preventDefault();if(e.repeat||performance.now()-T0<300)return;if(n===cur.no&&n)no();else yes();return}
+ if(k==='Tab'){e.preventDefault();var i=B.indexOf(n);B[(i+(e.shiftKey?-1:1)+B.length)%B.length].focus();return}
+ if(e.ctrlKey||e.metaKey||e.altKey||n===cur.ta&&n)return;var b=SH.querySelector('.b'),d={ArrowDown:44,ArrowUp:-44,PageDown:260,PageUp:-260}[k];if(d){e.preventDefault();if(b)b.scrollTop+=d}else if(k==='Home'||k==='End'||(k===' '&&!n))e.preventDefault()}
+function inKD(e){return EL&&e.composedPath().indexOf(EL)>=0}
+['keydown','keyup','keypress'].forEach(function(t){W.addEventListener(t,function(e){var h=host().kaaKD;if(h._on()&&(e.isTrusted||h===W.kaaKD&&inKD(e))){if(h!==W.kaaKD&&t==='keydown')h._foc();h._key(e)}},true)});
+['click','dblclick','mousedown','mouseup','pointerdown','pointerup','touchstart','touchend','contextmenu','input'].forEach(function(t){W.addEventListener(t,function(e){if(!cur||!inKD(e))return;e.stopImmediatePropagation();var x=e.composedPath()[0];if(t==='input'){if(cur.ta&&cur.ta.value.trim())cur.ta.parentNode.classList.remove('er');return}
+ if(t==='mousedown'&&x!==cur.ta&&!(x.closest&&x.closest('button')))e.preventDefault();
+ if(t!=='click'||performance.now()-T0<300)return;/* 두 번 누르기의 두 번째 클릭이 바로 실행되지 않게 */var b=x.closest&&x.closest('button');if(b===cur.ok)yes();else if(b&&b===cur.no)no()},true)});
+W.addEventListener('focusin',function(e){var h=host().kaaKD;if(!h._on()||(h===W.kaaKD&&e.target===EL))return;if(e.target.tagName==='IFRAME')return;h._ret(e.target)},true);
+['wheel','touchmove'].forEach(function(t){W.addEventListener(t,function(e){if(!cur)return;var b=SH.querySelector('.b'),p=e.composedPath();if(!(b&&p.indexOf(b)>=0&&b.scrollHeight>b.clientHeight)&&p.indexOf(cur.ta)<0)e.preventDefault()},{capture:true,passive:false})});
+/* 뒤로 가기 = 확인 창만 닫음(취소). 화면이 스스로 되돌린 기록(여는 순간)은 그대로 흘려보냄 */
+W.addEventListener('popstate',function(e){if(!cur)return;if(performance.now()-T0<250){try{HIS={s:W.history.state,u:W.location.href}}catch(x){}return}e.stopImmediatePropagation();var h=HIS;no();if(h)try{W.history.pushState(h.s,'',h.u)}catch(x){}},true);
+if(W.visualViewport)W.visualViewport.addEventListener('resize',vv);
+W.kaaKD={ask:function(m){return call('confirm',m)},input:function(m,d){return call('prompt',m,d)},say:function(m){return call('alert',m)},
+ busy:function(k){if(BUSY[k])return true;BUSY[k]=1;return false},free:function(k){BUSY[k]=0},fmt:fmt,
+ _on:function(){return !!cur},_key:key,_foc:foc,_ret:function(t){RET=t;setTimeout(foc,0)},
+ _open:function(o,w,r){if(o.type==='alert'&&[cur].concat(Q).some(function(x){return x&&x.type==='alert'&&x.message===o.message}))return r();o.win=w;o.res=r;
+  if(w!==W&&PH.indexOf(w)<0){PH.push(w);try{w.addEventListener('pagehide',function(){PH=PH.filter(function(x){return x!==w});Q=Q.filter(function(x){return x.win!==w});if(cur&&cur.win===w){cur.res=null;end()}})}catch(e){}}
+  if(cur)Q.push(o);else{cur=o;draw()}}};
+/* 가장 바깥 화면은 미리 자리를 붙여 둠(열 때 화면이 바뀌지 않게) */
+function pre(){if(host()===W)mount()}if(D.body)pre();else D.addEventListener('DOMContentLoaded',pre)})();</script><!--/KD--><meta name="viewport" content="width=device-width,initial-scale=1"><title>MATCH-UP 프로젝트 · 공매 회원 매칭</title>
+<script id="pbulk">var BL=[];document.addEventListener('click',async function(e){if(!e.target.closest('.rqall'))return;e.stopPropagation();var L=BL;if(!L.length)return;if(document.documentElement.classList.contains('emb')&&parent!==window){parent.postMessage({kaaReqs:L,id:'pub'},'*');return}
+ if(!(await kaaKD.ask('받는 팀 회원운영 · 줄마다 1건\n모두 '+L.length+'건을 요청 리스트에 올립니다')))return;try{var q=JSON.parse(localStorage.getItem('kaa_req_inbox')||'[]');L.forEach(function(o){q.push(Object.assign({a:'전략기획'},o))});localStorage.setItem('kaa_req_inbox',JSON.stringify(q))}catch(x){}location.href='request.html'},true);</script><script>if(/[?&]e=1/.test(location.search))document.documentElement.classList.add('emb')</script>
 <style>
 :root{--bg:#17171C;--card:#202027;--line:#2C2C35;--tx:#F2F3F5;--mut:#C3C7D0;--b1:#1B64DA;--or:#F5A93C;--rd:#FF6B60}
 *{box-sizing:border-box}body{margin:0;background:#0F0F13;color:var(--tx);font-family:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
@@ -533,11 +615,11 @@ function bulkUp(){if(mode()!=='pcmp')return;[].forEach.call(document.querySelect
  if(!b){b=document.createElement('button');b.type='button';b.className='rrall';b._tb=tb;tb._rrb=b;w.parentNode.insertBefore(b,w)}
  var nt='보이는 '+rows.length.toLocaleString('ko-KR')+'줄 전체 요청 보내기(줄마다 1건) · 받는 팀 '+ACT.pcmp[1];if(b.hidden===!rows.length&&b.textContent===nt)return;
  b.hidden=!rows.length;b.textContent='보이는 '+rows.length.toLocaleString('ko-KR')+'줄 전체 요청 보내기(줄마다 1건) · 받는 팀 '+ACT.pcmp[1]})}
-function bulkSend(b){var tb=b._tb;if(!tb){var w=b.nextElementSibling;tb=w&&(w.tagName==='TABLE'?w:w.querySelector&&w.querySelector('table[data-rr]'))}if(!tb)return;var md=mode();
+async function bulkSend(b){var tb=b._tb;if(!tb){var w=b.nextElementSibling;tb=w&&(w.tagName==='TABLE'?w:w.querySelector&&w.querySelector('table[data-rr]'))}if(!tb)return;var md=mode();
  var L=[].filter.call(tb.querySelectorAll('tbody tr'),function(tr){return tr.querySelector('.rrb')&&vis(tr)}).map(function(tr){return build(tb,tr,md)}).filter(Boolean).slice(0,300);if(!L.length)return;
  var fe=null;try{fe=window.frameElement}catch(e){}
  if(fe&&fe.dataset&&fe.dataset.fr&&parent!==window){parent.postMessage({kaaReqs:L,id:fe.dataset.fr},'*');return}
- var me=myTeam();if(!confirm('보내는 팀 '+me+' · 받는 팀 '+ACT[md][1]+'\n모두 '+L.length+'건을 요청 리스트에 올립니다'))return;try{var q=JSON.parse(localStorage.getItem('kaa_req_inbox')||'[]');L.forEach(function(o){o.a=me;q.push(o)});localStorage.setItem('kaa_req_inbox',JSON.stringify(q))}catch(e){}location.href='request.html'}
+ var me=myTeam();if(!(await kaaKD.ask('보내는 팀 '+me+' · 받는 팀 '+ACT[md][1]+'\n모두 '+L.length+'건을 요청 리스트에 올립니다')))return;try{var q=JSON.parse(localStorage.getItem('kaa_req_inbox')||'[]');L.forEach(function(o){o.a=me;q.push(o)});localStorage.setItem('kaa_req_inbox',JSON.stringify(q))}catch(e){}location.href='request.html'}
 function scan(){scanRw();var md=mode();if(!ACT[md])return;var tbs=document.querySelectorAll('table');
  [].forEach.call(tbs,function(tb){if(SKIP.test(tb.className)||tb.closest('#rqd,.rqc,form'))return;var th=tb.querySelector('thead tr:last-child');var rows=tb.querySelectorAll('tbody tr');if(!th||!rows.length||(!tb.dataset.rr&&th.children.length<3))return;
   if(!tb.dataset.rr){tb.dataset.rr='1';var h=document.createElement('th');h.className='rrc';h.textContent='요청';th.appendChild(h);
