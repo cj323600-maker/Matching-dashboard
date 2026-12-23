@@ -355,7 +355,7 @@ function later(){if(!q){q=1;requestAnimationFrame(function(){run();card()})}}run
 <div class="ov" id="dv" hidden><div class="ovb" role="dialog" aria-modal="true" aria-label="요청 상세"><header><h2>요청 상세</h2><button type="button" class="bt" data-cl="dv">닫기</button></header><div class="ovc" id="dvc"></div></div></div>
 <div id="dn" hidden></div>
 <script>
-var NEXT='12/23';var CORE=['출품영업','FC','법인영업','플랫폼매입','코오롱인증중고차(시너지)','경매운영','회원운영','전략기획'],TEAMS=CORE.concat(['대표이사','소매판매','경매지원','공매사업TF','수출사업','차세대개발','경영지원','재무회계']);
+var NEXT='12/30';var CORE=['출품영업','FC','법인영업','플랫폼매입','코오롱인증중고차(시너지)','경매운영','회원운영','전략기획'],TEAMS=CORE.concat(['대표이사','소매판매','경매지원','공매사업TF','수출사업','차세대개발','경영지원','재무회계']);
 /* 2026-12-22 사용자 지시("조직도대로 보내는 팀 · 받는 팀을 구체적으로, 대표님도"): 조직은 mt_org.py. 저장 값은 짧은 이름, 화면은 '사업부 · 팀' */
 var ORG=[["대표이사",[["대표이사","대표이사"]]],["경매영업사업부",[["출품영업","출품영업팀"],["FC","FC"],["법인영업","법인영업팀"],["플랫폼매입","플랫폼매입팀"],["코오롱인증중고차(시너지)","코오롱인증중고차(시너지)팀"],["소매판매","소매판매팀"]]],["경매운영사업부",[["경매운영","경매운영팀"],["경매지원","경매지원팀"],["회원운영","회원운영팀"],["공매사업TF","공매사업TF"]]],["전략기획실",[["전략기획","전략기획팀"],["수출사업","수출사업팀"]]],["디지털혁신실",[["차세대개발","차세대개발팀"]]],["경영관리실",[["경영지원","경영지원팀"],["재무회계","재무회계팀"]]]];function orgF(t){for(var i=0;i<ORG.length;i++)for(var j=0;j<ORG[i][1].length;j++)if(ORG[i][1][j][0]===t)return [ORG[i][0],ORG[i][1][j][1]];return ['',t]}
 function orgN(t){var o=orgF(t);return o[0]&&o[0]!==o[1]?o[0]+' · '+o[1]:o[1]}function tnm(t){return t==='전체'?'전체 팀':orgF(t)[1]}
