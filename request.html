@@ -439,7 +439,7 @@ function pullArc(){fetch(ARC+'?_='+Math.floor(Date.now()/6e4)).then(function(r){
    현재 유찰 재고 자료(stockw/8.js, 최근 8개 회차)에서 차를 찾아 할 일 · 숫자 4개 · 대상 표 · 경매 뒤 결과 칸을 그림. 결과 칸은 그 경매 뒤 자료가 갱신되면 자동으로 채워짐 */
 function SD(){var w=window.STKW||{};return w[8]||w[Object.keys(w)[0]]||null}
 function gN(v){return v==null||v!==v?'-':Math.round(v).toLocaleString('ko-KR')}
-function hv1(h){if(!h||h.length<2)return '첫 출품';var a=h[0][1],z=h[h.length-1][1];if(a===z)return '변동 없음 · 출품 '+h.length+'회';return gN(a)+' → <b>'+gN(z)+'</b>'+(z<a?' <span class="hvd">▼'+gN(a-z)+'</span>':' ▲'+gN(z-a))}
+function hv1(h){if(!h||h.length<2)return '출품 1회';var a=h[0][1],z=h[h.length-1][1];if(a===z)return '변동 없음 · 출품 '+h.length+'회';return gN(a)+' → <b>'+gN(z)+'</b>'+(z<a?' <span class="hvd">▼'+gN(a-z)+'</span>':' ▲'+gN(z-a))}
 function dOf(md,ref){var m=/^(\d+)\/(\d+)/.exec(md||'');if(!m)return null;var r=new Date(ref),d=new Date(r.getFullYear(),+m[1]-1,+m[2]);if(d-r>200*864e5)d.setFullYear(d.getFullYear()-1);if(r-d>200*864e5)d.setFullYear(d.getFullYear()+1);return d}
 /* 차량별 협의 결과 이름 · 합계, 다른 요청에도 들어 있는 차 */
 var CVN={d:'내림',p:'일부만 내림',r:'거절',n:'미연락'};
