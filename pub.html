@@ -123,7 +123,7 @@ function texts(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_T
 var busy=0;function run(){if(busy)return;busy=1;try{tables();cards();texts()}catch(e){}setTimeout(function(){busy=0},0)}
 var st=document.createElement('style');st.textContent='.rg15{font-size:max(12.5px,.82em);font-weight:600;opacity:.85;white-space:nowrap;font-style:normal}.rg15.rgb{display:block;margin-top:1px}@media(max-width:760px){.rg15{display:block;white-space:normal;font-size:max(12.5px,.78em)}}';document.head.appendChild(st);
 var tm=0;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,60)}).observe(document.documentElement,{childList:true,subtree:true});
-if(document.readyState!=='loading')run();else addEventListener('DOMContentLoaded',run)})();</script><!--/RG15--><!--XLS--><style id="xls1215">.xlsw{display:flex;justify-content:flex-end;margin:2px 0 6px;grid-column:1/-1;width:100%;box-sizing:border-box}.xlsb{font-size:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;cursor:pointer;line-height:0}.xlsb::before{content:"\2193  엑셀로 내려받기";display:inline-block;font:800 13.5px/1 Pretendard Variable,Pretendard,sans-serif;padding:9px 15px;border-radius:9px;background:#fff;color:#15803D;-webkit-text-fill-color:#15803D;white-space:pre;box-shadow:inset 0 0 0 1.5px #15803D}.xlsb:hover::before{background:#E9F7EE}.xlsb:focus-visible{outline:2px solid #15803D;outline-offset:2px}.xlsr{display:flex!important;justify-content:flex-start;align-items:center;gap:12px!important;flex-wrap:wrap;margin-bottom:14px!important}.xlsr+table,.xlsr+div,.xlsw+table{margin-top:0}.xlsw{margin-bottom:12px!important}.xlsr>.vsw,.xlsr>.xlsb{margin-left:0!important}.xlsr>.rqb1+.vsw,.xlsr>.rqb1+.xlsb,.xlsr>.vsw:first-child,.xlsr>.xlsb:first-child{margin-left:auto!important}@media print{.xlsw,.xlsb{display:none!important}}</style><script id="xlsjs">(function(){
+if(document.readyState!=='loading')run();else addEventListener('DOMContentLoaded',run)})();</script><!--/RG15--><!--XLS--><style id="xls1215">html body .yt:has(>.xlsh){margin-bottom:12px!important}.xlsw{display:flex;justify-content:flex-end;margin:2px 0 6px;grid-column:1/-1;width:100%;box-sizing:border-box}.xlsb{font-size:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;cursor:pointer;line-height:0}.xlsb::before{content:"\2193  엑셀로 내려받기";display:inline-block;font:800 13.5px/1 Pretendard Variable,Pretendard,sans-serif;padding:9px 15px;border-radius:9px;background:#fff;color:#15803D;-webkit-text-fill-color:#15803D;white-space:pre;box-shadow:inset 0 0 0 1.5px #15803D}.xlsb:hover::before{background:#E9F7EE}.xlsb:focus-visible{outline:2px solid #15803D;outline-offset:2px}.xlsr{display:flex!important;justify-content:flex-start;align-items:center;gap:12px!important;flex-wrap:wrap;margin-bottom:14px!important}.xlsr+table,.xlsr+div,.xlsw+table{margin-top:0}.xlsw{margin-bottom:12px!important}.xlsr>.vsw,.xlsr>.xlsb{margin-left:0!important}.xlsr>.rqb1+.vsw,.xlsr>.rqb1+.xlsb,.xlsr>.vsw:first-child,.xlsr>.xlsb:first-child{margin-left:auto!important}@media print{.xlsw,.xlsb{display:none!important}}</style><script id="xlsjs">(function(){
 /* 목록 찾기: 표 · 순위 줄 목록 · 오더 줄 목록 */
 function vis(e){return !!(e&&e.offsetParent!==null)}
 function shown(x){var c=getComputedStyle(x);return c.display!=='none'&&c.visibility!=='hidden'}
@@ -131,9 +131,11 @@ function txt(e){var ks=[].filter.call(e.children||[],function(x){return !/^(BR|S
  var own=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.nodeValue.trim()});
  if(ks.length>1&&!own){var J=ks.map(txt).filter(function(x){return x});if(J.length)return J.join(' · ')}
  return txt0(e)}
-function txt0(e){var t=(e.innerText!=null&&vis(e)?e.innerText:e.textContent)||e.textContent||'';
- t=t.replace(/ /g,' ').replace(/세부\s*›/g,'').replace(/›/g,'').replace(/\s*\n+\s*/g,' · ').replace(/\s{2,}/g,' ').trim();
- return t.replace(/^· | ·$/g,'')}
+/* 2026-12-23 접힌 구역의 표는 innerText가 비어 값끼리 붙어 나옴('51대요청 희망가까지') → 줄바꿈 · 줄을 바꾸는 요소마다 직접 나눠 읽음 */
+function flat(e,sk){var o='';[].forEach.call(e.childNodes,function(n){if(n.nodeType===3){o+=n.nodeValue.replace(/\s+/g,' ');return}if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.tagName))return;if(sk&&n.matches(sk))return;if(n.tagName==='BR'||(/(^| )bk( |$)/.test(n.className)&&!n.textContent)){o+='\n';return}var c=getComputedStyle(n);if(c.display==='none'||c.visibility==='hidden')return;var b=!/^(inline|contents)/.test(c.display)||/flex|grid/.test(c.display)&&!/^inline/.test(c.display);o+=b?'\n'+flat(n,sk)+'\n':flat(n,sk)});return o}
+function txt0(e,sk){var t=flat(e,sk);if(!t.trim()&&!sk)t=e.textContent||'';
+ t=t.replace(/\u00a0/g,' ').replace(/세부\s*›/g,'').replace(/›/g,'').replace(/\s*\n\s*/g,' · ').replace(/\s{2,}/g,' ').replace(/( · )+/g,' · ').trim();
+ return t.replace(/^(· ?)+|( ?·)+$/g,'').trim()}
 var NOC=/(^| )(xlsw|rrc|rrb|k-o)( |$)/;
 /* 2026-12-22 팀 시험: 폰 카드형은 머리글 줄이 통째로 숨고 순위 같은 칸도 숨어 칸 이름과 값이 어긋남 → 머리글이 안 보이면 숨긴 칸까지 모두 담음 */
 var ALLC=0;function use(x){return ALLC||shown(x)}
@@ -161,7 +163,9 @@ function groups(){var G=[];
  G.sort(function(a,b){return a.at.compareDocumentPosition(b.at)&2?1:-1});return G}
 /* 목록 이름 = 가까운 제목(제목 안 요약 글 .rgs · small은 뺌) */
 function ttx(e){if(!e.querySelector||!e.querySelector('.rgs'))return txt(e);var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll('.rgs,small'),function(y){y.remove()});return (c.textContent||'').replace(/\s+/g,' ').trim()}
-function title(g){var av=g.at.closest&&g.at.closest('.avz');if(av){var as=av.previousElementSibling;while(as&&!/(^| )avs( |$)/.test(as.className||''))as=as.previousElementSibling;if(as&&/(^| )avs( |$)/.test(as.className||''))return txt(as).split(' · ')[0]}var sc=g.at.closest&&g.at.closest('section.gc1');if(sc){var hb=sc.querySelector('header b'),tb=document.querySelector('.tsl b');return '공급 부족 차량 리스트 · '+(hb?txt(hb):'')+(tb?' · '+txt(tb):'')}var e=g.at;for(var k=0;k<8&&e;k++){var p=e.previousElementSibling;
+/* 2026-12-23 ① 표 · 머리글 · 바깥 칸에 적어 둔 이름(data-xt) ② 접이식 안 표는 접이식 안 제목 · 접이식 이름, 없으면 화면 제목(바로 위 다른 구역 제목을 잘못 붙이지 않게) ③ 가까운 앞 제목 */
+function dtl(d){var s=d.querySelector('summary');if(!s)return'';var h=s.querySelector('h1,h2,h3,h4,b'),t=(h?ttx(h):txt(s)).replace(/표로 보기|엑셀(로)? ?내려받기|펼치기|접기/g,'').replace(/^[\s·]+|[\s·]+$/g,'');if(t)return t;var a=document.querySelector('h1')||document.querySelector('h2');if(!a)return'';var c=a.cloneNode(true);[].forEach.call(c.querySelectorAll('small,span,em,button'),function(y){y.remove()});return (c.textContent||'').replace(/\s+/g,' ').trim()||ttx(a)}
+function title(g){var xt=g.at.closest&&g.at.closest('[data-xt]')||g.head&&g.head.closest&&g.head.closest('[data-xt]');if(xt)return xt.getAttribute('data-xt');var av=g.at.closest&&g.at.closest('.avz');if(av){var as=av.previousElementSibling;while(as&&!/(^| )avs( |$)/.test(as.className||''))as=as.previousElementSibling;if(as&&/(^| )avs( |$)/.test(as.className||''))return txt(as).split(' · ')[0]}var sc=g.at.closest&&g.at.closest('section.gc1');if(sc){var hb=sc.querySelector('header b'),tb=document.querySelector('.tsl b');return '공급 부족 차량 리스트 · '+(hb?txt(hb):'')+(tb?' · '+txt(tb):'')}var e=g.at;for(var k=0;k<8&&e;k++){if(e.tagName==='DETAILS'){var dn=dtl(e);if(dn)return dn}var p=e.previousElementSibling;
   while(p){if(/^H[1-4]$/.test(p.tagName)||/(^| )(ttl|hd|sth|cth|pt|tt)( |$)/.test(p.className||'')){var t=ttx(p);if(t)return t}
    var q=p.querySelector&&p.querySelector('h1,h2,h3,h4');if(q&&ttx(q))return ttx(q);p=p.previousElementSibling}
   e=e.parentElement;if(e&&/^H[1-4]$/.test(e.tagName))return txt(e)}
@@ -178,15 +182,14 @@ function save(i){var G=groups(),g=G[i];if(!g)return;var m=more(g);
 var CHS='.ch,.nt,.tg,.chip,.stc,.cxn';
 function cellsX(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children);c=c.filter(function(x){return !NOC.test(x.className||'')&&use(x)});
  return c.map(function(x){var ch=[].filter.call(x.querySelectorAll(CHS),function(y){return shown(y)&&y.textContent.trim()});if(!ch.length)return {t:txt(x),ch:[]};
-  var cl=x.cloneNode(true);[].forEach.call(cl.querySelectorAll(CHS),function(y){y.remove()});
-  var t=(cl.textContent||'').replace(/ /g,' ').replace(/\s+/g,' ').trim();
+  var t=txt0(x,CHS);
   return {t:t,ch:ch.map(function(y){return {k:(y.className||'').trim().replace(/^stc .*/,'stc'),v:y.textContent.replace(/\s+/g,' ').trim()}})}})}
 function out(g){ALLC=g.head&&!vis(g.head)?1:0;var rows=g.rows(),hd0=g.head?cellsOf(g.head):[],X=rows.map(cellsX);
  var nc=X.reduce(function(a,r){return Math.max(a,r.length)},hd0.length),K=[];for(var c=0;c<nc;c++){var ks=[];X.forEach(function(r){(r[c]?r[c].ch:[]).forEach(function(h){if(ks.indexOf(h.k)<0)ks.push(h.k)})});K.push(ks)}
  /* 폰 카드형은 칸 안에 칸 이름을 함께 적어 두어 값에서 뗌 */
  if(ALLC)X.forEach(function(r){r.forEach(function(e,c){var h=hd0[c]||'';if(h&&e.t.indexOf(h+' · ')===0)e.t=e.t.slice(h.length+3);e.t=e.t.replace(/^([-+▼]?[\d,.]+) · (대|종|개소|만원|회|건|%)$/,'$1 $2')})});
  /* 머리글에 단위가 있으면 값 끝 단위를 떼어 엑셀에서 바로 합계 · 정렬 */
- X.forEach(function(r){r.forEach(function(e,c){var m=/\((대|종|개소|곳|만원|회|건|%|만 km)\)/.exec(hd0[c]||'');if(m){var u=e.t.replace(/,/g,'').match(/^([-+▼]?\d+(?:\.\d+)?)\s*(대|종|개소|곳|만원|회|건|%|만 km)?$/);if(u)e.t=u[1].replace('▼','-').replace('+','')}e.t=e.t.replace(/\s*·?\s*(회원 |가격 )?상세$/,'')})});
+ X.forEach(function(r){r.forEach(function(e,c){var m=/\((대|종|개소|곳|만원|회|건|%|만 km)\)/.exec(hd0[c]||'');if(m){var u=e.t.replace(/,/g,'').match(/^([-+▼]?\d+(?:\.\d+)?)\s*(대|종|개소|곳|만원|회|건|%|만 km)?$/);if(u)e.t=u[1].replace('▼','-').replace('+','')}e.t=e.t.replace(/(\s*·?\s*(회원 |가격 )?상세)+$/,'')})});
  var hd=[];for(c=0;c<nc;c++){hd.push(hd0[c]||'');K[c].forEach(function(k,j){hd.push((hd0[c]||'')+' 구분'+(K[c].length>1?' '+(j+1):''))})}
  var D=X.map(function(r){var o=[];for(var c=0;c<nc;c++){var e=r[c];o.push(e?e.t:'');K[c].forEach(function(k){var h=e?e.ch.filter(function(z){return z.k===k})[0]:null;o.push(h?h.v:'')})}return o});
  /* 2026-12-22: 화면에 없는 덧붙임 칸(머리 줄 data-xh · 줄 data-xx, 탭으로 나눔) */
@@ -200,9 +203,15 @@ function out(g){ALLC=g.head&&!vis(g.head)?1:0;var rows=g.rows(),hd0=g.head?cells
  a.href=URL.createObjectURL(blob);a.download=('MATCH-UP_'+nm).replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,'_').slice(0,80)+'_'+ds+'.csv';
  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 /* 버튼 붙이기 */
+/* 2026-12-23 팝업에서는 단추만 있는 빈 줄을 만들지 않고 바로 위 제목 · 단추 줄(.lb .cs) · 접이식 이름과 같은 줄 오른쪽에 둠(폰은 이전처럼 한 줄). 닫기 단추와 같은 높이면 그만큼 비켜 둠 */
+function host(at){var P=at.closest('.tp,.ypop,#rqd');if(!P||innerWidth<761||at.classList.contains('prt'))return null;/* 짝지은 표(.prt)는 표 머리글 줄에 올려 두는 규칙이 따로 있음 */for(var e=at,k=0;k<3&&e&&e!==P;k++,e=e.parentElement){var p=e.previousElementSibling;while(p&&!p.getClientRects().length)p=p.previousElementSibling;if(p)return /^(SUMMARY|H[1-4]|P)$/.test(p.tagName)||/(^| )(yt|lb|cs)( |$)/.test(p.className||'')?p:null}return null}
+function seat(h,b){var c=getComputedStyle(h),P=h.closest('.tp,.ypop,#rqd'),x=P&&P.querySelector('.tpx,.ypx'),m=0,q=h.getBoundingClientRect();if(x){var r=x.getBoundingClientRect();if(r.top<q.bottom+8&&r.bottom>q.top-8&&r.left<q.right)m=Math.ceil(q.right-r.left+12)}
+ b.classList.add('xlsh');h.appendChild(b);if(/flex/.test(c.display)){b.style.margin='0 '+m+'px 0 '+(h.tagName==='SUMMARY'||h.querySelector('.gx')?'0':'auto');return}
+ var l=(parseFloat(c.lineHeight)||parseFloat(c.fontSize)*1.4)/2-16;b.style.cssText='float:right;margin:'+l+'px '+m+'px '+l+'px 12px'}
 var q=0;function run(){q=0;var G=groups(),OK=[];G.forEach(function(g,i){var at=g.at,pv=at.previousElementSibling;while(pv&&(pv.classList.contains('mfb')||pv.classList.contains('rrall')))pv=pv.previousElementSibling;var ow=at.__xb;if(ow&&ow.isConnected){ow.setAttribute('data-i',i);OK.push(ow);return}
  if(pv&&pv.classList.contains('xlsw')){at.__xb=pv.querySelector('.xlsb');at.__xb.setAttribute('data-i',i);OK.push(at.__xb);return}
  if(pv&&pv.classList.contains('rqr')){var ob=pv.querySelector('.xlsb');if(ob){at.__xb=ob;ob.setAttribute('data-i',i);OK.push(ob);return}pv.classList.add('xlsr');var bb=document.createElement('button');bb.type='button';bb.className='xlsb';bb.setAttribute('data-i',i);bb.title='이 목록을 엑셀(CSV)로 내려받기';bb.setAttribute('aria-label','엑셀로 내려받기');pv.appendChild(bb);at.__xb=bb;OK.push(bb);return}
+ var hs=pv===at.previousElementSibling&&host(at);if(hs){var hb=hs.querySelector('.xlsb');if(!hb){hb=document.createElement('button');hb.type='button';hb.className='xlsb';hb.title='이 목록을 엑셀(CSV)로 내려받기';hb.setAttribute('aria-label','엑셀로 내려받기');seat(hs,hb)}hb.setAttribute('data-i',i);at.__xb=hb;OK.push(hb);return}
  var w=document.createElement('div');w.className='xlsw';w.innerHTML='<button type="button" class="xlsb" data-i="'+i+'" title="이 목록을 엑셀(CSV)로 내려받기" aria-label="엑셀로 내려받기"></button>';
  at.parentNode.insertBefore(w,at);at.__xb=w.firstChild;OK.push(w.firstChild)});
  [].forEach.call(document.querySelectorAll('.xlsb'),function(b){if(OK.indexOf(b)<0&&!b.closest('.tp,.ypop,#rqd')){var w=b.closest('.xlsw');(w||b).remove()}})}
@@ -214,13 +223,14 @@ html body .rrb{appearance:none;border:1px solid #BFD3F8;background:#EEF4FF;color
 html body .rrb:hover{background:#1B64DA;color:#fff;border-color:#1B64DA}
 html body td.rrc,html body th.rrc{text-align:center!important;width:1%;white-space:nowrap}
 html body .rw.rrw{position:relative!important;padding-right:108px!important}
+html body .rw.norq{padding-right:108px!important}
 html body .rw.rrw>.rrs{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
 @media(max-width:760px){html body td.rrc{text-align:left!important}@media(max-width:760px){html body td.rrc{grid-column:1/-1!important;width:auto!important;white-space:normal!important;justify-content:flex-end!important}html body td.rrc::before{content:none!important}}html body table.cmp th{white-space:normal!important;word-break:keep-all}@media(max-width:1400px){html body table.cmp td,html body table.cmp th{padding-left:6px!important;padding-right:6px!important}}}
 html body .rrb.on,html body .rrb.dn{white-space:pre;text-align:center}
 html body .rrb.on{background:#E6F4EC;border-color:#9BD0B3;color:#0B6E3A}
 html body .rrb.dn{background:#F1F3F6;border-color:#C3C9D3;color:#4E5968}
 /* 2026-12-22 팀 시험: 폰에서는 요청 표시를 카드 맨 아래 줄로 내려 숫자를 가리지 않게 */
-@media(max-width:760px){html body .rw.rrw{padding-right:8px!important}html body .rw.rrw>.rrs{position:static;transform:none;grid-column:1/-1;justify-self:end;padding:8px 14px;font-size:13.5px}}
+@media(max-width:760px){html body .rw.rrw,html body .rw.norq{padding-right:8px!important}html body .rw.rrw>.rrs{position:static;transform:none;grid-column:1/-1;justify-self:end;padding:8px 14px;font-size:13.5px}}
 html body #rrp{position:absolute;z-index:70;box-sizing:border-box;width:min(330px,calc(100vw - 20px));background:#fff;border:1px solid #9BD0B3;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.22);padding:14px 16px;text-align:left;font:500 14px/1.5 "Pretendard Variable",sans-serif;color:#191F28;word-break:keep-all}
 html body #rrp h4{margin:0 0 8px;font-size:16px;font-weight:800;color:#0B6E3A;-webkit-text-fill-color:#0B6E3A}html body #rrp dl{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 10px;margin:0 0 12px}html body #rrp dt{color:#4E5968;font-size:13px;font-weight:700}html body #rrp dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 html body #rrp div{display:flex;gap:8px}html body #rrp button{flex:1;appearance:none;border:1px solid #C9D0DB;background:#fff;color:#191F28;-webkit-text-fill-color:#191F28;font:800 13.5px "Pretendard Variable",sans-serif;border-radius:10px;padding:9px 10px;cursor:pointer;white-space:nowrap}html body #rrp button.go{flex:1.6;background:#1B64DA;border-color:#1B64DA;color:#fff;-webkit-text-fill-color:#fff}
@@ -263,19 +273,22 @@ function scanRw(){var md=mode();if(!ACT[md])return;[].forEach.call(document.quer
 /* FN = 이번 경매분을 완료한 요청 [받는 팀, 대상, 기한, 차, 차 순서별 결과(d 내림 · p 일부만 내림 · r 거절 · n 미연락)]. 미연락 차는 다시 요청할 수 있게 그대로 둠 */
 var ON=[],FN=[],CVN={d:' · 내림',p:' · 일부만 내림',r:' · 거절'};function mark(){if(!ON.length&&!FN.length&&!document.querySelector('.rrb.on,.rrb.dn'))return;var md=mode(),K={},V={},PN={},FK={},FV={},MA=ON.find(function(x){return x[0]==='회원운영'&&/^회원 부족 차량 [\d,]+대 · 구매 회원사 연락/.test(x[1])&&(typeof DT==='undefined'||x[2]===DT.nxt||x[2]===DT._nx0)})||null;/* 회원 부족 차량 전체 요청에 이 화면의 회원사 · 차종이 모두 들어 있음 */ON.forEach(function(x){K[x[0]+'|'+x[1]]=x;String(x[3]||'').split(',').forEach(function(v){if(v)V[v]=x});if(/^이번 공매 연락 대상/.test(x[1])&&(!/회차/.test(x[1])||typeof RD_==='undefined'||x[1].indexOf(RD_)>=0))String(x[3]||'').split(',').forEach(function(v){PN[v]=x})});
  FN.forEach(function(x){FK[x[0]+'|'+x[1]]=x;String(x[3]||'').split(',').filter(Boolean).forEach(function(v,i){var c=(x[4]||{})[i]||'';if(c!=='n')FV[v]='완료'+(CVN[c]||'')+du1(x)})});
- [].forEach.call(document.querySelectorAll('.rrb'),function(b){var o=null;try{o=b.classList.contains('rrs')?buildRw(b.closest('.rw'),md):build(b.closest('table'),b.closest('tr'),md)}catch(e){}if(!o)return;var x=K[o.b+'|'+String(o.o).slice(0,60)]||(md==='adj'&&o.x?V[o.x]:null)||(md==='oldm'?MA:null)||(md==='pnow'?PN[String(o.o).split(' · ')[0].replace(/,/g,' ')]:null),fd=x?'':md==='adj'&&o.x?FV[o.x]||'':(FK[o.b+'|'+String(o.o).slice(0,60)]?'완료'+du1(FK[o.b+'|'+String(o.o).slice(0,60)]):''),t=x?'요청 중'+du1(x):fd||'요청';b._rq=x||null;b._x=o.x||'';if(b.textContent!==t){b.textContent=t;b.classList.toggle('on',!!x);b.classList.toggle('dn',!!fd);b.title=x?'요청 상태 보기':fd?'이번 경매분 완료 · 다시 보내려면 확인 필요':'이 줄 내용으로 요청 리스트에 올리기'}})}
+ [].forEach.call(document.querySelectorAll('.rrb'),function(b){var o=null;try{o=b.classList.contains('rrs')?buildRw(b.closest('.rw'),md):build(b.closest('table'),b.closest('tr'),md)}catch(e){}if(!o)return;var x=(md==='adj'&&o.x?V[o.x]||null:K[o.b+'|'+String(o.o).slice(0,60)])||(md==='oldm'?MA:null)||(md==='pnow'?PN[String(o.o).split(' · ')[0].replace(/,/g,' ')]:null),fd=x?'':md==='adj'&&o.x?FV[o.x]||'':(FK[o.b+'|'+String(o.o).slice(0,60)]?'완료'+du1(FK[o.b+'|'+String(o.o).slice(0,60)]):''),t=x?'요청 중'+du1(x):fd||'요청';b._rq=x||null;b._x=o.x||'';if(b.textContent!==t){b.textContent=t;b.classList.toggle('on',!!x);b.classList.toggle('dn',!!fd);b.title=x?'요청 상태 보기':fd?'이번 경매분 완료 · 다시 보내려면 확인 필요':'이 줄 내용으로 요청 리스트에 올리기'}})}
 addEventListener('message',function(e){if(e.source===parent&&e.data&&e.data.kaaRqOn){ON=e.data.kaaRqOn;FN=e.data.kaaRqDone||[];mark();bulkUp()}});
 /* 2026-12-22 팀 검토: 이미 요청 중인 줄은 새 요청 창 대신 요청 상태를 보여 줌(같은 차량 중복 요청 방지) */
 function shutP(){var p=document.getElementById('rrp');if(p)p.remove()}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-/* 2026-12-23 사용자 확정: 요청 기한 = 경매 전날(화) 낮. 요청의 날짜(경매일)는 그대로, 글자만 바꿈. 공매 종료일을 기한으로 쓰는 요청은 날짜 그대로 */
-function duX(x){var d=String(x[2]||''),m=/^(\d+)\/(\d+)$/.exec(d);if(!m)return d||'기한 없음';if(/공매 안내 요청$|^이번 공매 연락 대상 회원사 [\d,]+개소$/.test(String(x[1])))return d;var n=new Date(),t=new Date(n.getFullYear(),m[1]-1,+m[2]);if(t-n>200*864e5)t.setFullYear(t.getFullYear()-1);if(n-t>200*864e5)t.setFullYear(t.getFullYear()+1);if(t.getDay()!==3||t<new Date(2026,11,30))return d;/* 화요일 낮 기한은 12/30 경매 요청부터 */t.setDate(t.getDate()-1);return (t.getMonth()+1)+'/'+t.getDate()+'(화) 낮 · '+d+' 경매'}
+/* 2026-12-23 사용자 확정: 요청 기한 = 경매 전날(화) 낮. 요청의 날짜(경매일)는 그대로, 글자만 바꿈. 공매 종료일을 기한으로 쓰는 요청은 날짜 그대로
+   검토 2: 화요일 낮 12시 뒤 경매일 18시 전에 보낸 요청은 '12/30(수) 경매 전'. 보낸 시각 = 요청 중 줄 x[4] · 완료 줄 x[5](없으면 화요일 낮으로 봄) */
+function duX(x){var d=String(x[2]||''),m=/^(\d+)\/(\d+)$/.exec(d);if(!m)return d||'기한 없음';if(/공매 안내 요청$|^이번 공매 연락 대상 회원사 [\d,]+개소$/.test(String(x[1])))return d;var ts=typeof x[4]==='number'?x[4]:+x[5]||0,n=ts?new Date(ts*1000):new Date(),t=new Date(n.getFullYear(),m[1]-1,+m[2]);if(t-n>200*864e5)t.setFullYear(t.getFullYear()-1);if(n-t>200*864e5)t.setFullYear(t.getFullYear()+1);if(t.getDay()!==3||t<new Date(2026,11,30))return d;/* 화요일 낮 기한은 12/30 경매 요청부터 */var e=new Date(+t+648e5);t.setDate(t.getDate()-1);t.setHours(12);if(ts&&n>=t&&n<e)return d+'(수) 경매 전';return (t.getMonth()+1)+'/'+t.getDate()+'(화) 낮 · '+d+' 경매'}
 function du1(x){return x[2]?'\n기한 '+duX(x).split(' · ')[0]:''}
+/* 2026-12-23 검토 67: 안쪽 화면은 내용 길이만큼 길어서 화면 아래 끝을 모름 → 바깥 화면과 그 스크롤 상자에서 실제로 보이는 위 · 아래(이 화면 기준 높이)를 구함 */
+function seen(){var a=0,b=innerHeight;try{var fe=window.frameElement;if(fe){var o=fe.getBoundingClientRect().top;a=Math.max(a,-o);b=Math.min(b,parent.innerHeight-o);for(var e=fe.parentElement;e&&e!==e.ownerDocument.body;e=e.parentElement)if(/auto|scroll|hidden/.test(parent.getComputedStyle(e).overflowY)){var r=e.getBoundingClientRect();a=Math.max(a,r.top-o);b=Math.min(b,r.bottom-o)}}}catch(x){}return [a,b]}
 function stat(bt){shutP();var x=bt._rq,n=String(x[3]||'').split(',').filter(Boolean).length,s=x[5]==null?'요청 중(수락 대기 또는 진행)':+x[5]===1?'진행 중':'수락 대기',p=document.createElement('div'),ts=x[4]?new Date(x[4]*1000):null;
  p.id='rrp';p.setAttribute('role','dialog');p.setAttribute('aria-label','요청 상태');
  p.innerHTML='<h4>이미 요청한 항목</h4><dl><dt>대상</dt><dd>'+esc(x[1])+(bt._x&&n>1&&x[1].indexOf(n+'대')<0?'(이 차량 포함 '+n+'대)':'')+'</dd><dt>받는 팀</dt><dd>'+esc(x[0])+'</dd><dt>상태</dt><dd>'+s+'</dd>'+(ts?'<dt>올린 날</dt><dd>'+(ts.getMonth()+1)+'/'+ts.getDate()+'</dd>':'')+'<dt>기한</dt><dd>'+esc(duX(x))+'</dd></dl><div><button type="button" class="go">요청 리스트 보기</button><button type="button">닫기</button></div>';
- document.body.appendChild(p);var r=bt.getBoundingClientRect(),W=document.documentElement.clientWidth,H=Math.max(document.documentElement.scrollHeight-p.offsetHeight,0),l=Math.max(10,Math.min(r.right-p.offsetWidth,W-p.offsetWidth-10)),t=r.bottom+scrollY+6;
- if(t+p.offsetHeight>document.body.getBoundingClientRect().bottom+scrollY&&r.top+scrollY-p.offsetHeight-6>0)t=r.top+scrollY-p.offsetHeight-6;p.style.left=(l+scrollX)+'px';p.style.top=t+'px';
+ document.body.appendChild(p);var r=bt.getBoundingClientRect(),W=document.documentElement.clientWidth,l=Math.max(10,Math.min(r.right-p.offsetWidth,W-p.offsetWidth-10)),h=p.offsetHeight,V=seen(),t=r.bottom+6;
+ /* 아래가 모자라면 단추 위로, 위도 모자라면 보이는 범위 안으로 */if(t+h>V[1])t=r.top-h-6>=V[0]?r.top-h-6:Math.max(V[0]+6,V[1]-h-6);p.style.left=(l+scrollX)+'px';p.style.top=(t+scrollY)+'px';
  p.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();shutP();if(!b.classList.contains('go')){bt.focus();return}if(parent!==window)parent.postMessage({kaaNav:'req',rtm:x[0]},'*');else location.href='request.html'});p.querySelector('.go').focus({preventScroll:true})}
 document.addEventListener('click',function(e){if(!e.target.closest('#rrp,.rrb'))shutP()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('rrp')){e.stopImmediatePropagation();shutP()}},true);
 function myTeam(){var t='';try{t=localStorage.getItem('kaa_req_team')||''}catch(e){}return ['대표이사','소매판매','경매지원','공매사업TF','수출사업','차세대개발','경영지원','재무회계'].concat(TEAMS).indexOf(t)>=0?t:'전략기획'}
@@ -315,6 +328,7 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fir
 })();</script><!--/ROWREQ--><!--MTFILTER--><style id="mtfilter">
 html body .mfb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px;padding:10px 12px;background:#F6F8FB;border:1px solid #DDE3EC;border-radius:12px}
 html body .mfb>b{font-size:13px;color:#334155;margin-right:2px}
+html body .mfs{display:contents}
 html body .mfd{position:relative;display:inline-block}
 html body .mfd>button{appearance:none;font:600 13.5px "Pretendard Variable",sans-serif;color:#1E293B;background:#fff;border:1px solid #CBD5E1;border-radius:9px;padding:7px 12px;cursor:pointer;max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .mfd>button.on{border-color:#1B64DA;color:#1B64DA;box-shadow:0 0 0 1px #1B64DA inset}
@@ -334,10 +348,10 @@ html body .mfb em{font-style:normal;font-size:13px;font-weight:700;color:#1B64DA
 html body tr.mfx:not(#z):not(#y),html body .rw.mfx:not(#z):not(#y){display:none!important}
 @media(max-width:760px){html body .mfd{flex:1 1 44%}html body .mfd>button{width:100%;max-width:none}html body .mfb input.mfq{flex:1 1 100%}html body .mfb em{margin-left:0;width:100%}html body .mfp{max-width:80vw}html body .mfd>button,html body .mfb input.mfq,html body .mfb>button.mfc{min-height:42px}}
 </style><script id="mtfilterjs">(function(){
-/* 2026-12-23 복구: 분포 그리드 아래 표(sgt)에도 필터. 차종 · 연식이 한 칸이라 연식만 따로 뽑아 고름 */var SKIP=/(^|\s)(cmt|gd|sg|grd|ygrid|tdm|vt|act|cvtb|nofl|tpt)(\s|$)/;
+/* 2026-12-23 복구: 분포 그리드 아래 표(sgt)에도 필터. 차종 · 연식이 한 칸이라 연식만 따로 뽑아 고름 */var SKIP=/(^|\s)(cmt|gd|sg|grd|ygrid|tdm|vt|act|cvtb|nofl|tpt|rst2)(\s|$)/;/* 2026-12-23: 회원사 목록(rst2)은 명부 전체를 세는 자체 고르기 칸이 있어 뺌(200개소씩 만들어 이 필터 대수가 전체와 달랐음) */
 var CAT=/팀|출품처|유종|사고|평가|연식|선루프|색상|권역|국가|지역|판정|차종|구분|상태|결과|회원사|상사|모델/;
 var NV='(값 없음)',MEM={},LS=[];
-function tx(c){if(!c)return '';var k=c.cloneNode(true);[].forEach.call(k.querySelectorAll('button,.rrb,small,.rg15,.rg15s,i.mdt,.mfb'),function(x){x.remove()});return (k.innerText||k.textContent||'').replace(/\s+/g,' ').trim()}
+function tx(c){if(!c)return '';var k=c.cloneNode(true);[].forEach.call(k.querySelectorAll('button,.rrb,small,.rg15,.rg15s,i.mdt,.mfb'),function(x){x.remove()});[].forEach.call(k.querySelectorAll('br'),function(x){x.replaceWith(' · ')});return (k.innerText||k.textContent||'').replace(/^(\s*·\s*)+|(\s*·\s*)+$/g,'').replace(/\s+/g,' ').trim()}
 function cellsOf(el){return [].filter.call(el.children,function(c){return !c.classList.contains('rrb')&&!c.classList.contains('rrc')})}
 /* 목록 두 가지: 표(table) · 줄 목록(.rw.h 머리 + .rw 줄) */
 function mkT(t){return {el:t,anchor:function(){return t.closest('.tw,.tw2,.tbw,.cw')||t},head:function(){var r=t.querySelector('thead tr:last-child');return r?cellsOf(r).map(tx):[]},rows:function(){return [].slice.call(t.tBodies[0]?t.tBodies[0].rows:[]).filter(function(r){return !r.querySelector('[colspan]')})},cell:function(r,i){return cellsOf(r)[i]}}}
@@ -345,42 +359,51 @@ function mkR(h){var P=h.parentElement;return {el:P,anchor:function(){return h},h
 function cv(L,r,i){var v=tx(L.cell(r,i));return v&&v!=='-'?v.slice(0,60):NV}
 function yv(L,r,i){var m=/(\d{4})년식/.exec(tx(L.cell(r,i)));return m?m[1]+'년식':NV}function val(L,r,c){return c[2]==='y'?yv(L,r,c[0]):cv(L,r,c[0])}
 function esc(x){return String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
-function keyOf(L){return location.search+location.hash+'|'+L.head().join('/')}
-function cols(L){var H=L.head(),R=L.rows(),C=[];H.forEach(function(h,i){if(C.length>=6||!CAT.test(h)||/요청|번호|순위|판정 구성/.test(h))return;var d={},num=0;R.forEach(function(r){var v=cv(L,r,i);d[v]=1;var v2=v.indexOf(h)===0?v.slice(h.length):v;if(/^[▼+\-]?\s?[\d,.]+/.test(v2.trim()))num++});var n=Object.keys(d).length;if(num>R.length*.5)return;if(/(^|\s)sgt(\s|$)/.test(L.el.className||'')&&/차종/.test(h)&&/연식/.test(h)){var y={};R.forEach(function(r){y[yv(L,r,i)]=1});if(Object.keys(y).length>1)C.push([i,'연식','y']);return}if(n>=2&&n<=80&&n<R.length)C.push([i,h.replace(/\s*\([^)]*\)\s*$/,'')])});return C}
+function keyOf(L){return location.search+location.hash+'|'+[].map.call(document.querySelectorAll('[data-s=tm][aria-pressed=true],[data-s=gc][aria-pressed=true],[data-s=sgc][aria-pressed=true]'),function(b){return b.dataset.val}).join(',')+'|'+L.head().join('/')}/* 2026-12-23: 고른 팀 · 분포 칸마다 따로 기억(앞 팀에서 고른 출품처가 남아 0줄이 되던 것) */
+function cols(L){var H=L.head(),R=L.rows(),C=[],mo=restN(moreBtn(L));/* mo = 아직 안 만든 줄 */H.forEach(function(h,i){if(C.length>=6||!CAT.test(h)||/요청|번호|순위|판정 구성/.test(h))return;var d={},num=0;R.forEach(function(r){var v=cv(L,r,i);d[v]=1;var v2=v.indexOf(h)===0?v.slice(h.length):v;if(/^[▼+\-]?\s?[\d,.]+/.test(v2.trim()))num++});var n=Object.keys(d).length;if(num>R.length*.5)return;if(/(^|\s)sgt(\s|$)/.test(L.el.className||'')&&/차종/.test(h)&&/연식/.test(h)){var y={};R.forEach(function(r){y[yv(L,r,i)]=1});if(Object.keys(y).length>1)C.push([i,'연식','y']);return}if((n>=2||mo)&&n<=80&&(n<R.length||mo&&/차종/.test(h)))C.push([i,h.replace(/\s*\([^)]*\)\s*$/,'')])});return C}
 function moreBtn(L){var a=L.el,p=a.parentElement;for(var k=0;k<3&&p;k++){var b=[].filter.call(p.querySelectorAll('button,.lnk'),function(x){return /더 보기|나머지.*펼치기/.test(x.textContent)&&!x.closest('.mfb')&&x.offsetParent})[0];if(b)return b;p=p.parentElement}return null}
 /* 아직 화면에 만들지 않은 줄 수 = 더 보기 단추의 남은 수. 줄이 모두 있고 모양만 접힌 표(data-lmore)와 이미 펼친 차량 목록(.avm)은 0 */
+/* 2026-12-23: 고르기 상태 {x:1,s:뺀 값} · {x:0,s:고른 값}. 뺀 값만 적어 두면 아직 못 본 값이 말없이 빠지지 않음 */function has(s,v){return !s||(s.x?!s.s[v]:!!s.s[v])}
 function restN(b){if(!b||b.matches('[data-lmore]'))return 0;if(b.classList.contains('avm')){var z=b.closest('.avz');if(!z||!z.querySelector('script.avr'))return 0}var m=/나머지\s*([\d,]+)/.exec(b.textContent);return m?+m[1].replace(/,/g,''):0}
+/* 2026-12-23: 남은 줄이 있으면 먼저 모두 펼친 뒤 대수를 셈(처음 30줄만 세어 출품처가 빠지고 대수가 틀리던 것). 표가 새로 그려지면 새 필터 줄을 돌려줌 */
+var BUSY=0;function grow(L,all){var b=moreBtn(L);if(!b||!(all||restN(b)))return L;var a=document.activeElement,qf=a&&a.classList&&a.classList.contains('mfq')&&L.M.bar.contains(a);save(L);BUSY=1;b.click();BUSY=0;if(document.contains(L.el))return L;scan();
+ var N=LS.filter(function(x){return x.M.k===L.M.k})[0]||L;if(qf&&N!==L){var q=N.M.bar.querySelector('.mfq');q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch(e){}}return N}
+function save(L){var M=L.M;MEM[M.k]={st:M.st,q:M.q,C:M.C,op:M.op}}
 function setup(L){var R=L.rows();if(R.length<9)return;var an=L.anchor();if(an.closest('.mfp,#rqd,.rqc,form,#cvp,#pop'))return;var at=an;if(at.previousElementSibling&&at.previousElementSibling.classList.contains('rrall'))at=at.previousElementSibling;
- var bar=document.createElement('div');bar.className='mfb';at.parentNode.insertBefore(bar,at);var k=keyOf(L),m=MEM[k]||(MEM[k]={st:{},q:''});
- if(!m.C)m.C=cols(L);L.M={bar:bar,C:m.C,st:m.st,q:m.q,op:-1,k:k};L.el._mfL=L;LS.push(L);draw(L)}
-function pass(L,r,skip){var M=L.M;for(var j=0;j<M.C.length;j++){if(j===skip)continue;var s=M.st[j];if(s&&!s[val(L,r,M.C[j])])return false}if(M.q){var x=(r.textContent||'').replace(/\s+/g,'').toLowerCase();if(x.indexOf(M.q.replace(/\s+/g,'').toLowerCase())<0)return false}return true}
-function draw(L){var M=L.M,R=L.rows(),n=0;R.forEach(function(r){var ok=pass(L,r,-1);r.classList.toggle('mfx',!ok);if(ok&&!r.classList.contains('ckx'))n++});   /* ckx = 확인 전만 보기로 숨긴 줄 */M.n=R.length;M.f=R[0]||null;MEM[M.k]={st:M.st,q:M.q,C:M.C};
- var h='<b>필터</b>';M.C.forEach(function(c,j){var cnt={},all={};R.forEach(function(r){var v=val(L,r,c);all[v]=1;if(!r.classList.contains('ckx')&&pass(L,r,j))cnt[v]=(cnt[v]||0)+1});
+ var bar=document.createElement('div');bar.className='mfb';at.parentNode.insertBefore(bar,at);var k=keyOf(L),m=MEM[k]||(MEM[k]={st:{},q:'',op:-1});
+ if(!m.C)m.C=cols(L);L.M={bar:bar,C:m.C,st:m.st,q:m.q,op:m.op,k:k};L.el._mfL=L;LS.push(L);
+ /* 기억해 둔 고르기가 있으면 남은 줄까지 펼쳐서 셈(처음 30줄에 없는 값이면 0줄로 보이던 것) */if((Object.keys(m.st).length||m.q)&&restN(moreBtn(L))){var N=grow(L,1);if(N!==L)return}draw(L)}
+function pass(L,r,skip){var M=L.M;for(var j=0;j<M.C.length;j++){if(j===skip)continue;var s=M.st[j];if(!has(s,val(L,r,M.C[j])))return false}if(M.q){var x=(r.textContent||'').replace(/\s+/g,'').toLowerCase();if(x.indexOf(M.q.replace(/\s+/g,'').toLowerCase())<0)return false}return true}
+function draw(L){var M=L.M,R=L.rows(),n=0;R.forEach(function(r){var ok=pass(L,r,-1);r.classList.toggle('mfx',!ok);if(ok&&!r.classList.contains('ckx'))n++});   /* ckx = 확인 전만 보기로 숨긴 줄 */M.n=R.length;M.f=R[0]||null;save(L);
+ var h='';M.C.forEach(function(c,j){var cnt={},all={};R.forEach(function(r){var v=val(L,r,c);all[v]=1;if(!r.classList.contains('ckx')&&pass(L,r,j))cnt[v]=(cnt[v]||0)+1});
   var ks=Object.keys(all).sort(function(a,b){if(a===NV)return 1;if(b===NV)return -1;return /연식/.test(c[1])?(b>a?1:-1):((cnt[b]||0)-(cnt[a]||0)||(a>b?1:-1))});c.ks=ks;
-  var s=M.st[j],ns=s?Object.keys(s).length:0,lab=!s?'전체':(ns===1?Object.keys(s)[0]:(ns>=ks.length-3&&ks.length>4?(ks.length-ns)+'개 뺌':ns+'개'));
+  var s=M.st[j],on=ks.filter(function(v){return has(s,v)}),ns=on.length,lab=!s||ns===ks.length?'전체':(ns===1?on[0]:(s.x||ns>=ks.length-3&&ks.length>4?(ks.length-ns)+'개 뺌':ns+'개'));
   h+='<span class="mfd'+(M.op===j?' op':'')+'" data-j="'+j+'"><button type="button" class="'+(s?'on':'')+'" aria-haspopup="listbox" aria-expanded="'+(M.op===j)+'">'+esc(c[1])+' · '+esc(lab)+' ▾</button><div class="mfp"><div class="mfa"><button type="button" data-a="all">전체 선택</button><button type="button" data-a="none">모두 해제</button></div><div class="mfl">'+
-   ks.map(function(v){return '<label class="'+(cnt[v]?'':'z')+'"><input type="checkbox" data-v="'+esc(v)+'"'+(!s||s[v]?' checked':'')+'>'+esc(v)+'<i>'+(cnt[v]||0).toLocaleString('ko-KR')+'</i></label>'}).join('')+'</div></div></span>'});
+   ks.map(function(v){return '<label class="'+(cnt[v]?'':'z')+'"><input type="checkbox" data-v="'+esc(v)+'"'+(has(s,v)?' checked':'')+'>'+esc(v)+'<i>'+(cnt[v]||0).toLocaleString('ko-KR')+'</i></label>'}).join('')+'</div></div></span>'});
  var mb=moreBtn(L),mr0=restN(mb);
- h+='<input class="mfq'+(M.q?' on':'')+'" type="search" placeholder="이 목록에서 찾기" aria-label="이 목록에서 찾기" value="'+esc(M.q)+'"><button type="button" class="mfc">필터 지우기</button><em>'+n.toLocaleString('ko-KR')+' / '+(R.length+mr0).toLocaleString('ko-KR')+'줄'+(mr0?' · 나머지 '+mr0.toLocaleString('ko-KR')+'줄은 아래 더 보기':'')+'</em>';
- var a=document.activeElement,qf=a&&a.classList&&a.classList.contains('mfq')&&M.bar.contains(a),pos=qf?a.selectionStart:0;M.bar.innerHTML=h;if(qf){var q=M.bar.querySelector('.mfq');q.focus();try{q.setSelectionRange(pos,pos)}catch(e){}}var OP=M.bar.querySelector('.mfd.op .mfp');if(OP&&OP.getBoundingClientRect().right>document.documentElement.clientWidth-4){OP.style.left='auto';OP.style.right='0'}/* 폰에서 오른쪽 칸 목록이 화면 밖으로 나가지 않게 */document.dispatchEvent(new Event('mfdrawn'))}
+ /* 찾기 칸은 한 번만 만들고 그대로 둠(글자를 치는 중에 칸을 새로 만들면 한글 조합이 끊김). 열린 목록은 보던 자리 유지 */
+ if(!M.bar.firstChild)M.bar.innerHTML='<b>필터</b><span class="mfs"></span><input class="mfq" type="search" placeholder="이 목록에서 찾기" aria-label="이 목록에서 찾기"><button type="button" class="mfc">필터 지우기</button><em></em>';
+ var OL=M.bar.querySelector('.mfd.op .mfl'),top0=OL?OL.scrollTop:0,oj=OL?OL.closest('.mfd').dataset.j:'',q=M.bar.querySelector('.mfq');M.bar.querySelector('.mfs').innerHTML=h;if(q.value!==M.q)q.value=M.q;q.classList.toggle('on',!!M.q);
+ M.bar.querySelector('em').textContent=n.toLocaleString('ko-KR')+' / '+(R.length+mr0).toLocaleString('ko-KR')+'줄'+(mr0?' · 나머지 '+mr0.toLocaleString('ko-KR')+'줄은 아래 더 보기':'')+(R.length&&!n?' · 조건에 맞는 줄 없음':'');
+ OL=M.bar.querySelector('.mfd.op .mfl');if(OL&&OL.closest('.mfd').dataset.j===oj)OL.scrollTop=top0;var OP=M.bar.querySelector('.mfd.op .mfp');if(OP&&OP.getBoundingClientRect().right>document.documentElement.clientWidth-4){OP.style.left='auto';OP.style.right='0'}/* 폰에서 오른쪽 칸 목록이 화면 밖으로 나가지 않게 */document.dispatchEvent(new Event('mfdrawn'))}
 document.addEventListener('mfredraw',function(){LS.forEach(draw)});   /* 다른 단추가 줄을 숨기면 줄 수 다시 셈 */
 function lOf(el){var b=el.closest('.mfb');if(!b)return null;for(var i=0;i<LS.length;i++)if(LS[i].M.bar===b)return LS[i];return null}
-function act(L){var mb=moreBtn(L);if(mb&&(Object.keys(L.M.st).length||L.M.q)){mb.click()}draw(L)}
-document.addEventListener('click',function(e){var bar=e.target.closest('.mfb');if(!bar){LS.forEach(function(L){if(L.M.op>=0){L.M.op=-1;draw(L)}});return}
+function act(L){save(L);if(Object.keys(L.M.st).length||L.M.q)L=grow(L,1);draw(L)}
+document.addEventListener('click',function(e){if(BUSY)return;var bar=e.target.closest('.mfb');if(!bar){LS.forEach(function(L){if(L.M.op>=0){L.M.op=-1;draw(L)}});return}
  var L=lOf(bar);if(!L)return;var M=L.M,d=e.target.closest('.mfd');
  if(e.target.closest('.mfc')){M.st={};M.q='';M.op=-1;draw(L);return}
- if(d&&e.target.closest('.mfd>button')){var j=+d.dataset.j;M.op=M.op===j?-1:j;draw(L);return}
- var ab=e.target.closest('.mfa button');if(ab&&d){var j2=+d.dataset.j;if(ab.dataset.a==='all')delete M.st[j2];else M.st[j2]={};act(L);return}});
+ if(d&&e.target.closest('.mfd>button')){var j=+d.dataset.j;M.op=M.op===j?-1:j;if(M.op>=0)L=grow(L);draw(L);return}
+ var ab=e.target.closest('.mfa button');if(ab&&d){var j2=+d.dataset.j;if(ab.dataset.a==='all')delete M.st[j2];else M.st[j2]={x:0,s:{}};act(L);return}});
 document.addEventListener('change',function(e){var cb=e.target;if(!cb.matches||!cb.matches('.mfp input[type=checkbox]'))return;var L=lOf(cb);if(!L)return;var M=L.M,j=+cb.closest('.mfd').dataset.j,ks=M.C[j].ks,s=M.st[j];
- if(!s){s={};ks.forEach(function(v){s[v]=1})}if(cb.checked)s[cb.dataset.v]=1;else delete s[cb.dataset.v];M.st[j]=Object.keys(s).length===ks.length?null:s;if(!M.st[j])delete M.st[j];act(L)});
+ if(!s)s=M.st[j]={x:1,s:{}};var v=cb.dataset.v;if(cb.checked===!s.x)s.s[v]=1;else delete s.s[v];if(s.x?!Object.keys(s.s).length:ks.every(function(z){return s.s[z]}))delete M.st[j];act(L)});
 document.addEventListener('input',function(e){if(!e.target.classList||!e.target.classList.contains('mfq'))return;var L=lOf(e.target);if(!L)return;L.M.q=e.target.value;act(L)});
 /* 폰: 찾기 칸을 누르면 칸을 화면 위로 올려 찾은 줄의 단추가 키보드 위에 보임 */
-document.addEventListener('focusin',function(e){var q=e.target;if(innerWidth<=760&&q.matches&&q.matches('.mfq'))setTimeout(function(){if(document.activeElement===q)q.scrollIntoView({block:'start'})},250)});
-document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;LS.forEach(function(L){if(L.M.op>=0){L.M.op=-1;draw(L)}})});
+document.addEventListener('focusin',function(e){var q=e.target;if(!q.matches||!q.matches('.mfq'))return;/* 글자를 치기 전에 남은 줄부터 만듦(치는 중에 표가 새로 그려지지 않게) */if(!BUSY){var L=lOf(q);if(L){var N=grow(L);if(N!==L){q=N.M.bar.querySelector('.mfq')}}}if(innerWidth<=760)setTimeout(function(){if(document.activeElement===q)q.scrollIntoView({block:'start'})},250)});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var z=0;LS.forEach(function(L){if(L.M.op>=0){L.M.op=-1;draw(L);z=1}});if(z){e.stopImmediatePropagation();e.preventDefault()}},true);/* 필터가 열려 있으면 필터만 닫음 */
 function scan(){LS=LS.filter(function(L){return document.contains(L.M.bar)&&document.contains(L.el)});
  [].forEach.call(document.querySelectorAll('.mfb'),function(b){if(!LS.some(function(L){return L.M.bar===b}))b.remove()});
- [].forEach.call(document.querySelectorAll('table'),function(t){if(SKIP.test(t.className)||t.closest('.mfp'))return;var L=t._mfL;if(L&&LS.indexOf(L)>=0){var R=L.rows();if(R.length!==L.M.n||R[0]!==L.M.f)draw(L);return}setup(mkT(t))});
- [].forEach.call(document.querySelectorAll('.rw.h'),function(h){var P=h.parentElement;if(!P||P.closest('#rqd,.rqc,form,.mfp'))return;var L=P._mfL;if(L&&LS.indexOf(L)>=0){var R=L.rows();if(R.length!==L.M.n||R[0]!==L.M.f)draw(L);return}setup(mkR(h))})}
+ [].forEach.call(document.querySelectorAll('table'),function(t){if(!document.contains(t)||SKIP.test(t.className)||t.closest('.mfp'))return;var L=t._mfL;if(L&&LS.indexOf(L)>=0){var R=L.rows();if(R.length!==L.M.n||R[0]!==L.M.f)draw(L);return}setup(mkT(t))});
+ [].forEach.call(document.querySelectorAll('.rw.h'),function(h){var P=h.parentElement;if(!P||!document.contains(h)||P.closest('#rqd,.rqc,form,.mfp'))return;var L=P._mfL;if(L&&LS.indexOf(L)>=0){var R=L.rows();if(R.length!==L.M.n||R[0]!==L.M.f)draw(L);return}setup(mkR(h))})}
 var T=null;new MutationObserver(function(m){if(m.every(function(x){return x.target.closest&&x.target.closest('.mfb')}))return;clearTimeout(T);T=setTimeout(scan,80)}).observe(document.documentElement,{childList:true,subtree:true});
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',scan):scan();
 })();</script><!--/MTFILTER--></body></html>
