@@ -133,7 +133,6 @@ html body .rw.h{border-radius:10px 10px 0 0!important}
 html body button.rw{border-left:1px solid #D5DAE3!important;border-right:1px solid #D5DAE3!important}
 html body table.ct thead th,html body table.cars thead th{background:#26324A!important;box-shadow:inset 0 0 0 999px #26324A!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important}
 html body table.ct td,html body table.cars td,html body table.ct tbody th,html body table.cars tbody th{border-bottom:1px solid #E1E5EB!important}
-html body table.ct tbody tr:nth-child(even) td,html body table.cars tbody tr:nth-child(even) td,html body table.ct tbody tr:nth-child(even) th,html body table.cars tbody tr:nth-child(even) th{background:#F8FAFC!important;box-shadow:inset 0 0 0 999px #F8FAFC!important}
 @media(max-width:760px){html body .wrap>.pn,html body #w>.pn,html body .wrap>.mm,html body #w>.mm,html body #w>.kp,html body #w>.fw,html body #w>.hd{padding:10px 6px!important;border-radius:12px!important}}
 html body h2>small{display:none!important}  /*2026-12-16 사용자 지시: 제목 옆 설명 글 삭제(안 읽음)*/
 </style><style id="mttable">
@@ -151,6 +150,12 @@ html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n5]>tbody>tr>*:nth-ch
 html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n6]>tbody>tr>*:nth-child(6):not([colspan]){text-align:left!important}
 html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n7]>tbody>tr>*:nth-child(7):not([colspan]){text-align:left!important}
 html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n8]>tbody>tr>*:nth-child(8):not([colspan]){text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n9]>tbody>tr>*:nth-child(9):not([colspan]){text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n10]>tbody>tr>*:nth-child(10):not([colspan]){text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n11]>tbody>tr>*:nth-child(11):not([colspan]){text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n12]>tbody>tr>*:nth-child(12):not([colspan]){text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n13]>tbody>tr>*:nth-child(13):not([colspan]){text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n14]>tbody>tr>*:nth-child(14):not([colspan]){text-align:left!important}
 html body:not(#_a):not(#_b):not(#_c) .tlh,html body:not(#_a):not(#_b):not(#_c) .mmh,html body:not(#_a):not(#_b):not(#_c) .rw.h{background:#F5F7FB!important;box-shadow:inset 0 0 0 999px #F5F7FB!important;border-bottom:2px solid #141E34!important}
 html body:not(#_a):not(#_b):not(#_c) .tlh,html body:not(#_a):not(#_b):not(#_c) .tlh *,html body:not(#_a):not(#_b):not(#_c) .mmh,html body:not(#_a):not(#_b):not(#_c) .mmh *,html body:not(#_a):not(#_b):not(#_c) .rw.h,html body:not(#_a):not(#_b):not(#_c) .rw.h *{color:#1B1D22!important;-webkit-text-fill-color:#1B1D22!important;font-weight:800!important}
 html body:not(#_a):not(#_b):not(#_c) button.tlr{background:#FFFFFF!important;box-shadow:none!important;border-top:0!important;border-bottom:1px solid #B4BBC7!important}
@@ -162,7 +167,7 @@ html body:not(#_a):not(#_b):not(#_c) table:not(.notb)>tbody>tr>td,html body:not(
 html body:not(#_a):not(#_b):not(#_c) table:not(.notb)>tbody>tr:hover>td,html body:not(#_a):not(#_b):not(#_c) table:not(.notb)>tbody>tr:hover>th{box-shadow:inset 0 0 0 999px rgba(27,100,218,.06)!important}
 }
 </style><script id="mttablejs">(function(){var RX=/^(~?차종|차량$|공매 차량|안내할 (공매 )?차량(\(차종|$)|낙찰 차 ?차종|회원사(명)?$|비활성 회원사|먼저 연락할|상사|업체|회사|트림|낙찰 차 ?트림)/,q=0;
-function run(){q=0;document.querySelectorAll('table:not(.notb):not([data-nk])').forEach(function(t){var h=t.tHead;if(!h||!h.rows.length)return;var r=h.rows[h.rows.length-1];if(!r.cells.length)return;t.setAttribute('data-nk','1');var i=0;[].forEach.call(r.cells,function(c){i+=c.colSpan||1;if((c.colSpan||1)===1&&i<9&&RX.test(c.textContent.replace(/\s+/g,' ').trim()))t.setAttribute('data-n'+i,'')})})}
+function run(){q=0;document.querySelectorAll('table:not(.notb):not([data-nk])').forEach(function(t){var h=t.tHead;if(!h||!h.rows.length)return;var r=h.rows[h.rows.length-1];if(!r.cells.length)return;t.setAttribute('data-nk','1');var i=0;[].forEach.call(r.cells,function(c){i+=c.colSpan||1;if((c.colSpan||1)===1&&i<15&&RX.test(c.textContent.replace(/\s+/g,' ').trim()))t.setAttribute('data-n'+i,'')})})}
 function later(){if(!q){q=1;requestAnimationFrame(run)}}run();new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true})})();</script></head><body><div class="wrap">
 <div class="top"><h1>공매 회원 연락</h1><div class="sec" role="group" aria-label="공매 구간"><button type="button" data-s="now" aria-pressed="true">이번 공매</button><button type="button" data-s="cmp" aria-pressed="false">지난 공매 전체</button></div></div>
 <div class="sub" id="sub"></div>

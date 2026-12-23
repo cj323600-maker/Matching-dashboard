@@ -96,6 +96,12 @@ html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n5]>tbody>tr>*:nth-ch
 html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n6]>tbody>tr>*:nth-child(6):not([colspan]){text-align:left!important}
 html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n7]>tbody>tr>*:nth-child(7):not([colspan]){text-align:left!important}
 html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n8]>tbody>tr>*:nth-child(8):not([colspan]){text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n9]>tbody>tr>*:nth-child(9):not([colspan]){text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n10]>tbody>tr>*:nth-child(10):not([colspan]){text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n11]>tbody>tr>*:nth-child(11):not([colspan]){text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n12]>tbody>tr>*:nth-child(12):not([colspan]){text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n13]>tbody>tr>*:nth-child(13):not([colspan]){text-align:left!important}
+html body:not(#_a):not(#_b):not(#_c) table:not(.notb)[data-n14]>tbody>tr>*:nth-child(14):not([colspan]){text-align:left!important}
 html body:not(#_a):not(#_b):not(#_c) .tlh,html body:not(#_a):not(#_b):not(#_c) .mmh,html body:not(#_a):not(#_b):not(#_c) .rw.h{background:#F5F7FB!important;box-shadow:inset 0 0 0 999px #F5F7FB!important;border-bottom:2px solid #141E34!important}
 html body:not(#_a):not(#_b):not(#_c) .tlh,html body:not(#_a):not(#_b):not(#_c) .tlh *,html body:not(#_a):not(#_b):not(#_c) .mmh,html body:not(#_a):not(#_b):not(#_c) .mmh *,html body:not(#_a):not(#_b):not(#_c) .rw.h,html body:not(#_a):not(#_b):not(#_c) .rw.h *{color:#1B1D22!important;-webkit-text-fill-color:#1B1D22!important;font-weight:800!important}
 html body:not(#_a):not(#_b):not(#_c) button.tlr{background:#FFFFFF!important;box-shadow:none!important;border-top:0!important;border-bottom:1px solid #B4BBC7!important}
@@ -107,7 +113,7 @@ html body:not(#_a):not(#_b):not(#_c) table:not(.notb)>tbody>tr>td,html body:not(
 html body:not(#_a):not(#_b):not(#_c) table:not(.notb)>tbody>tr:hover>td,html body:not(#_a):not(#_b):not(#_c) table:not(.notb)>tbody>tr:hover>th{box-shadow:inset 0 0 0 999px rgba(27,100,218,.06)!important}
 }
 </style><script id="mttablejs">(function(){var RX=/^(~?차종|차량$|공매 차량|안내할 (공매 )?차량(\(차종|$)|낙찰 차 ?차종|회원사(명)?$|비활성 회원사|먼저 연락할|상사|업체|회사|트림|낙찰 차 ?트림)/,q=0;
-function run(){q=0;document.querySelectorAll('table:not(.notb):not([data-nk])').forEach(function(t){var h=t.tHead;if(!h||!h.rows.length)return;var r=h.rows[h.rows.length-1];if(!r.cells.length)return;t.setAttribute('data-nk','1');var i=0;[].forEach.call(r.cells,function(c){i+=c.colSpan||1;if((c.colSpan||1)===1&&i<9&&RX.test(c.textContent.replace(/\s+/g,' ').trim()))t.setAttribute('data-n'+i,'')})})}
+function run(){q=0;document.querySelectorAll('table:not(.notb):not([data-nk])').forEach(function(t){var h=t.tHead;if(!h||!h.rows.length)return;var r=h.rows[h.rows.length-1];if(!r.cells.length)return;t.setAttribute('data-nk','1');var i=0;[].forEach.call(r.cells,function(c){i+=c.colSpan||1;if((c.colSpan||1)===1&&i<15&&RX.test(c.textContent.replace(/\s+/g,' ').trim()))t.setAttribute('data-n'+i,'')})})}
 function later(){if(!q){q=1;requestAnimationFrame(run)}}run();new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true})})();</script></head><body><div class="wrap">
 <a class="bk" href="./">‹ MATCH-UP 프로젝트로 돌아가기</a><h1>MATCH-UP 프로젝트 사용 안내<span class="cf">[대외비]</span></h1>
 <p class="sub">12/16 경매 뒤 남은 유찰 재고 1,272대 · 분석 기간 최근 8개 회차(10/28~12/16)</p>
