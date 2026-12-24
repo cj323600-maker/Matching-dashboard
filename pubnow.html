@@ -231,12 +231,12 @@ const tbl=(cls,H,R,id)=>`<table class="pn ${cls||''}"><thead><tr>${H.map(h=>`<th
 const pgT=r=>(r.pg-(r.pg1||0)?' · 결과 없음(미실시) '+f(r.pg-(r.pg1||0))+'건':'')+(r.pg1?' · 결과 전 '+f(r.pg1)+'건':'');
 const kp=(c,a,b,u,x)=>`<div class="kp ${c}"><span>${a}</span><b>${typeof b==='string'?b:f(b)}<small>${u}</small>${x?`<i>${x}</i>`:''}</b></div>`;
 function head(){const N=SEC==='now';document.querySelectorAll('.sec button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===SEC));$('kps').className='kps'+(N?' k5':'');
- if(!N){const S=C.S;$('end').innerHTML='';$('sub').textContent=`공매 ${S.rmin}~${S.rmax}회차 전체 이력(낙찰 ${f(S.pw)}건 · 유찰 ${f(S.pu)}건${pgT(S)}) · 경매 ${dd(S.amin)}~${dd(S.amax)} · 공매에 나온 사양 ${f(S.groups)}가지 중 경매 낙찰이 있는 사양 ${f(S.both)}가지`;
+ if(!N){const S=C.S;$('end').innerHTML='';$('sub').textContent=`공매 ${S.rmin}~${S.rmax}회차 전체 이력(낙찰 ${f(S.pw)}건 · 유찰 ${f(S.pu)}건${pgT(S)}) · 경매 ${dd(S.amin)}~${dd(S.amax)}`;
   $('kps').innerHTML=kp('','공매 출품',S.pn,'건')+kp('','공매 낙찰률',p1(S.pw/(S.pw+S.pu)*100),'%')+kp('','같은 사양 경매 낙찰',S.aw,'대')+kp('m','경매만 낙찰 회원사',S.ma,'개소')+kp('','공매 · 경매 둘 다',S.mb,'개소')+kp('','공매만 낙찰 회원사',S.mp,'개소');return}
  const c={};D.cars.forEach(x=>c[x.st]=(c[x.st]||0)+1);
  /* 2026-12-23 회원운영 시험: 끝난 회차는 첫 문장에 '지금 연락할 회원사 없음', 지난 결과는 둘째 줄 */
  $('end').innerHTML=!END()?'':'<div class="endn"><b class="e1">지금 연락할 회원사 없음</b><span class="e2">'+NXR().n+'회차 출품 자료가 들어오면 연락할 회원사 표시('+NXR().d+' 시작 예상'+(NXR().o?', 예상일 지남':'')+')</span></div><p class="endr"><b>아래는 '+RD_+' 지난 기록</b> · '+DL()+' 종료 · '+Object.keys(c).sort((a,b)=>/낙찰|유찰/.test(b)-/낙찰|유찰/.test(a)||c[b]-c[a]).map(k=>esc(sNm(k))+' '+f(c[k])+'대').join(' · ')+(D.ns||D.nu?' · 그 뒤 경매에서 낙찰 '+f(D.ns)+'대 · 유찰 '+f(D.nu)+'대':'')+(D.nk>3?' · 경매 결과 확인 전 '+f(D.nk)+'대':'')+'</p>';
- $('sub').innerHTML=(END()?'<span class="endb">'+DL()+' 종료</span>':'')+esc(D.round+' · 공매 기간 '+D.s.replace(/^\d{4}-/,'').replace('-','/')+' ~ '+D.e.replace(/^\d{4}-/,'').replace('-','/')+' · 경매 낙찰 차는 '+D.base+' 기준');
+ $('sub').innerHTML=(END()?'<span class="endb">'+DL()+' 종료</span>':'')+esc(D.round+' · 공매 기간 '+D.s.replace(/^\d{4}-/,'').replace('-','/')+' ~ '+D.e.replace(/^\d{4}-/,'').replace('-','/'));
  $('kps').innerHTML=kp('',END()?RD_+' 공매 출품':'이번 공매 출품',D.n,'대',D.ns?'이 중 경매 낙찰 '+f(D.ns)+'대':'')+kp('','같은 트림 · 연식 · 유종 · 선루프 연결',D.n1,'대')+kp('','차종 · 연식 · 유종만 연결',D.n2,'대')+kp('','연결 없음',D.n0-(D.nx||0),'대',D.nx?'차량 자료 없음 '+f(D.nx)+'대':'')+(END()?kp('','매칭 회원사',D.mem.length,'개소'):kp('m','연락할 회원사',D.mem.length,'개소'))}
 /* 공매 차에 주행거리가 없으면 나머지 조건으로 가장 비슷한 차를 고름 */const nkT=(c,s)=>c.km==null&&c.ref?s+'<span class="lv0">주행거리 자료 없음</span>':'';
 const lvc=lv=>lv.startsWith('같은 트림')?'lv1':lv.startsWith('같은 차종')?'lv2':'lv0';
@@ -261,7 +261,7 @@ function draw(){const N=SEC==='now';
  head();$('more').hidden=true;document.documentElement.classList.toggle('pend',N?END():!cmpL().some(z=>!z[2]));/* 끝난 회차와 요청할 사양이 없는 지난 공매 전체는 요청 칸을 숨김 */
  if(N)$('cd').innerHTML=`<div class="card cw" id="tb"><div class="rqr tl">${vb('mem',V==='mem',END()?RD_+' 기록 · 회원사별':LM()+'별')}${vb('car',V==='car',END()?RD_+' 기록 · 차량별':'공매 차량별')}${FIN()?vb('uo',UO,'유찰 차량만'):''}<span class="cnt">최근 낙찰 순</span></div>${V==='car'?carT():memT()}</div>`;
  else{$('cd').innerHTML=`<div class="card cw"><div class="rqr tl">${vb('gap',GAP,`공매 유찰 · 경매 낙찰 ${GA}대 이상 · 경매 낙찰률 ${GP}%p 이상 높은 사양`)}${vb('all',!GAP,'공매에 나온 사양 전체')}<span class="cnt" id="cnt"></span></div>${tbl('cmp',CH,'','tb')}</div>`;rows()}
- $('note').textContent=N?'같은 트림 · 연식 · 유종 · 선루프 낙찰 차 가운데 사고 구분 · 평가등급 · 주행거리가 가장 비슷한 차를 낙찰받은 회원사와 연결(공매 차에 주행거리 자료가 없으면 나머지 조건으로), 없으면 같은 차종 · 연식 · 유종. 공매 차량 자신의 낙찰 기록과 개인 · 당사 낙찰은 제외.':'사양 = 차종 · 연식 · 트림 · 유종 · 배기량 · 변속기가 모두 같은 차. 공매 낙찰률 = 낙찰 ÷ (낙찰 + 유찰). 위쪽 회원사 구분은 공매에 나온 사양 기준, 회원사당 1번. 개인 · 당사 낙찰 제외.';size()}
+ $('note').textContent='';size()}
 document.querySelector('.sec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.s===SEC)return;SEC=b.dataset.s;MORE=false;draw()});
 $('more').onclick=()=>{MORE=!MORE;rows()};
 $('cd').addEventListener('click',e=>{const b=e.target.closest('button.v');if(b){const k=b.dataset.v;if(k==='uo'){UO=!UO;draw()}else if(k==='mem'||k==='car'){V=k;draw()}else{GAP=k==='gap';MORE=false;document.querySelectorAll('.tl button.v').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.v==='gap')===GAP));rows()}return}
