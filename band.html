@@ -327,7 +327,8 @@ function out(g){ALLC=g.head&&!vis(g.head)?1:0;var rows=g.rows(),hd0=g.head?cells
  if(ALLC)X.forEach(function(r){r.forEach(function(e,c){var h=hd0[c]||'';if(h&&e.t.indexOf(h+' · ')===0)e.t=e.t.slice(h.length+3);e.t=e.t.replace(/^([-+▼]?[\d,.]+) · (대|종|개소|만원|회|건|%)$/,'$1 $2')})});
  /* 머리글에 단위가 있으면 값 끝 단위를 떼어 엑셀에서 바로 합계 · 정렬 */
  X.forEach(function(r){r.forEach(function(e,c){var m=/\((대|종|개소|곳|만원|회|건|%|만 km)\)/.exec(hd0[c]||'');if(m){var u=e.t.replace(/,/g,'').match(/^([-+▼]?\d+(?:\.\d+)?)\s*(대|종|개소|곳|만원|회|건|%|만 km)?$/);if(u)e.t=u[1].replace('▼','-').replace('+','')}/* '215 낮음'은 정렬되게 음수로 */if(/차이/.test(hd0[c]||'')){var w=/^([\d,]+) (낮음|높음)$/.exec(e.t);if(w)e.t=(w[2]==='낮음'?'-':'')+w[1].replace(/,/g,'')}e.t=e.t.replace(/(\s*·?\s*(회원 |가격 )?상세)+$/,'')})});
- var hd=[];for(c=0;c<nc;c++){hd.push((hd0[c]||'').replace(/ · (?=\()/g,''));K[c].forEach(function(k,j){hd.push((hd0[c]||'')+' 구분'+(K[c].length>1?' '+(j+1):''))})}
+ var hd=[];for(c=0;c<nc;c++){hd.push((hd0[c]||'').replace(/ · (?=\()/g,''));K[c].forEach(function(k,j){hd.push(chN(k,c)||(hd0[c]||'')+' 구분'+(K[c].length>1?' '+(j+1):''))})}
+ /* 꼬리표 칸 이름은 값을 보고 붙임(2026-12-27: '회원사 구분 1 · 회원사 구분 2'로 나와 무슨 칸인지 알 수 없던 것) */function chN(k,c){var V=[];X.forEach(function(r){(r[c]?r[c].ch:[]).forEach(function(h){if(h.k===k)V.push(h.v)})});var is=function(z){return V.length&&V.every(function(v){return z.test(v)})},m=/^(최근 \d+개 회차) 낙찰/.exec(V[0]||'');return is(/^(수출|내수)( 회원)?$/)?'수출 · 내수 구분':m&&is(/^최근 \d+개 회차 낙찰/)?m[1]+' 낙찰 여부':is(/재출품 확인/)?'재출품 확인':is(/^낙찰취소/)?'낙찰취소':''}
  var D=X.map(function(r){var o=[];for(var c=0;c<nc;c++){var e=r[c];o.push(e?e.t:'');K[c].forEach(function(k){var h=e?e.ch.filter(function(z){return z.k===k})[0]:null;o.push(h?h.v:'')})}return o});
  /* 막대 그림만 있어 늘 빈 열은 뺌(2026-12-24) */
  for(c=hd.length-1;c>=0;c--)if(/막대$/.test(hd[c])&&D.every(function(r){return !r[c]})){hd.splice(c,1);D.forEach(function(r){r.splice(c,1)})}
