@@ -189,7 +189,7 @@ function cellsX(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children
  /* 2026-12-24 여러 칸을 합친 칸은 빈 칸을 채워 뒤 값이 제 열에 오게 함. 합계 줄의 합친 칸 설명 글은 값이 아니라 뺌 */
  var sm=c.some(function(x){return /^(합계|전체 합계|총계)/.test((x.textContent||'').trim())}),o=[];
  c.forEach(function(x){var n=x.colSpan||1,v=one(x);if(n>1&&sm&&!/^(합계|전체|총계|[-+▼]?[\d,.]+)/.test(v.t))v={t:'',ch:[]};o.push(v);for(;n>1;n--)o.push({t:'',ch:[]})});return o;
- function one(x){if(x.closest('.cqt,.nwt'))return {t:x.hasAttribute('data-xv')?x.getAttribute('data-xv'):txt(x),ch:[]};/* 카드 목록 창(mt_cards.js)의 색 꼬리표는 그 칸의 값 */var ch=[].filter.call(x.querySelectorAll(CHS),function(y){return shown(y)&&y.textContent.trim()});if(!ch.length)return {t:txt(x),ch:[]};
+ function one(x){if(x.closest('.cqt,table.nwt'))return {t:x.hasAttribute('data-xv')?x.getAttribute('data-xv'):txt(x),ch:[]};/* 카드 목록 창(mt_cards.js)의 색 꼬리표는 그 칸의 값 */var ch=[].filter.call(x.querySelectorAll(CHS),function(y){return shown(y)&&y.textContent.trim()});if(!ch.length)return {t:txt(x),ch:[]};
   var t=txt0(x,CHS);
   return {t:t,ch:ch.map(function(y){return {k:(y.className||'').trim().replace(/^stc .*/,'stc'),v:y.textContent.replace(/\s+/g,' ').trim()}})}}}
 /* 필터 줄(mt_filter.py)에서 고른 값: 하나면 그 이름, 여럿이면 '출품사 3개소'. 2026-12-25 창 안 구분 단추(data-es)로 고른 것도 넣음(제목에 이미 있으면 뺌) */

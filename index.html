@@ -769,13 +769,13 @@ const tpOn=o=>o.tn?o.tn.filter(n=>[...RQA.values()].some(x=>x.b===o.b&&(tpoI(x,n
 /* 30종 한 파일(차종 한 줄 · 많이 낙찰된 트림 3가지) · 트림별 한 파일 */
 /* 엑셀(CSV) 저장 1개소(지금 리스트 · 지난 회차 함께 씀, 2026-12-29) */
 const tpSv=(R,nm)=>{const q=v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+R.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=nm+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
-const tpX=k=>{if(k==='xh'){const H=TOPH[TH];if(!H)return;const W={A:'8',B:'6~7',C:'4~5',D:'2~3'},n1=(a,b)=>b?(a/b*100).toFixed(1):'',R=[];['A','B','C','D'].forEach(g=>H.L.filter(x=>x[1]===g).sort((a,b)=>b[4]-a[4]||b[4]/b[3]-a[4]/a[3]).forEach((x,i)=>R.push([W[g]+'회 연속 낙찰',i+1,x[0],n1(x[4],x[3]),x[5]||0,x[5]?x[6]:0,n1(x[6],x[5])])));tpSv([[(H.src==='order'?kaaO(String(H.b).split('~').pop())+' 오더 리스트 ':H.r+' 경매 전 자료로 뽑은 리스트 ')+H.L.length+'종 · 기준 기간 '+H.b],['구간','구간 순위','차종 · 연식','선정 때 낙찰률(%)',H.r+' 초회 출품(대)',H.r+' 초회 낙찰(대)',H.r+' 초회 낙찰률(%)'],...R],'MATCH-UP_공급_필요_차종_리스트_'+H.r.replace('/','월')+'일_결과_'+H.L.length+'종');return}
+const tpX=k=>{if(k==='xh'){const H=TOPH[TH];if(!H)return;const W={A:'8',B:'6~7',C:'4~5',D:'2~3'},n1=(a,b)=>b?(a/b*100).toFixed(1):'',R=[];['A','B','C','D'].forEach(g=>H.L.filter(x=>x[1]===g).sort((a,b)=>b[4]-a[4]||b[4]/b[3]-a[4]/a[3]).forEach((x,i)=>R.push([W[g]+'회 연속 낙찰',i+1,x[0],n1(x[4],x[3]),x[5]||0,x[5]?x[6]:0,n1(x[6],x[5])])));tpSv([[(H.src==='order'?kaaO(String(H.b).split('~').pop())+' 오더 리스트 ':H.r+' 경매 전 자료로 뽑은 리스트 ')+H.L.length+'종 · 기준 기간 '+H.b],['구간','구간 순위','차종 · 연식','선정 때 낙찰률(%)',H.r+' 초회 출품(대)',H.r+' 초회 낙찰(대)',H.r+' 초회 낙찰률(%)'],...R],'MATCH-UP_공급_필요_차종_'+H.r.replace('/','월')+'일_결과_'+H.L.length+'종');return}
  const M=TOP.meta,mm=mk==='수출'||mk==='내수'?mk:'전체',G={A:0,B:1,C:2,D:3},A=TOP.mk['전체'].filter(r=>mm==='전체'||r.mkt===mm).sort((a,b)=>G[a.g]-G[b.g]||b.wf-a.wf),n1=v=>v==null?'':(+v).toFixed(1),C={};
  /* 화면과 같이 영업 5개 팀 기기에서는 내 팀 초회 출품 칸을 넣음. 트림별 대수 = r.tm[팀][2](mt_topteam.py)(2026-12-24) */const mt=rqMe(),me=TPT.includes(mt)&&A.every(r=>r.tm)?mt:'',mn=r=>me?[(r.tm[me]||[0,0])[1],(r.tm[me]||[0])[0]]:[],mz=(r,z)=>me?[r.tm[me]?r.tm[me][2]?r.tm[me][2][z.trim]||0:'':0]:[];
  const hd=['구간','구간 순위','차종','연식(년)','초회 낙찰(대)','초회 출품(대)','초회 낙찰률(%)'].concat(me?['내 팀 초회 낙찰(대)','내 팀 초회 출품(대)']:[],'낙찰가 중앙값(만원)'),R=[k==='tr'?hd.concat('트림','트림 초회 낙찰(대)','트림 초회 출품(대)','트림 초회 낙찰률(%)',me?['트림 내 팀 초회 출품(대)']:[],'트림 낙찰가 중앙값(만원)'):hd.concat('많이 낙찰된 트림 1','트림 1 초회 낙찰(대)','많이 낙찰된 트림 2','트림 2 초회 낙찰(대)','많이 낙찰된 트림 3','트림 3 초회 낙찰(대)')];
  A.forEach(r=>{C[r.g]=(C[r.g]||0)+1;const b=[(M.gw||{})[r.g]+'회 연속 낙찰',C[r.g],r.model,r.y,r.wf,r.nf,n1(r.rf),...mn(r),r.p?r.p[1]:''],t=r.trims.slice().sort((a,c)=>c.wf-a.wf||c.nf-a.nf);if(k==='tr')t.forEach(z=>R.push(b.concat(z.trim,z.wf,z.nf,z.nf?n1(z.rf):'',...mz(r,z),z.p?z.p[1]:'')));else R.push(b.concat([0,1,2].flatMap(i=>t[i]&&t[i].wf?[t[i].trim,t[i].wf]:['',''])))});
  const d=new Date(),ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'),mn1=mm==='전체'?'':mm+' '/* 수출 · 내수로 거른 파일은 이름에 구분(2026-12-27) */;
- tpSv([['공급 필요 차종 '+mn1+A.length+'종'+(k==='tr'?' 트림별':'')+' · 최근 '+M.nw+'개 회차 '+M.rounds[0]+'~'+M.rounds[M.rounds.length-1]+(me?' · 내 팀 = '+me:'')+' · 내려받은 날 '+ds.slice(0,4)+'.'+ds.slice(4,6)+'.'+ds.slice(6)]].concat(R),'MATCH-UP_공급_필요_차종_리스트_'+mn1.replace(' ','_')+A.length+'종'+(k==='tr'?'_트림별':'')+'_'+ds)};
+ tpSv([['공급 필요 차종 '+mn1+A.length+'종'+(k==='tr'?' 트림별':'')+' · 최근 '+M.nw+'개 회차 '+M.rounds[0]+'~'+M.rounds[M.rounds.length-1]+(me?' · 내 팀 = '+me:'')+' · 내려받은 날 '+ds.slice(0,4)+'.'+ds.slice(4,6)+'.'+ds.slice(6)]].concat(R),'MATCH-UP_공급_필요_차종_'+mn1.replace(' ','_')+A.length+'종'+(k==='tr'?'_트림별':'')+'_'+ds)};
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('label.tck'))e.stopPropagation()},true);
 document.addEventListener('change',e=>{const c=e.target;if(c.dataset&&c.dataset.tck){TSEL[c.checked?'add':'delete'](c.dataset.tck);tSelU()}});
 document.addEventListener('keydown',e=>{if(e.target.dataset&&e.target.dataset.tck&&e.key!=='Tab'&&e.key!=='Escape')e.stopPropagation()},true);
@@ -783,11 +783,11 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-t
  if(b.dataset.tpq!=='all')return;
  rqMany(tpAL())},true);
 /* 2026-12-21 사용자 지시("위에 기간을 조정할 수 있는 슬라이더"): 공급 필요 차종 최근 4~10개 회차, 자료 topw/N.js(고를 때 불러옴) */
-function setT(N){const go=()=>{TH=null; TOP=TOPW[N]; tsel=null; ttr=null; tf={}; render();}; if(TOPW[N]) return go(); const sc=document.createElement('script'); sc.src='topw/'+N+'.js?v=261230082738'; sc.onload=go; document.head.appendChild(sc);}
+function setT(N){const go=()=>{TH=null; TOP=TOPW[N]; tsel=null; ttr=null; tf={}; render();}; if(TOPW[N]) return go(); const sc=document.createElement('script'); sc.src='topw/'+N+'.js?v=261230083303'; sc.onload=go; document.head.appendChild(sc);}
 /* 2026-12-22 사용자 지시("버벅거리고 부드러움이 없어"): 끄는 동안은 손잡이와 글자만 바로 따라오고(목록은 그대로), 놓으면 가까운 회차로 0.16초 미끄러진 뒤 목록을 바꿈. 기간별 자료는 슬라이더에 손을 대는 순간 미리 받음 */
 (function(){const is=e=>e.target.classList&&e.target.classList.contains('trg'),pn=(x,v)=>{x.style.setProperty('--p',((v-4)/6*100)+'%');const N=Math.round(v),l=x.closest('.tsl').querySelector('b');if(l&&x._n!==N){x._n=N;const D=TOPW[N]&&TOPW[N].meta.rounds;l.textContent='최근 '+N+'개 회차'+(D?' · '+D[0]+'~'+D[D.length-1]:'')}};
 let af=0;const snap=(x,N)=>{cancelAnimationFrame(af);const a=+x.value,t0=performance.now(),st=t=>{const k=Math.min(1,(t-t0)/160),v=a+(N-a)*(1-(1-k)*(1-k));x.value=k<1?v:N;pn(x,k<1?v:N);if(k<1)af=requestAnimationFrame(st);else if(!TOP||TOP.meta.nw!==N)requestAnimationFrame(()=>setT(N))};af=requestAnimationFrame(st)};
-const pre=()=>{if(window._tp)return;window._tp=1;[4,5,6,7,9,10].forEach(N=>{if(TOPW[N])return;const c=document.createElement('script');c.async=true;c.src='topw/'+N+'.js?v=261230082738';document.head.appendChild(c)})};
+const pre=()=>{if(window._tp)return;window._tp=1;[4,5,6,7,9,10].forEach(N=>{if(TOPW[N])return;const c=document.createElement('script');c.async=true;c.src='topw/'+N+'.js?v=261230083303';document.head.appendChild(c)})};
 document.addEventListener('pointerover',e=>{if(is(e))pre()},{passive:true});document.addEventListener('pointerdown',e=>{if(is(e)){cancelAnimationFrame(af);pre()}},{passive:true});
 document.addEventListener('input',e=>{if(is(e))pn(e.target,+e.target.value)});document.addEventListener('change',e=>{if(is(e))snap(e.target,Math.round(+e.target.value))});
 document.addEventListener('keydown',e=>{if(!is(e))return;const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];const N=e.key==='Home'?4:e.key==='End'?10:d?Math.max(4,Math.min(10,Math.round(+e.target.value)+d)):0;if(N){e.preventDefault();pre();snap(e.target,N)}})})();
@@ -979,7 +979,7 @@ const FRS={kpi:'kpi.html',pub:'pub.html',pcmp:'pubnow.html?v=pubcmp',pnow:'pubno
 /* 2026-12-23 6차: 인터넷이 끊긴 사이 불러오지 못한 안쪽 화면은 다시 누르거나 연결되면 새로 받음 */
 const frOk=f=>{try{return !!f.contentDocument}catch(e){return false}};addEventListener('online',()=>{const f=document.querySelector('#app iframe[data-fr]');if(f&&!frOk(f))setTimeout(render,600)});
 /* 2026-12-25 메뉴를 바꿀 때마다 같은 2.8MB 파일을 다시 받던 것: 주소를 파일마다 하나로 두고(고르는 값은 # 뒤, tools/mt_fast.py가 되돌림) 브라우저 저장본을 씀. 연 뒤에 서버의 게시 시각만 물어(1분에 한 번) 새로 게시됐으면 새 주소로 바꿔 끼움 */
-const FV={},FT={},frU=(k,q)=>{const [a,b]=FRS[k].split('?');return a+'?b='+(FV[a]||'261230082738')+'#!'+[b,'e=1',q].filter(Boolean).join('&')};
+const FV={},FT={},frU=(k,q)=>{const [a,b]=FRS[k].split('?');return a+'?b='+(FV[a]||'261230083303')+'#!'+[b,'e=1',q].filter(Boolean).join('&')};
 const frNew=f=>{const a=(f.getAttribute('src')||'').split('?')[0],t=Date.now();if(!/^[a-z]+\.html$/.test(a)||t-(FT[a]||0)<6e4)return;FT[a]=t;let m0=0;try{m0=Date.parse(f.contentDocument.lastModified)}catch(e){}if(!m0)return;fetch(a+'?b='+Math.floor(t/6e4),{method:'HEAD',cache:'no-store'}).then(r=>{const m=r.ok&&Date.parse(r.headers.get('last-modified')||'');if(!m||m<m0+2e3||FV[a]===m)return;FV[a]=m;if(!f.isConnected||Date.now()-t>8e3||document.querySelector('#ypw,#rqd,.tpd')||knB(f.contentWindow)/* 그사이 고르거나 쓴 것이 있으면 그대로(다음에 열 때 새 판) */)return;const u=a+'?b='+m+'#'+f.getAttribute('src').split('#')[1];f.setAttribute('data-src',u);f.contentWindow.location.replace(u)}).catch(()=>{})};
 document.addEventListener('load',e=>{const f=e.target;if(f&&f.dataset&&f.dataset.fr){f.classList.remove('ld');frNew(f)}},true);
 function renderFrame(){const W=wide(), el=document.getElementById('app'); el.className='app t1'+(W?' w':''); const cur=el.querySelector('iframe[data-fr]'); if(cur&&cur.dataset.fr===mode&&frOk(cur)) return;
@@ -1144,7 +1144,7 @@ let asel=null;
 const BMAX=10, BMIN=4, bLab=N=>{const R=BAL.rounds;return `최근 ${N}개 회차 · ${R[0]}~${R[R.length-1]}`};
 const bSl=()=>`<div class="lg" style="padding-top:0"><span>기간 <b>${bLab(BAL.N)}</b>(고정)</span></div>`;   /* 2026-12-18 v2 0-2: 운영 화면 기간 고정 */
 function setB(N){const go=()=>{BAL=BALW[N].bal; REACT=BALW[N].react; _reb=0; BKM.m=null; bsel=null; asel=null; ttr=null; render();};
-  if(BALW[N]) return go(); const sc=document.createElement('script'); sc.src='balw/'+N+'.js?v=261230082738'; sc.onload=go; sc.onerror=()=>{const e=document.querySelector('.wsl .wlb'); if(e) e.textContent='기간 자료를 불러오지 못했습니다';}; document.head.appendChild(sc);}
+  if(BALW[N]) return go(); const sc=document.createElement('script'); sc.src='balw/'+N+'.js?v=261230083303'; sc.onload=go; sc.onerror=()=>{const e=document.querySelector('.wsl .wlb'); if(e) e.textContent='기간 자료를 불러오지 못했습니다';}; document.head.appendChild(sc);}
 /* 2026-12-04 사용자 지시: 경매운영사업부 = 신규 회원 · 기존 회원. 기존 회원은 차종이 아니라 회원 축(전체 · 수출 · 내수). 비활동 회원 중 유찰 차종을 받아 갈 수 있는 회원사를 찾아 오더 */
 let omk='전체', oview='m', omore=false;
 const BKM=()=>{if(BKM.m)return BKM.m;REB(BAL);const m={};BAL.side.member.concat(BAL.side.price).forEach((c,i)=>{m[c.k]=[c,i]});return BKM.m=m};
@@ -1289,7 +1289,7 @@ function sheet(u){const t=u.v==='강함', c=u.v==='약함'||u.v==='중단';
    <details class="more"><summary>많이 사 간 나라 · 회원사 · 연식 1년 단위 표</summary>${u.ct.length?`<div class="sh4">많이 사 간 나라(대)</div>`+u.ct.map(x=>`<div class="br"><span>${x[0]}</span><u><i style="width:${x[1]/mxc*100}%"></i></u><b>${f(x[1])}대</b></div>`).join(''):''}
    ${buyers(u.tb,u.w)}${segT(u.seg)}</details><button class="lnk" data-pop="${u.nm}|${u.yr}">${u.nm} ${u.yr} 판정 세부 근거 보기 ›</button><button class="cls" data-close="1">닫기</button></div>`;}
 // 세부 근거 팝업: 상세 화면을 한 번만 미리 불러 두고(숨김), 누르면 차종만 바꿔 바로 보여 줌(2026-11-26 사용자 지적: 매번 새로 불러와 느림)
-let popReady=false, popWant=null; const POPV='261230082738';
+let popReady=false, popWant=null; const POPV='261230083303';
 const popUrl=k=>'about:blank';   /* 2026-12-18 v2 0-2: 구버전 엔진(detail.html) 연결 끊음 */
 function popFrame(){let d=document.getElementById('popf'); if(!d){d=document.createElement('div'); d.id='popf'; d.className='off wait'; d.innerHTML=`<div class="pl">세부 근거를 불러오는 중</div><iframe title="차량 선정 세부 근거"></iframe><button data-popx="1" aria-label="세부 근거 닫기">닫기 ✕</button>`; document.body.appendChild(d);
     const fr=d.querySelector('iframe'); fr.addEventListener('load',()=>{popReady=true; d.classList.remove('wait'); if(popWant&&!decodeURIComponent(fr.src).endsWith('#pop='+popWant)) fr.src=popUrl(popWant);}); fr.src=popUrl(popWant||'_');} return d;}
@@ -1458,7 +1458,7 @@ function cellsX(r){var c=r.cells?[].slice.call(r.cells):[].slice.call(r.children
  /* 2026-12-24 여러 칸을 합친 칸은 빈 칸을 채워 뒤 값이 제 열에 오게 함. 합계 줄의 합친 칸 설명 글은 값이 아니라 뺌 */
  var sm=c.some(function(x){return /^(합계|전체 합계|총계)/.test((x.textContent||'').trim())}),o=[];
  c.forEach(function(x){var n=x.colSpan||1,v=one(x);if(n>1&&sm&&!/^(합계|전체|총계|[-+▼]?[\d,.]+)/.test(v.t))v={t:'',ch:[]};o.push(v);for(;n>1;n--)o.push({t:'',ch:[]})});return o;
- function one(x){if(x.closest('.cqt,.nwt'))return {t:x.hasAttribute('data-xv')?x.getAttribute('data-xv'):txt(x),ch:[]};/* 카드 목록 창(mt_cards.js)의 색 꼬리표는 그 칸의 값 */var ch=[].filter.call(x.querySelectorAll(CHS),function(y){return shown(y)&&y.textContent.trim()});if(!ch.length)return {t:txt(x),ch:[]};
+ function one(x){if(x.closest('.cqt,table.nwt'))return {t:x.hasAttribute('data-xv')?x.getAttribute('data-xv'):txt(x),ch:[]};/* 카드 목록 창(mt_cards.js)의 색 꼬리표는 그 칸의 값 */var ch=[].filter.call(x.querySelectorAll(CHS),function(y){return shown(y)&&y.textContent.trim()});if(!ch.length)return {t:txt(x),ch:[]};
   var t=txt0(x,CHS);
   return {t:t,ch:ch.map(function(y){return {k:(y.className||'').trim().replace(/^stc .*/,'stc'),v:y.textContent.replace(/\s+/g,' ').trim()}})}}}
 /* 필터 줄(mt_filter.py)에서 고른 값: 하나면 그 이름, 여럿이면 '출품사 3개소'. 2026-12-25 창 안 구분 단추(data-es)로 고른 것도 넣음(제목에 이미 있으면 뺌) */
