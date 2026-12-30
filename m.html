@@ -11,7 +11,7 @@ function call(type,m,def){var o={type:type,message:String(m==null?'':m),def:def=
 var RULE=[
 [/요청 보내기를 막아/,'전체 요청 보내기 잠금'],[/^이미 모두 요청 중/,'모두 요청 중'],[/요청 리스트에 올립니다/,'요청 보내기','요청 보내기'],
 [/완료한 .*(다시 보낼까요|다시 보냅니다)|이미 완료한 요청/,'완료한 요청 다시 보내기','다시 보내기'],[/한 번 더 올릴까요|한 번 더 올립니다/,'이미 보낸 요청','한 번 더 보내기'],
-[/닫으면 사라집니다/,'저장하지 않은 내용','닫기','계속 작성'],[/각 팀장에게 바로 배정합니다/,'오더 배정','배정'],[/이 기록을 지웁니다/,'기록 삭제','기록 삭제','취소',1],
+[/닫으면 사라집니다/,'저장하지 않은 내용','닫기','계속 작성',1],[/각 팀장에게 바로 배정합니다/,'오더 배정','배정'],[/이 기록을 지웁니다/,'기록 삭제','기록 삭제','취소',1],
 [/^묶음 .*모두 취소|^요청 취소 사유/,'요청 취소 사유','저장','닫기'],[/^거절.*사유/,'거절 사유','저장'],[/^미완료.*사유/,'미완료 사유','저장'],[/사유/,'사유 입력','저장'],
 [/다시 요청합니다/,'다시 요청','다시 요청'],[/만원으로 저장할까요/,'내린 금액 확인','저장','다시 적기'],[/^기록된 수/,'기록된 수와 다른 결과 수','그대로 저장'],[/누적 수를 .*고칩니다/,'누적 수 고치기','고치기'],
 [/결과로 바꾸려면/,'기록된 결과 바꾸기','결과 바꾸기','그대로 두기'],[/확인 전으로 되돌리려면/,'확인 전으로 되돌리기','되돌리기'],
@@ -22,7 +22,7 @@ function decl(s){return s.replace(/할까요\??/g,'합니다').replace(/낼까�
 function fmt(type,msg){var L=msg.replace(/\r/g,'').split('\n').map(function(s){return s.trim()}).filter(Boolean),o={t:type==='confirm'?'내용 확인':type==='prompt'?'내용 입력':'안내',ok:type==='prompt'?'저장':'확인',no:'취소',red:0,rows:[],tab:[],p:[],lab:'',req:0},i,m;
  for(i=0;i<RULE.length;i++)if(RULE[i][0].test(msg)){o.t=RULE[i][1];if(type!=='alert'){o.ok=RULE[i][2]||o.ok;o.no=RULE[i][3]||o.no;o.red=RULE[i][4]||0}break}
  var row=function(a,b){if(b)o.rows.push([a,b])},say=function(s,b){s=decl(s);if(s)o.p.push([s,b||0])},who=function(b){row('받는 팀',b[0]);if(b[1])row(b[3]||'요청',b[1]);if(b[2])row('기한',b[2])};
- if(type==='prompt'){o.req=/꼭 적기/.test(msg);o.lab=/사유/.test(msg)?'사유':o.t;if((m=/^묶음 ([\d,]+건) 모두 취소/.exec(msg)))say('묶음 '+m[1]+'을 모두 취소합니다',1);else if(o.t==='내용 입력')L.forEach(function(s){say(s)});return o}
+ if(type==='prompt'){o.req=/꼭 적기/.test(msg);o.lab=/사유/.test(msg)?'사유':o.t;if((m=/^묶음 ([\d,]+건) 모두 취소/.exec(msg)))say('묶음 '+m[1]+'을 모두 취소합니다',1);else if((m=/\n대상 (.+)$/.exec(msg)))say(m[1],1)/* 요청 전체가 끝난다는 것을 알 수 있게 대상을 보임(2026-12-30) */;else if(o.t==='내용 입력')L.forEach(function(s){say(s)});return o}
  L.forEach(function(s,n){var g=s.split(' · ');
   if((m=/^([^\t]+)\t(.+)$/.exec(s))){row(m[1],m[2]);return}/* 탭으로 나눈 글 = 이름 칸 · 값 칸(2026-12-24 보낼 요청 확인 창) */
   if((m=/^(이번 경매분을 이미 완료한 요청입니다)\((.+)\)$/.exec(s))){var d=/ · 기한 ([^·]+)$/.exec(m[2]),x=(d?m[2].slice(0,d.index):m[2]).split(' · ');who([x[0],x.slice(1).join(' · '),d&&d[1]]);say(m[1]);return}

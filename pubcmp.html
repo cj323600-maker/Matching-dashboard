@@ -11,7 +11,7 @@ function call(type,m,def){var o={type:type,message:String(m==null?'':m),def:def=
 var RULE=[
 [/요청 보내기를 막아/,'전체 요청 보내기 잠금'],[/^이미 모두 요청 중/,'모두 요청 중'],[/요청 리스트에 올립니다/,'요청 보내기','요청 보내기'],
 [/완료한 .*(다시 보낼까요|다시 보냅니다)|이미 완료한 요청/,'완료한 요청 다시 보내기','다시 보내기'],[/한 번 더 올릴까요|한 번 더 올립니다/,'이미 보낸 요청','한 번 더 보내기'],
-[/닫으면 사라집니다/,'저장하지 않은 내용','닫기','계속 작성'],[/각 팀장에게 바로 배정합니다/,'오더 배정','배정'],[/이 기록을 지웁니다/,'기록 삭제','기록 삭제','취소',1],
+[/닫으면 사라집니다/,'저장하지 않은 내용','닫기','계속 작성',1],[/각 팀장에게 바로 배정합니다/,'오더 배정','배정'],[/이 기록을 지웁니다/,'기록 삭제','기록 삭제','취소',1],
 [/^묶음 .*모두 취소|^요청 취소 사유/,'요청 취소 사유','저장','닫기'],[/^거절.*사유/,'거절 사유','저장'],[/^미완료.*사유/,'미완료 사유','저장'],[/사유/,'사유 입력','저장'],
 [/다시 요청합니다/,'다시 요청','다시 요청'],[/만원으로 저장할까요/,'내린 금액 확인','저장','다시 적기'],[/^기록된 수/,'기록된 수와 다른 결과 수','그대로 저장'],[/누적 수를 .*고칩니다/,'누적 수 고치기','고치기'],
 [/결과로 바꾸려면/,'기록된 결과 바꾸기','결과 바꾸기','그대로 두기'],[/확인 전으로 되돌리려면/,'확인 전으로 되돌리기','되돌리기'],
@@ -22,7 +22,7 @@ function decl(s){return s.replace(/할까요\??/g,'합니다').replace(/낼까�
 function fmt(type,msg){var L=msg.replace(/\r/g,'').split('\n').map(function(s){return s.trim()}).filter(Boolean),o={t:type==='confirm'?'내용 확인':type==='prompt'?'내용 입력':'안내',ok:type==='prompt'?'저장':'확인',no:'취소',red:0,rows:[],tab:[],p:[],lab:'',req:0},i,m;
  for(i=0;i<RULE.length;i++)if(RULE[i][0].test(msg)){o.t=RULE[i][1];if(type!=='alert'){o.ok=RULE[i][2]||o.ok;o.no=RULE[i][3]||o.no;o.red=RULE[i][4]||0}break}
  var row=function(a,b){if(b)o.rows.push([a,b])},say=function(s,b){s=decl(s);if(s)o.p.push([s,b||0])},who=function(b){row('받는 팀',b[0]);if(b[1])row(b[3]||'요청',b[1]);if(b[2])row('기한',b[2])};
- if(type==='prompt'){o.req=/꼭 적기/.test(msg);o.lab=/사유/.test(msg)?'사유':o.t;if((m=/^묶음 ([\d,]+건) 모두 취소/.exec(msg)))say('묶음 '+m[1]+'을 모두 취소합니다',1);else if(o.t==='내용 입력')L.forEach(function(s){say(s)});return o}
+ if(type==='prompt'){o.req=/꼭 적기/.test(msg);o.lab=/사유/.test(msg)?'사유':o.t;if((m=/^묶음 ([\d,]+건) 모두 취소/.exec(msg)))say('묶음 '+m[1]+'을 모두 취소합니다',1);else if((m=/\n대상 (.+)$/.exec(msg)))say(m[1],1)/* 요청 전체가 끝난다는 것을 알 수 있게 대상을 보임(2026-12-30) */;else if(o.t==='내용 입력')L.forEach(function(s){say(s)});return o}
  L.forEach(function(s,n){var g=s.split(' · ');
   if((m=/^([^\t]+)\t(.+)$/.exec(s))){row(m[1],m[2]);return}/* 탭으로 나눈 글 = 이름 칸 · 값 칸(2026-12-24 보낼 요청 확인 창) */
   if((m=/^(이번 경매분을 이미 완료한 요청입니다)\((.+)\)$/.exec(s))){var d=/ · 기한 ([^·]+)$/.exec(m[2]),x=(d?m[2].slice(0,d.index):m[2]).split(' · ');who([x[0],x.slice(1).join(' · '),d&&d[1]]);say(m[1]);return}
@@ -380,7 +380,7 @@ function stat(bt){shutP();var x=bt._rq,n=String(x[3]||'').split(',').filter(Bool
  p.innerHTML='<h4>'+(bsR()||x[0]===myTeam()?'배정된 요청':'이미 요청한 항목')+'</h4><dl><dt>대상</dt><dd>'+esc(x[1])+(bt._x&&n>1&&x[1].indexOf(n+'대')<0?'(이 차량 포함 '+n+'대)':'')+'</dd><dt>받는 팀</dt><dd>'+esc(x[0])+'</dd><dt>상태</dt><dd>'+s+'</dd>'+(ts?'<dt>올린 날</dt><dd>'+(ts.getMonth()+1)+'/'+ts.getDate()+'</dd>':'')+'<dt>기한</dt><dd>'+esc(duX(x)+((pbE9(x)||{}).s||''))+(bt._lt?' · 지남':'')+'</dd>'+(bt._cv?'<dt>통화 결과</dt><dd>'+CVW[bt._cv]+'</dd>':'')+'</dl><div>'+(own9?'<button type="button" class="go" data-w="1">이 차 결과 적기</button><button type="button" data-l="1">요청 리스트</button>':'<button type="button" class="go" data-l="1">요청 리스트 보기</button>')+'<button type="button">닫기</button></div>';
  document.body.appendChild(p);var r=bt.getBoundingClientRect(),W=document.documentElement.clientWidth,l=Math.max(10,Math.min(r.right-p.offsetWidth,W-p.offsetWidth-10)),h=p.offsetHeight,V=seen(),t=r.bottom+6;
  /* 아래가 모자라면 단추 위로, 위도 모자라면 보이는 범위 안으로 */if(t+h>V[1])t=r.top-h-6>=V[0]?r.top-h-6:Math.max(V[0]+6,V[1]-h-6);p.style.left=(l+scrollX)+'px';p.style.top=(t+scrollY)+'px';
- p.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();shutP();if(b.dataset.w){try{sessionStorage.setItem('kaa_req_op',JSON.stringify({id:x[8],a:'n',v:bt._x,t:Date.now()}))}catch(q){}}else if(!b.dataset.l){bt.focus();return}if(parent!==window)parent.postMessage({kaaNav:'req',rtm:x[0]},'*');else location.href='request.html'});p.querySelector('.go').focus({preventScroll:true})}
+ p.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();shutP();if(b.dataset.w){try{sessionStorage.setItem('kaa_req_op',JSON.stringify(Object.assign({id:x[8],a:'n',v:bt._x,t:Date.now()},(function(){try{return frameElement.closest('#lsw')?{ls:parent.lsNav,tm:new URLSearchParams(location.search).get('tm')||''}:{}/* 목록 창에서 눌렀으면 저장 뒤 그 목록으로 돌아감(2026-12-30) */}catch(q){return {}}})())))}catch(q){}}else if(!b.dataset.l){bt.focus();return}if(parent!==window)parent.postMessage({kaaNav:'req',rtm:x[0]},'*');else location.href='request.html'});p.querySelector('.go').focus({preventScroll:true})}
 document.addEventListener('click',function(e){if(!e.target.closest('#rrp,.rrb'))shutP()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('rrp')){e.stopImmediatePropagation();shutP()}},true);
 function myTeam(){var t='';/* 2026-12-24: 내 팀이 없으면 빈 값(바깥 틀의 확인 창이 보내는 팀을 묻게) */try{t=localStorage.getItem('kaa_req_team')||''}catch(e){}return ['대표이사','소매판매','경매지원','공매사업TF','수출사업','차세대개발','경영지원','재무회계'].concat(TEAMS).indexOf(t)>=0?t:''}
 function vis(tr){return tr.offsetParent!==null&&getComputedStyle(tr).display!=='none'}
@@ -450,7 +450,7 @@ html body tr.mfx:not(#z):not(#y),html body .rw.mfx:not(#z):not(#y){display:none!
 /* 2026-12-23 복구: 분포 그리드 아래 표(sgt)에도 필터. 차종 · 연식이 한 칸이라 연식만 따로 뽑아 고름 */var SKIP=/(^|\s)(cmt|gd|sg|grd|ygrid|tdm|vt|act|cvtb|nofl|tpt|rst2)(\s|$)/;/* 2026-12-23: 회원사 목록(rst2)은 명부 전체를 세는 자체 고르기 칸이 있어 뺌(200개소씩 만들어 이 필터 대수가 전체와 달랐음) */
 var CAT=/팀|출품처|유종|사고|평가|연식|선루프|색상|권역|국가|지역|판정|차종|구분|상태|결과|회원사|상사|모델/;
 var NV='(값 없음)',MEM={},LS=[];
-function tx(c){if(!c)return '';var k=c.cloneNode(true);[].forEach.call(k.querySelectorAll('button,.rrb,small,.rg15,.rg15s,i.mdt,.mfb'),function(x){x.remove()});[].forEach.call(k.querySelectorAll('br'),function(x){x.replaceWith(' · ')});return (k.innerText||k.textContent||'').replace(/^(\s*·\s*)+|(\s*·\s*)+$/g,'').replace(/\s+/g,' ').trim()}
+function tx(c){if(!c)return '';var k=c.cloneNode(true);[].forEach.call(k.querySelectorAll('button:not(.agn),.rrb,small,.rg15,.rg15s,i.mdt,.mfb'),function(x){x.remove()});[].forEach.call(k.querySelectorAll('br'),function(x){x.replaceWith(' · ')});return (k.innerText||k.textContent||'').replace(/^(\s*·\s*)+|(\s*·\s*)+$/g,'').replace(/\s+/g,' ').trim()}
 function cellsOf(el){return [].filter.call(el.children,function(c){return !c.classList.contains('rrb')&&!c.classList.contains('rrc')})}
 /* 목록 두 가지: 표(table) · 줄 목록(.rw.h 머리 + .rw 줄) */
 function mkT(t){return {el:t,anchor:function(){return t.closest('.tw,.tw2,.tbw,.cw')||t},head:function(){var r=t.querySelector('thead tr:last-child');return r?cellsOf(r).map(tx):[]},rows:function(){return [].slice.call(t.tBodies[0]?t.tBodies[0].rows:[]).filter(function(r){return !r.querySelector('[colspan]')})},cell:function(r,i){return cellsOf(r)[i]}}}
